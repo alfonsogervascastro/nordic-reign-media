@@ -37,6 +37,8 @@ COVERS = [
     ("2026-12-05", "THE NORSE SAGA  ·  EP. 9", ("Odin's horse was", "born from a lie"), BAGGE),
     ("2026-12-06", "HÁVAMÁL  ·  1", ("Odin's first rule:", "check the doors"), ROSEN),
     ("2026-12-07", "RUNE  5 / 24", ("RAIDHO", "The rider's rune"), ("runes", ["raidho"])),
+    # extras: key "<date>_<slug>" -> <date>_<slug>_cover.jpg (no story)
+    ("2026-12-01_news", "VIKING NEWS  ·  NOV 2026", ("A king's coin,", "a lost grave"), ("coin", None)),
 ]
 
 def art(img, a):
@@ -48,6 +50,10 @@ def art(img, a):
         P.draw(img, 2.0, 0.0, 1.0, dur=4.0)
         return
     kind, val = a
+    if kind == "coin":  # code-drawn Olaf Haraldsson penny from v35_news_nov
+        import v35_news_nov
+        v35_news_nov.coin(img, 2.0, 0.0, 1.0, cy=880, r=360)
+        return
     runes = val if kind == "runes" else [r for _, r in nr.transliterate(val)]
     n = len(runes)
     sw = 520 if n == 1 else min(980, 150 * n + 120)
@@ -90,5 +96,7 @@ if __name__ == "__main__":
         out = os.path.join("..", date[:7], "covers")
         os.makedirs(out, exist_ok=True)
         cover(date, label, title, a).save(os.path.join(out, f"{date}_cover.jpg"), quality=90)
+        if "_" in date:
+            continue
         cover(date, label, title, a, story=True).save(os.path.join(out, f"{date}_story.jpg"), quality=90)
         print(date)
