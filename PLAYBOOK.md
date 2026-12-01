@@ -379,3 +379,12 @@ Desde el 10 nov, los vídeos sin voz del 12 al 23 nov se sustituyeron por versio
 - Fuentes de grabados: J. Anderson, *Scotland in Pagan Times* (1883); A. Bugge (1905, figuras tras Wimmer); G. Stephens (1884). Wikimedia limita mucho las descargas: bajar de pocos en pocos desde el ordenador de Alfonso.
 - Pendiente: opción 2 (IA guiada por estas reglas) para comparar, cuando Alfonso pase un token de Hugging Face.
 
+## Lo que se aplica de coreyhaines31/marketingskills (1 dic; Alfonso: «aplica lo que consideres útil»)
+Fuente: skill `social` y su `references/short-form-video.md` (MIT). Son reglas prácticas de creadores, no normas de las plataformas: se contrastan con nuestros datos.
+1. **Frecuencia por etapas.** Solo se sube la frecuencia en una red cuando la mayoría de los vídeos pasan un mínimo de vistas (para TikTok, el que use la revisión: hoy ~200 es la base; la guía habla de ~1.000). Si una cuenta no pasa de unos cientos durante una semana, se cambia el formato antes de publicar más. Se aplica en la decisión del 6 dic sobre los Shorts de las 21:00.
+2. **Calentar TikTok (lo hace Alfonso desde el 1 dic):** 15 min al día en la cuenta viendo, dando me gusta, siguiendo y comentando vídeos de mitología nórdica y vikingos, para que TikTok aprenda a qué público va la cuenta (el 17 nov el público era general, no de mitología).
+3. **Formato ganador + 1 de cada 5 de prueba.** Cuando un formato funcione (hoy: historia real con debate, Birka; Hávamál), que sea la mayoría, y 1 de cada 5 publicaciones prueba algo nuevo.
+4. **Registro de pruebas** a las 48 h (vistas, tiempo medio, comentarios, seguidores del día): va en el informe del domingo.
+5. **Textos sin rastro de IA** (pies, primeros comentarios, respuestas a comentarios). No usar: «It's not X, it's Y»; listas de negaciones («No X, no Y»); preguntas que se responden solas («The result? …»); frases hechas («Unlock», «Here's the thing»); rayas (—) en los textos; una frase por línea en todo el texto; cebos («Agree?», «Thoughts?»). Terminar en el dato o en una pregunta de verdad.
+6. **Las tres capas del gancho en el primer segundo:** imagen + voz + texto a la vez (ya lo hace `hook.py` en los vídeos con voz).
+
