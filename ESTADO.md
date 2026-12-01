@@ -161,3 +161,8 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - `getBestTimeToPostByNetwork` (1 dic): sin cambios (TikTok 10/12/18 h; YouTube 16 h; Instagram sin datos).
 - Verificado con `getScheduledPosts` del 29 nov al 7 dic: cada día YouTube 16:00, Instagram 18:00 (portada + primer comentario), TikTok 18:00 aparte, historia 18:30; carruseles 2 dic y 4 dic 12:00; noticias 1 dic 12:00; nada en Facebook. Los 14 shorts de las 21:00 (30 nov–6 dic) siguen en BORRADOR esperando el OK de Alfonso.
 - **Falta:** clip de estribillo del jueves 3 dic (Inside the Lie): necesita el ordenador de Alfonso (canción entera y vídeo de stock); no hay nada programado ese jueves a las 12:00. Siguiente domingo (6 dic): métricas, fijar horas, decidir la prueba de 2 vídeos al día y producir 8–14 dic.
+
+## 1 dic
+- Alfonso da el OK a los 7 Shorts de las 21:00 (activados del 1 al 6 dic; el de la ardilla, que no salió el 30 nov, pasa al 7 dic) y al estilo nuevo de tatuajes con objetos vikingos reales (ver PLAYBOOK). Token de Hugging Face pendiente (está con el móvil).
+- Alfonso pasa el repositorio coreyhaines31/marketingskills (MIT, 53 skills de marketing, casi todo SaaS/B2B). Útil para la cuenta: `social` (sobre todo `references/short-form-video.md`: calentar la cuenta de TikTok y escalar la frecuencia solo cuando los vídeos pasan un mínimo de vistas), `ad-creative` (ganchos) y `marketing-psychology`.
+
