@@ -1,7 +1,7 @@
 """CHORUS CLIP — Inside the Lie (3 Dec 2026). Same build as chorus_bride.py.
 
-Story: Loki (Prose Edda, Gylfaginning 33 and 49): son of the giant Fárbauti, counted among the Æsir; his tricks got
-the gods out of trouble (the wall of Asgard, Gylfaginning 42); his trick killed Baldr.
+The song is Loki's mind from the inside, not one myth: the cards quote Snorri's portrait of Loki (Prose Edda,
+Gylfaginning 33): fair to look at, evil in temperament, very changeable in behaviour, cunning, a trick for everything.
 Song: the FULL song (C:\\Nordic Reign\\mp3\\inside-the-lie.mp3, staged; never in the repo), chorus at 0:50.68.
 Word times: lyrics/inside-the-lie.json (Suno aligned lyrics, full-song seconds).
 
@@ -126,10 +126,13 @@ def lyric_cards():
         cards.append(c)
     return cards
 
+# Alfonso, 1 Dec: the song is not one story, it is what it would be like inside Loki's mind. So the cards give
+# Snorri's own portrait of Loki (Gylfaginning 33: "fríðr ok fagr sýnum, illr í skaplyndi, mjök fjölbreytinn at
+# háttum ... vélar til allra hluta").
 STORY = [
-    Card(-1.0, 2.6, 900, [T("Loki was a giant's son", 74), T("living among the gods.", 74, GOLD)]),
-    Card(2.8, 5.2, 930, [T("His tricks saved them", 80), T("more than once.", 80, GOLD)]),
-    Card(5.4, CHORUS - 0.1, 930, [T("Then one of his tricks", 76), T("killed Baldr.", 84, GOLD)]),
+    Card(-1.0, 2.6, 900, [T("Fair to look at,", 82), T("evil in his mind.", 82, GOLD)]),
+    Card(2.8, 5.2, 930, [T("Changeable", 84), T("in all his ways.", 84, GOLD)]),
+    Card(5.4, CHORUS - 0.1, 930, [T("A trick", 84), T("for every purpose.", 84, GOLD)]),
 ]
 OUTRO = [
     Card(21.0, DUR, 860, [T("Inside the Lie", 66, GOLD), B("Nordic Reign · Before the End Begins", 44, LIGHT),
