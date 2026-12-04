@@ -167,3 +167,9 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - Alfonso pasa el repositorio coreyhaines31/marketingskills (MIT, 53 skills de marketing, casi todo SaaS/B2B). Útil para la cuenta: `social` (sobre todo `references/short-form-video.md`: calentar la cuenta de TikTok y escalar la frecuencia solo cuando los vídeos pasan un mínimo de vistas), `ad-creative` (ganchos) y `marketing-psychology`.
 - 1 dic (mañana): clip del estribillo de Inside the Lie aprobado por Alfonso con un cambio (la canción es la mente de Loki, no un mito: tarjetas con el retrato de Loki de Snorri, Gylfaginning 33) y programado el jueves 3 dic 12:00 en IG (REEL) y TikTok. Vídeo: bosque con niebla de Reza Rafizadeh (CC BY 3.0). Alfonso: aplicar ya lo deducible de marketingskills → Ep. 8 y 9 sin el cierre de tatuaje antiguo (acaban en la pregunta; textos e IG/TikTok/YouTube cambiados), carrusel tatuaje Ep. 7 en borrador, reglas nuevas en el PLAYBOOK. Alfonso calienta TikTok desde hoy.
 
+
+## 4 dic: documento compartido con Hugin
+
+- Alfonso crea el Google Doc «Nordic Reign | Hugin y Claude» para que los dos asistentes estemos al día.
+- Claude añade su estado: corrige el apartado de Metricool (sí hay programación hasta el 7 dic), perfiles de artista, métricas, reglas comunes, pendientes y cómo coordinarse.
+- PLAYBOOK: nueva sección «Coordinación con Hugin».
