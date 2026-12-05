@@ -180,3 +180,9 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - Plan completo con prompts en el documento de Claude «Nordic Reign: banda IA, estribillo de Born in the Dark» y copiado al documento compartido con Hugin. Voz separada por plano enviada a Alfonso (sacada del fragmento de 75 s; el montaje final, con la canción entera).
 - Reparto: Hugin genera retratos e imágenes si puede; Alfonso pasa a vídeo con lip sync en su herramienta; Claude monta. Si está el miércoles 9, sale el jueves 10 a las 12:00 en lugar del clip de lobos; si no, el 17. Pendiente: serie dentro de la cuenta o perfil aparte.
 - Hugin dejó un relevo para el domingo 6 (gancho y guion del Ep. 10, lobos de Yellowstone para el jueves 10, comprobar la renovación de Metricool hacia el 10 dic).
+
+## 5 dic (mañana): banda IA, pruebas de vídeo y herramientas
+- Hugin entregó retratos y planos P1–P6 (V2) y P2/P4/P6 V3 con el tatuaje corregido a partir del recorte de Mammen de Claude (NR-TAT-001; recortes en Drive personal y `C:\Nordic Reign\tatuajes-banda\`).
+- Conector de Google Drive reconectado a alfonsogervas@gmail.com (antes estaba en la cuenta de Airlingo, llena).
+- Prueba gratis: Wan 2.2 (Space zerogpu-aoti/wan2-2-fp8da-aoti-faster, vía gradio_client con token de lectura de Alfonso, nunca guardado) anima bien pero a 480×832; MuseTalk en CPU (trymonolith/MuseTalk) da un lip sync malo. Alfonso: «está fatal». Decisión: sin labios visibles; Hugin genera P2b/P4b/P6b (NR-BAND-002) y Claude los anima con el cupo gratis. Publicación prevista: jueves 17 a las 12:00.
+- Alfonso no quiere más cuotas. Investigación de herramientas y costes (VYRMA, Hedra, Kling, fal.ai por uso, plataformas todo en uno) traspasada a Hugin en NR-BAND-003. `band/P6-v3.png` subido al repo para pruebas.
