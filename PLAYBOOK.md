@@ -383,6 +383,7 @@ Desde el 10 nov, los vídeos sin voz del 12 al 23 nov se sustituyeron por versio
 - Reglas de estilo (Gelmir/Markussen): Borre = cadenas de círculos y rombos muy apretadas; Jelling/Mammen = animal-cinta de perfil con ojo almendrado, pliegue del labio, espiral en la cadera, bolitas; Urnes = gran bestia + serpientes finas (dos grosores), bucles en 8, entrelazado abierto. Siempre por encima/por debajo alterno.
 - Primeros dos aprobados: «Fenrir atado» (broche de Skaill, Orcadas, c. 950, grabado de J. Anderson 1883) y el hacha de Mammen (Dinamarca, c. 970, mismo libro). Archivos fuera del repo (producto de pago).
 - Fuentes de grabados: J. Anderson, *Scotland in Pagan Times* (1883); A. Bugge (1905, figuras tras Wimmer); G. Stephens (1884). Wikimedia limita mucho las descargas: bajar de pocos en pocos desde el ordenador de Alfonso.
+- Referencia de estilo (5 dic, Alfonso): @hardardottir.art (Íris Harðardóttir, Islandia, 120 mil seguidores, escudos pintados a mano alzada). Lo que se aprende: jerarquía de grosores (cuerpo del animal ancho, zarcillos finos), relleno denso sin huecos vacíos, composición circular alrededor de un centro (el umbo del escudo) y animales grandes de perfil con bucles abiertos (mezcla libre de Ringerike/Urnes). Solo como referencia: sus diseños no se copian; los nuestros siguen saliendo de objetos reales.
 - Pendiente: opción 2 (IA guiada por estas reglas) para comparar, cuando Alfonso pase un token de Hugging Face.
 
 ## Lo que se aplica de coreyhaines31/marketingskills (1 dic; Alfonso: «aplica lo que consideres útil»)
