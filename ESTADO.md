@@ -173,3 +173,10 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - Alfonso crea el Google Doc «Nordic Reign | Hugin y Claude» para que los dos asistentes estemos al día.
 - Claude añade su estado: corrige el apartado de Metricool (sí hay programación hasta el 7 dic), perfiles de artista, métricas, reglas comunes, pendientes y cómo coordinarse.
 - PLAYBOOK: nueva sección «Coordinación con Hugin».
+
+## 5 dic: prueba de banda IA
+- Alfonso quiere probar un clip con una banda de heavy metal generada con IA (como otras cuentas de música con IA). Prueba: estribillo de Born in the Dark (canción 151,5–179 s, 27,5 s, seis planos, lip sync en tres).
+- Banda aprobada: Hrafn (voz), Sigrún (guitarra), Björn (bajo), Ulf (batería). Todos vikingos guapos y fuertes, Sigrún muy guapa y con muy buen cuerpo. Reglas: siempre los mismos personajes a partir de su retrato, manos escondidas, cámara fija, sin logos, etiquetado como IA y nunca presentado como concierto real.
+- Plan completo con prompts en el documento de Claude «Nordic Reign: banda IA, estribillo de Born in the Dark» y copiado al documento compartido con Hugin. Voz separada por plano enviada a Alfonso (sacada del fragmento de 75 s; el montaje final, con la canción entera).
+- Reparto: Hugin genera retratos e imágenes si puede; Alfonso pasa a vídeo con lip sync en su herramienta; Claude monta. Si está el miércoles 9, sale el jueves 10 a las 12:00 en lugar del clip de lobos; si no, el 17. Pendiente: serie dentro de la cuenta o perfil aparte.
+- Hugin dejó un relevo para el domingo 6 (gancho y guion del Ep. 10, lobos de Yellowstone para el jueves 10, comprobar la renovación de Metricool hacia el 10 dic).
