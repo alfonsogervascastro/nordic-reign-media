@@ -6,6 +6,8 @@ Este repositorio aloja los vídeos que se publican en Instagram y YouTube a trav
 
 Alfonso trabaja también con Hugin (ChatGPT). El documento compartido es «Nordic Reign | Hugin y Claude» (Google Doc `1aaYwT1OTMe6eynehNDDKjIoYLDgiLHFLJEDXvvwr3kk`). Al empezar cada sesión, leerlo con Google Docs y ver si hay relevos nuevos de Hugin. Al terminar, añadir al final un relevo con fecha: qué se ha hecho, qué queda y qué se necesita de Hugin. Sin borrar ni reescribir el texto de Hugin.
 
+**Cuentas de Google (5 dic):** usar solo alfonsogervas@gmail.com. El conector de Google Docs está en esa cuenta; el de Google Drive estaba en alfonso@airlingo.io (lleno, y Airlingo ya no sigue): no usarlo hasta que Alfonso lo reconecte con su Gmail.
+
 ## Idea central
 
 La cuenta cuenta una historia, no curiosidades sueltas. La columna es **The Norse Saga**: la mitología nórdica en orden, del vacío inicial al Ragnarök, en episodios numerados (miércoles y sábado). El resto de series de la semana gira alrededor del episodio en curso siempre que se pueda. Quien entra en el perfil debe poder seguir la historia y reconocer cada serie de un vistazo.
