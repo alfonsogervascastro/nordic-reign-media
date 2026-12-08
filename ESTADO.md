@@ -200,3 +200,12 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
   - Shorts NORSE MYTHS de las 21:00 (solo TikTok + YouTube): 9 Thor novia (Þrymskviða), 10 Elli (Gylf. 46–47), 11 guante de Skrymir (Gylf. 45), 12 cuerno y el mar (Gylf. 46–47), 13 la mosca y el mango corto (Skáldskaparmál 35), 14 pesca de la Serpiente (Gylf. 48), 15 cabras (Gylf. 44).
   - Ganchos: las caras quedaban bajo la franja del texto → versiones `images/*_tall.jpg` (cuadro con franja superior difuminada). El short «askembla» se descartó por desnudos en el gancho.
   - Siguiente producción: semana del 16 dic (Ep. 12, Gebo, REAL VIKINGS/MYTH vs HISTORY alterno, SHOW vs SAGAS 3). Ideas de Hugin pendientes de OK: prueba A/B de aperturas, control de calidad con ffprobe, tabla única de reglas vigentes (el PLAYBOOK se contradice sobre carruseles), página «Empieza aquí».
+- 8 dic (tarde), ideas de Hugin, con el OK de Alfonso:
+  - **Tabla de reglas vigentes** al principio del PLAYBOOK («REGLAS VIGENTES»): calendario diario, serie por día, cómo es cada vídeo y lista de lo suspendido (carruseles, reel con audio oficial, nombres en runas como serie fija, A/B formal hasta 200 seguidores en IG). Lo antiguo que la contradecía queda marcado como sustituido. La instrucción de la tarea del domingo (`trig_017Znei3Nj9dwixTMzMs9WhE`) se ha reescrito para seguir esa sección y no pedir carruseles.
+  - **Causa real del fallo del domingo 6:** la tarea se paró por el límite de uso de la cuenta (`USAGE_LIMIT_REACHED`), no por las reglas.
+  - **Control de calidad:** `engine/qc.py` (formato, duración, sonoridad, pico, negros, imagen quieta, silencios y hoja de fotogramas de 0/0,8/2 s y final). Pasado a toda la semana: dos vídeos con pico por encima de 0 dBFS (estribillo Born in the Dark y short del cuerno) corregidos con limitador y sustituidos en Metricool; Lagertha (30,8 s) y Kaunan (31,6 s) pasan del máximo de 30 s por poco y se dejan.
+  - **Apertura B** como regla para todo, sin prueba formal.
+  - **«Empieza aquí» en versión mínima:** botón «Start the Norse Saga» (primero) en el SmartLink https://t.mtrbio.com/nordicreign → lista de YouTube de la saga (`PLNr8Ih1Lr3CU`). SmartLink en el último mes: 42 visitas, 6 clics. Ojo: en el editor de SmartLinks, «Clone» deja el botón clonado vacío al guardar; comprobar siempre después.
+  - Listas de YouTube puestas al día: saga Ep. 4–9 y runas 3–5 añadidas.
+  - YouTube Studio ya muestra «Studio for Artists»: el Canal Oficial de Artista parece activo.
+
