@@ -29,3 +29,7 @@
 
 - arbo_valkyrie_1869: Peter Nicolai Arbo, Valkyrjen (1869), Nasjonalmuseet NG.M.00259, public domain (Wikimedia Commons).
 - arbo_hervor_1880: Peter Nicolai Arbo, Hervors død (1880), public domain (Wikimedia Commons); upscaled x4 Real-ESRGAN.
+| krohg_leiv_1893.jpg | Leiv Eirikson Discovering America | Christian Krohg (1852–1925) | 1893 | Wikimedia Commons (Google Art Project), public domain |
+| blommer_freja_1852.jpg | Freja Seeking Her Husband | Nils Blommér (1816–1853) | 1852 | Wikimedia Commons (Nationalmuseum), public domain |
+| dollman_frigg_1909.jpg | Frigg spinning the clouds | John Charles Dollman (1851–1934) | 1909 | Wikimedia Commons, public domain |
+| *_tall.jpg | same paintings with a blurred mirrored strip added on top so the hook frame can sit lower | — | — | derived |

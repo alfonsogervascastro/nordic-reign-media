@@ -32,6 +32,129 @@ TEXT_Y = 300
 END = ("Full episode on the profile.", None)
 
 SHORTS = {
+    # ---- week 9-15 Dec (produced 8 Dec) ----
+    # 10 Dec main — WORDS FROM THE NORTH
+    "thursday": dict(series="WORDS FROM THE NORTH", label="THURSDAY", seed=110, bpm=66, music=("../audio/thunder-of-the-gods.mp3", 0.0),
+        end_text=("Which weekday name", "surprised you most?"), scenes=[
+        ("Thursday is|Thor's day.", None, "winge_thor_giants_1872_tall", (350, 262, 1050, 1506), "full"),
+        ("In Old English it was Þunresdæg:|Thunor's day.", "In Old English it was Thoonres-dag: Thunor's day.", "winge_thor_giants_1872", (250, 0, 1100, 950), "fit"),
+        ("In Old Norse, Þórsdagr.|Thunor and Thor are the same thunder god.", "In Old Norse, Thors-dahgur. Thunor and Thor are the same thunder god.", "winge_thor_giants_1872", (0, 0, 1280, 1851), "fit"),
+        ("The Romans named the day|after Jupiter: dies Iovis.", "The Romans named the day after Jupiter: dee-ays Yo-vis.", "winge_thor_giants_1872", (400, 0, 1000, 600), "fit"),
+        ("Germanic speakers swapped in|their own thunder god.", None, "winge_thor_giants_1872", (100, 300, 1200, 1500), "fit"),
+        ("The swap survives: German Donnerstag,|Danish torsdag, English Thursday.", "The swap survives: German Donnerstag, Danish torsdag, English Thursday.", "winge_thor_giants_1872", (250, 0, 1100, 950), "fit"),
+    ], end=("winge_thor_giants_1872", (0, 0, 1280, 1851))),
+    # 11 Dec main — REAL VIKINGS (Grænlendinga saga; Kuitems et al., Nature 2021)
+    "leif": dict(series="REAL VIKINGS", label="LEIF ERIKSSON", seed=111, bpm=62, music=("../audio/hall-of-illusions_inst.mp3", 0.0),
+        end_text=("Would you have sailed", "with Leif?"), scenes=[
+        ("Vikings cut wood in America|in the year 1021.", None, "krohg_leiv_1893_tall", (2450, 660, 3550, 2616), "full"),
+        ("The Greenland saga says Leif Eriksson|sailed west around the year 1000.", None, "krohg_leiv_1893", (2200, 0, 3840, 2552), "fit"),
+        ("He called the new land|Vinland.", None, "krohg_leiv_1893", (0, 0, 3840, 2552), "fit"),
+        ("For centuries,|it was only a story.", None, "krohg_leiv_1893", (0, 700, 1900, 2552), "fit"),
+        ("In 1960, Norse buildings were found|at L'Anse aux Meadows, Newfoundland.", "In nineteen sixty, Norse buildings were found at Lance-oh-Meadows, Newfoundland.", "krohg_leiv_1893", (0, 0, 2300, 1500), "fit"),
+        ("Their wood was cut with metal tools.|Tree rings date the cutting to 1021.", "Their wood was cut with metal tools. Tree rings date the cutting to ten twenty-one.", "krohg_leiv_1893", (800, 900, 2700, 2552), "fit"),
+    ], end=("krohg_leiv_1893", (0, 0, 3840, 2552))),
+    # 12 Dec main — Ep. 11 (Gylfaginning 34)
+    "ep11": dict(label="EP. 11", seed=112, bpm=60, music=("../audio/born-in-the-dark_inst.mp3", 30.0),
+        end_text=("Was it fair", "to bind the wolf?"), scenes=[
+        ("The gods put a sword|in the wolf's mouth.", None, "bauer_tyr_fenrir_1911", (1150, 850, 1950, 2150), "full"),
+        ("Fenrir grew every day,|and the gods feared him.", None, "pogany_children_of_loki_1920", (150, 200, 1100, 800), "fit"),
+        ("They made a chain called Leyding.|He broke it.", "They made a chain called Lay-thing. He broke it.", "bauer_tyr_fenrir_1911", (0, 1250, 2058, 2200), "fit"),
+        ("A second chain, twice as strong:|Dromi. He broke that too.", "A second chain, twice as strong: Dro-mee. He broke that too.", "bauer_tyr_fenrir_1911", (300, 1300, 1300, 2000), "fit"),
+        ("Then the dwarves made Gleipnir,|soft as a silk ribbon.", "Then the dwarves made Gleipneer, soft as a silk ribbon.", "bauer_tyr_fenrir_1911", (50, 1650, 1000, 2150), "fit"),
+        ("Týr put his hand in the wolf's mouth|as a pledge. He lost it.", "Teer put his hand in the wolf's mouth as a pledge. He lost it.", "bauer_tyr_fenrir_1911", (1250, 1350, 1800, 1850), "fit"),
+        ("They tied Fenrir to a rock|and wedged a sword between his jaws.", None, "bauer_tyr_fenrir_1911", (0, 1100, 2058, 2250), "fit"),
+        ("His drool became a river, Ván.|He waits there for Ragnarök.", "His drool became a river, Vahn. He waits there for Ragnarok.", "pogany_children_of_loki_1920", (150, 200, 1100, 800), "fit"),
+    ], end=("bauer_tyr_fenrir_1911", (0, 1100, 2058, 2250))),
+    # 13 Dec main — HÁVAMÁL 44 (trans. Bellows 1923)
+    "havamal44": dict(series="HÁVAMÁL", label="44", seed=113, bpm=58, music=("../audio/odins-sacrifice.mp3", 10.0),
+        end_text=("Who is that friend", "for you?"), scenes=[
+        ("Odin's rule|for keeping a friend.", None, "rosen_odin_wanderer_1886", (250, 450, 1350, 1500), "full"),
+        ("If a friend thou hast|whom fully thou trustest,", None, "rosen_odin_wanderer_1886", (300, 450, 1300, 1350), "fit"),
+        ("and good from him|wouldst get,", None, "froelich_odin_ravens_1895", (0, 0, 1328, 1152), "fit"),
+        ("thy thoughts with his mingle,|and gifts shalt make,", None, "rosen_odin_wanderer_1886", (0, 0, 1637, 2400), "fit"),
+        ("and fare to find him|oft.", None, "bagge_yggdrasil_1847", (100, 0, 2050, 2400), "fit"),
+        ("Share what you think, give gifts,|and visit often.", None, "rosen_odin_wanderer_1886", (300, 450, 1300, 1350), "fit"),
+    ], end=("rosen_odin_wanderer_1886", (0, 0, 1637, 2400))),
+    # 14 Dec main — RUNE 6/24 Kaunan (rune poems, trans. Dickins 1915)
+    "kaunan": dict(series="RUNE  6 / 24", label="KAUNAN", seed=114, bpm=60, music=("../audio/forge-of-svartalfheim.mp3", 0.0),
+        end_text=("Ulcer or torch:", "which would you wear?"), scenes=[
+        ("This rune means|a torch. Or an ulcer.", None, "pogany_children_of_loki_1920", (1750, 0, 2400, 1326), "full", "runes"),
+        ("Rune 6 of 24: Kaunan,|the sound K.", "Rune six of twenty-four: Kow-nan, the sound K.", "rosen_odin_wanderer_1886", (300, 450, 1300, 1350), "fit", "runes"),
+        ("Norwegian poem: Ulcer is fatal to children.|Death makes a corpse pale.", None, "pogany_children_of_loki_1920", (1750, 0, 2400, 1326), "fit"),
+        ("Icelandic poem: disease fatal to children,|and abode of mortification.", None, "pogany_children_of_loki_1920", (1850, 0, 2350, 600), "fit"),
+        ("Old English poem: the torch,|known to every living man by its bright flame.", None, "winge_thor_giants_1872", (400, 0, 1000, 600), "fit"),
+        ("It always burns|where princes sit within.", None, "winge_thor_giants_1872", (0, 0, 1280, 1851), "fit"),
+    ], end=("rosen_odin_wanderer_1886", (0, 0, 1637, 2400))),
+    # 15 Dec main — SHOW vs SAGAS 2 (Gylfaginning 20, 35, 49)
+    "freya": dict(series="SHOW vs SAGAS", label="GOD OF WAR", seed=115, bpm=64, music=("../audio/the-bride-in-thunder.mp3", 40.0),
+        end_text=("Show or saga:", "which Freya wins?"), scenes=[
+        ("God of War married Freya|to Odin.", None, "blommer_freja_1852_tall", (640, 430, 1050, 1159), "full"),
+        ("In the game she is Odin's former wife|and Baldur's mother.", None, "blommer_freja_1852", (600, 0, 1450, 1000), "fit"),
+        ("In the sources, Odin's wife is Frigg,|and Baldr is her son.", None, "dollman_frigg_1909", (700, 0, 1500, 1000), "fit"),
+        ("Freyja is a goddess of the Vanir.|Her husband is called Óðr.", "Freya is a goddess of the Vanir. Her husband is called Oh-thur.", "blommer_freja_1852", (0, 0, 1920, 1287), "fit"),
+        ("Óðr went away on long journeys.|Freyja weeps tears of red gold for him.", "Oh-thur went away on long journeys. Freya weeps tears of red gold for him.", "blommer_freja_1852", (700, 50, 1350, 800), "fit"),
+        ("Some scholars think Frigg and Freyja|were once the same goddess.", "Some scholars think Frigg and Freya were once the same goddess.", "dollman_frigg_1909", (0, 0, 2751, 1868), "fit"),
+    ], end=("blommer_freja_1852", (0, 0, 1920, 1287))),
+    # ---- 21:00 shorts ----
+    "bride": dict(series="NORSE MYTHS", label="THOR", seed=121, bpm=62, music=("../audio/the-bride-in-thunder.mp3", 0.0),
+        end_text=("Who had the worst day:", "Thor, Loki or Thrym?"), scenes=[
+        ("Thor once dressed up|as a bride.", None, "smith_thor_bride_1902", (350, 0, 1050, 1244), "full"),
+        ("The giant Thrym stole his hammer|and asked for Freyja as his wife.", "The giant Thrim stole his hammer and asked for Freya as his wife.", "smith_thor_bride_1902", (200, 300, 1100, 1500), "fit"),
+        ("Freyja refused.|So Thor put on the veil.", "Freya refused. So Thor put on the veil.", "smith_thor_bride_1902", (450, 250, 950, 900), "fit"),
+        ("At the feast, the bride ate an ox|and eight salmon.", None, "smith_thor_bride_1902", (100, 200, 1200, 2000), "fit"),
+        ("Then they laid the hammer|in the bride's lap.", None, "smith_thor_bride_1902", (350, 800, 1000, 1700), "fit"),
+        ("Thor took it back,|and killed the giant.", None, "smith_thor_bride_1902", (0, 0, 1280, 2084), "fit"),
+    ], end=("smith_thor_bride_1902", (0, 0, 1280, 2084))),
+    "elli": dict(series="NORSE MYTHS", label="THOR", seed=122, bpm=60, music=("../audio/thunder-of-the-gods_inst.mp3", 20.0),
+        end_text=("Who could beat", "old age?"), scenes=[
+        ("Thor lost a wrestling match|to an old woman.", None, "froelich_thor_elli", (850, 0, 1450, 1048), "full"),
+        ("In the hall of Utgarda-Loki,|the giants set him a test.", "In the hall of Oot-garda Loki, the giants set him a test.", "froelich_thor_elli", (0, 0, 2400, 1048), "fit"),
+        ("His opponent: Elli,|the king's old nurse.", None, "froelich_thor_elli", (700, 0, 1700, 1048), "fit"),
+        ("The harder Thor pulled,|the firmer she stood.", None, "froelich_thor_elli", (500, 0, 1900, 1048), "fit"),
+        ("She brought him down|to one knee.", None, "froelich_thor_elli", (800, 300, 1600, 1048), "fit"),
+        ("Later the king told him the truth:|Elli was old age.", None, "froelich_thor_elli", (0, 0, 2400, 1048), "fit"),
+    ], end=("froelich_thor_elli", (0, 0, 2400, 1048))),
+    "glove": dict(series="NORSE MYTHS", label="THOR", seed=123, bpm=60, music=("../audio/chains-beneath-the-mountain_inst.mp3", 0.0),
+        end_text=("Would you have slept", "in that hall?"), scenes=[
+        ("Thor spent a night|inside a giant's glove.", None, "smith_skrymir_1902", (250, 830, 950, 2075), "full"),
+        ("On the road to Utgard, Thor and his friends|slept in a strange empty hall.", "On the road to Oot-gard, Thor and his friends slept in a strange empty hall.", "smith_skrymir_1902", (100, 800, 1200, 2080), "fit"),
+        ("In the night,|the ground shook.", None, "smith_skrymir_1902", (200, 0, 1100, 700), "fit"),
+        ("At dawn they saw a giant,|Skrymir, snoring nearby.", "At dawn they saw a giant, Skreemir, snoring nearby.", "smith_skrymir_1902", (200, 0, 1100, 700), "fit"),
+        ("The hall was his glove.|They had slept in the thumb.", None, "smith_skrymir_1902", (0, 0, 1280, 2080), "fit"),
+    ], end=("smith_skrymir_1902", (0, 0, 1280, 2080))),
+    "horn": dict(series="NORSE MYTHS", label="THOR", seed=124, bpm=60, music=("../audio/chains-beneath-the-mountain.mp3", 20.0),
+        end_text=("Who would you trust:", "Thor or the giant king?"), scenes=[
+        ("Thor tried to drink the sea.|He nearly managed it.", None, "smith_skrymir_1902_tall", (300, 290, 1000, 1534), "full"),
+        ("In Utgard, the giant king handed Thor|a long drinking horn.", "In Oot-gard, the giant king handed Thor a long drinking horn.", "smith_skrymir_1902", (200, 0, 1100, 700), "fit"),
+        ("Three huge gulps.|The horn was barely lower.", None, "smith_skrymir_1902", (100, 800, 1200, 2080), "fit"),
+        ("Later the king confessed:|the horn's end lay in the sea.", None, "doepler_thor_serpent_1905", (0, 0, 2400, 1272), "fit"),
+        ("Thor had drunk so much|that the sea began to ebb.", None, "smith_skrymir_1902", (0, 0, 1280, 2080), "fit"),
+    ], end=("smith_skrymir_1902", (0, 0, 1280, 2080))),
+    "fly": dict(series="NORSE MYTHS", label="LOKI", seed=125, bpm=62, music=("../audio/forge-of-svartalfheim_inst.mp3", 0.0),
+        end_text=("Who won the bet:", "Loki or the dwarves?"), scenes=[
+        ("Thor's hammer has a short handle.|Blame Loki.", None, "rackham_buzzing_fly_1901", (300, 1100, 1300, 2202), "full"),
+        ("Loki bet his head that a dwarf smith|could not beat the gods' best treasures.", None, "smith_third_gift_hammer_1902", (0, 0, 1462, 2400), "fit"),
+        ("While they forged, he turned into a fly|and bit the dwarf at the bellows.", None, "rackham_buzzing_fly_1901", (0, 0, 1600, 2202), "fit"),
+        ("Bitten on the eyelid, he could not see.|The bellows stopped for a moment.", None, "rackham_buzzing_fly_1901", (300, 1100, 1300, 2202), "fit"),
+        ("So the hammer came out|with a short handle.", None, "smith_third_gift_hammer_1902", (300, 1400, 1200, 2300), "fit"),
+        ("Loki still lost the bet.|The dwarf sewed his lips shut.", None, "smith_third_gift_hammer_1902", (0, 0, 1462, 2400), "fit"),
+    ], end=("smith_third_gift_hammer_1902", (0, 0, 1462, 2400))),
+    "fishing": dict(series="NORSE MYTHS", label="THOR", seed=126, bpm=60, music=("../audio/born-in-the-dark.mp3", 0.0),
+        end_text=("Should the giant", "have cut the line?"), scenes=[
+        ("Thor went fishing|for the World Serpent.", None, "doepler_thor_serpent_1905_tall", (1500, 220, 2400, 1820), "full"),
+        ("He rowed out to sea with the giant Hymir|and used an ox head as bait.", "He rowed out to sea with the giant Hee-mir and used an ox head as bait.", "doepler_thor_serpent_1905", (1100, 0, 2400, 1272), "fit"),
+        ("The serpent bit.|Thor pulled so hard his feet broke through the boat.", None, "doepler_thor_serpent_1905", (0, 0, 2400, 1272), "fit"),
+        ("Serpent and god|stared at each other.", None, "doepler_thor_serpent_1905", (500, 0, 2100, 1272), "fit"),
+        ("Then the terrified giant|cut the line.", None, "doepler_thor_serpent_1905", (1100, 0, 2400, 1272), "fit"),
+    ], end=("doepler_thor_serpent_1905", (0, 0, 2400, 1272))),
+    "goats": dict(series="NORSE MYTHS", label="THOR", seed=127, bpm=62, music=("../audio/thunder-of-the-gods.mp3", 30.0),
+        end_text=("Would you have", "eaten the goats?"), scenes=[
+        ("Thor ate his goats|and brought them back to life.", None, "winge_thor_giants_1872_tall", (0, 1450, 900, 2451), "full"),
+        ("Two goats pulled his chariot.|One night, he cooked them for dinner.", None, "winge_thor_giants_1872", (0, 1100, 1280, 1851), "fit"),
+        ("He told everyone to throw the bones|onto the goatskins.", None, "winge_thor_giants_1872", (0, 0, 1280, 1851), "fit"),
+        ("At dawn he raised his hammer,|and the goats stood up.", None, "winge_thor_giants_1872", (400, 0, 1000, 600), "fit"),
+        ("But one was lame. A boy had split|a thigh bone for the marrow.", None, "winge_thor_giants_1872", (0, 1100, 1280, 1851), "fit"),
+    ], end=("winge_thor_giants_1872", (0, 0, 1280, 1851))),
     # 9 Dec — The Norse Saga Ep. 10 (Gylfaginning 34, trans. Brodeur 1916). Opening B (Hugin): the serpent on frame 0.
     "ep10": dict(label="EP. 10", seed=101, bpm=60, music=("../audio/born-in-the-dark_inst.mp3", 0.0),
         end_text=("Wolf, serpent or Hel:", "which one would you fear?"), scenes=[
