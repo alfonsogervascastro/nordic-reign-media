@@ -32,6 +32,19 @@ TEXT_Y = 300
 END = ("Full episode on the profile.", None)
 
 SHORTS = {
+    # 9 Dec — The Norse Saga Ep. 10 (Gylfaginning 34, trans. Brodeur 1916). Opening B (Hugin): the serpent on frame 0.
+    "ep10": dict(label="EP. 10", seed=101, bpm=60, music=("../audio/born-in-the-dark_inst.mp3", 0.0),
+        end_text=("Wolf, serpent or Hel:", "which one would you fear?"), scenes=[
+        ("Odin threw Loki's son|into the sea.", None, "doepler_thor_serpent_1905_tall", (550, 200, 1650, 1972), "full"),
+        ("Loki had three children|with the giantess Angrboda:", "Loki had three children with the giantess Angr-botha:", "pogany_children_of_loki_1920", (0, 0, 2400, 1326), "fit"),
+        ("a wolf, a serpent,|and a daughter called Hel.", None, "pogany_children_of_loki_1920", (150, 0, 1250, 900), "fit"),
+        ("A prophecy warned the gods:|these three would bring disaster.", None, "rosen_odin_wanderer_1886", (300, 450, 1300, 1350), "fit"),
+        ("Odin threw the serpent into the deep sea.|It grew until it circled all the land,", None, "doepler_thor_serpent_1905", (0, 0, 1500, 1272), "fit"),
+        ("biting its own tail.", None, "pogany_children_of_loki_1920", (100, 700, 1500, 1326), "fit"),
+        ("Hel he cast into Niflheim,|to rule those who die of sickness or old age.", "Hel he cast into Nifl-hame, to rule those who die of sickness or old age.", "pogany_children_of_loki_1920", (1750, 0, 2400, 1326), "fit"),
+        ("She is half blue-black,|half the colour of flesh.", None, "pogany_children_of_loki_1920", (1850, 0, 2350, 600), "fit"),
+        ("The wolf, Fenrir, stayed with the gods.|Only Týr dared to feed him.", "The wolf, Fenrir, stayed with the gods. Only Teer dared to feed him.", "bauer_tyr_fenrir_1911", (0, 1250, 2058, 2200), "fit"),
+    ], end=("pogany_children_of_loki_1920", (0, 0, 2400, 1326))),
     # 8 Dec — SHOW vs SAGAS 1 (Saxo, Gesta Danorum 9, trans. Elton 1894)
     "lagertha": dict(series="SHOW vs SAGAS", label="VIKINGS", seed=81, bpm=64, music=("../audio/the-bride-in-thunder_inst.mp3", 0.0),
         end_text=("Show or saga:", "which Lagertha wins?"), scenes=[
