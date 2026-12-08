@@ -2,6 +2,52 @@
 
 Este repositorio aloja los vídeos que se publican en Instagram y YouTube a través de Metricool, y el motor que los genera. Es la fuente de verdad para la tarea semanal.
 
+## REGLAS VIGENTES (8 dic 2026; aprobadas por Alfonso)
+
+**Si algo de más abajo contradice esta sección, manda esta sección.** Lo de abajo es contexto e histórico (cómo se llegó a cada regla). Al cambiar una regla, cámbiala aquí con fecha y marca la antigua como sustituida.
+
+**Calendario diario (Europe/Madrid). Nunca Facebook.**
+
+| Hora | Qué | Redes | Notas |
+| --- | --- | --- | --- |
+| 16:00 | Vídeo principal del día | YouTube (publicación sola) | `type short`, título con `#shorts`, `videoCoverMilliseconds 400`, 5 hashtags |
+| 18:00 | El mismo vídeo | Instagram REEL | `videoThumbnailUrl` (portada de `covers.py`), `firstCommentText`, 5 hashtags |
+| 18:00 | El mismo vídeo | TikTok (publicación aparte) | `title`, portada, 10 hashtags (5 + 5 generales), sin primer comentario |
+| 18:30 | Historia | Instagram STORY | `<fecha>_story.jpg`, sin texto |
+| 21:00 | Short corto de mito (serie NORSE MYTHS u otro dato) | TikTok + YouTube (dos publicaciones) | No va a Instagram. `engine/short.py` |
+| Jueves 12:00 | Clip de estribillo de una canción del álbum | Instagram REEL + TikTok | No va a YouTube. Plan de canciones en «Cambios del 24 nov» |
+| 1.er martes del mes 12:00 | Noticias vikingas del mes | Instagram, TikTok y YouTube | Siguiente: 5 ene |
+
+**Serie del vídeo principal por día:**
+
+| Día | Serie | Fuente / regla |
+| --- | --- | --- |
+| Martes | SHOW vs SAGAS | Banco de temas abajo. Siguiente: 22 dic |
+| Miércoles y sábado | THE NORSE SAGA · EP. n | Tabla de episodios. Siguiente: Ep. 12 (miér. 16 dic) |
+| Jueves | WORDS FROM THE NORTH | |
+| Viernes | REAL VIKINGS / MYTH vs HISTORY, alternos | 11 dic fue REAL VIKINGS → 18 dic MYTH vs HISTORY |
+| Domingo | HÁVAMÁL | Solo Bellows (1923) |
+| Lunes | RUNE n/24 | Siguiente: Gebo (7/24), lunes 21 dic |
+
+**Cómo es cada vídeo (todas las series):**
+- Motor: `engine/short.py` (9:16, voz Kokoro `am_michael`, subtítulos palabra a palabra). Todo lo que se lee en pantalla lo dice la voz. Escena solo de texto: centrada en vertical.
+- Duración: máximo 30 s fuera de la saga; saga, menos de 60 s.
+- **Apertura B (regla desde el 8 dic):** imagen fuerte y la frase gancho visibles en el fotograma 0. La cara o el objeto clave no puede quedar bajo la franja del texto: si el recorte lo tapa, usar una versión `images/<cuadro>_tall.jpg` (cuadro con franja superior difuminada) y poner la cara hacia el 45 % de la altura.
+- Imágenes: solo cuadros y grabados de dominio público. Sin desnudos en ningún gancho ni en nada que vaya a Instagram. Vídeo de archivo: solo CC0, dominio público o CC BY (no SA), tomas firmes, crédito en el texto.
+- Cierre: una pregunta de opinión o identidad (`end_text`), dicha en voz. La saga, sin cierre de tatuaje; su texto dice «The Norse Saga, episode n. Start from the prologue on the profile.»
+- Etiqueta de IA en las tres redes en todo lo que lleve voz o música hecha con Suno (`isAiGenerated`, `isAiGeneratedContent`, `isAigc`). Las historias, no.
+- Texto de la publicación: gancho, cuerpo, pregunta, fuente primaria, «Art: …», «Soundtrack: <canción> by Nordic Reign.», hashtags. Nunca «we/our/us». Sin rastro de IA (ver «marketingskills», punto 5). No suavizar las fuentes.
+- **Control de calidad antes de programar:** `python3 engine/qc.py <vídeos…>` y mirar la hoja de fotogramas que genera. Es un aviso, no un bloqueo: un plano oscuro o una pausa intencionados valen.
+
+**Suspendido (no producir hasta que Alfonso diga otra cosa):**
+- Carruseles (desde el 21 nov; los que se publicaron no funcionaron: 9–32 vistas). Las menciones a «2 carruseles por semana» más abajo están sustituidas.
+- Reel de Instagram con audio oficial y aviso al móvil (desde el 24 nov).
+- Nombres en runas como serie fija (sustituida el 8 dic por SHOW vs SAGAS; solo si alguien pide su nombre).
+- Reels de prueba de Instagram (A/B formal): hasta 200 seguidores en Instagram. Mientras, solo se comparan cambios grandes (más de 10 puntos en la tasa de salto), con la misma serie de la semana anterior.
+- Tatuajes de nudos matemáticos (retirados el 1 dic).
+
+**Rutina de la tarea del domingo:** 1) leer el documento de Hugin; 2) métricas (`metrics/AAAA-MM-DD.md`); 3) `getScheduledPosts` y producir solo los días que falten hasta 7 días por delante, siguiendo estas tablas; 4) `qc.py`; 5) programar y verificar; 6) añadir a las listas de YouTube los Shorts de la semana (Studio → Contenido → Shorts → marcar → «Add to playlist»); 7) ESTADO.md, documento del proyecto y relevo a Hugin.
+
 ## Coordinación con Hugin (desde el 4 dic)
 
 Alfonso trabaja también con Hugin (ChatGPT). El documento compartido es «Nordic Reign | Hugin y Claude» (Google Doc `1aaYwT1OTMe6eynehNDDKjIoYLDgiLHFLJEDXvvwr3kk`). Al empezar cada sesión, leerlo con Google Docs y ver si hay relevos nuevos de Hugin. Al terminar, añadir al final un relevo con fecha: qué se ha hecho, qué queda y qué se necesita de Hugin. Sin borrar ni reescribir el texto de Hugin.
@@ -17,7 +63,7 @@ La cuenta cuenta una historia, no curiosidades sueltas. La columna es **The Nors
 - Marca Metricool: `nordicreignofficial`, blogId `7741806`, zona horaria `Europe/Madrid`.
 - Redes enlazadas: Instagram (Reel), YouTube (Short) y TikTok (cuenta "Nordic Reign", enlazada el 4 nov). Cada vídeo se publica en las tres.
 - Usuario en los vídeos: `@nordicreignofficial`.
-- Publicación: un vídeo al día (Europe/Madrid). **Horas por plataforma (prueba desde el 16 nov):**
+- Publicación: ver el calendario de Reglas vigentes. Histórico de la prueba de horas (desde el 16 nov):
   - **YouTube Shorts: 16:00**, en una publicación aparte solo con YouTube (mismo vídeo, texto y `youtubeData`).
   - **Instagram + TikTok: 18:00**, en otra publicación con esas dos redes.
   - **Carruseles y extras: 12:00 entre semana, 10:00 en fin de semana.** Si un extra lleva YouTube, va en la misma publicación.
@@ -82,7 +128,7 @@ La cuenta cuenta una historia, no curiosidades sueltas. La columna es **The Nors
 | Domingo | `HÁVAMÁL` | Una estrofa del Hávamál (Bellows, 1923) o un kenning |
 | Lunes | `RUNE` · `n / 24` | Siguiente runa del Futhark |
 
-**Carruseles (desde el 13 nov, 2 por semana, Instagram + TikTok, 12:00 entre semana / 10:00 en fin de semana, sin YouTube):**
+**[SUSPENDIDO, ver Reglas vigentes] Carruseles (desde el 13 nov, 2 por semana, Instagram + TikTok, 12:00 entre semana / 10:00 en fin de semana, sin YouTube):**
 - **Miércoles · Myth vs History**: 5 mitos o datos de una lista con su fuente (`python3 carousel.py myths` como ejemplo; añade una función nueva por tema). Temas usados: «5 things Vikings never did», «Were Vikings tattooed?» (`python3 carousel.py tattooed`), «Vikings in America» (`python3 carousel.py vinland`), «Viking graffiti» (`NR_MONTH=2026-12 python3 carousel.py graffiti`). La carpeta de salida se elige con `NR_MONTH`. Textos de tatuaje ya preparados en `TATTOO` para los Ep. 2–7, y los carruseles de los Ep. 6 y 7 ya generados en `2026-11/carousels/` (solo hay que programarlos).
 - **Viernes · El tatuaje del capítulo**: el del episodio publicado esa semana (`python3 carousel.py tattoo <slug>`; añade su entrada en `TATTOO` con gancho y cita de la fuente, solo Bellows 1923 o Prose Edda). Genera antes el diseño (ver Tatuajes). La plantilla va en baja resolución y con marca de agua: el tamaño completo es el producto de pago.
 - Imágenes en `AAAA-MM/carousels/`, URL pública raw de GitHub. En Metricool: `instagramData.type = POST`, `tiktokData.autoAddMusic = true` y `title`. Máx. 5 hashtags.
@@ -204,7 +250,7 @@ Para cada episodio nuevo: crea su diseño en `designs.py` antes de producir el v
 
 ## Estilo
 
-- Vídeo vertical 1080×1920, 30 fps, 15–32 s, texto en pantalla en inglés, sin voz.
+- Vídeo vertical 1080×1920, 30 fps, texto en pantalla en inglés. Duración y voz: ver Reglas vigentes (desde el 8 dic todo lleva voz).
 - Paleta: fondo #0E1116, losas #2B3038, texto #D6E2EE, secundario #8E99A6, único acento oro #E0A44A.
 - Tipografía: Cinzel (títulos), EB Garamond (texto). Las runas se dibujan con `nr.draw_rune`, nunca con una fuente.
 - Etiqueta de serie en y=196; contenido entre y=290 y y=1520. Un mensaje por pantalla, máx. ~8 palabras por línea.
@@ -296,7 +342,7 @@ La imagen debe cambiar cada 3–4 segundos y siempre haber movimiento (empuje le
 - **Programado hasta el lunes 7 dic (producido el 11 nov, a petición de Alfonso).** Domingo 15 nov: ✔ hecho (informe `metrics/2026-11-15.md`, línea base de horas anotada; semana 16–22 verificada). Domingo 22 nov: ✔ hecho (informe `metrics/2026-11-22.md`; base de YouTube completada; horas sin cambios hasta el 6 dic; 22–30 nov verificado). Domingo 29 nov: además, comparar A/B de ganchos (reel normal vs `TRIAL_REEL` de las 21:00) y volver a comparar horas con los vídeos del 19–23 nov a 8 días. Domingo 29 nov: ✔ hecho (informe `metrics/2026-11-29.md` con A/B del gancho y horas; vídeo de noticias de noviembre programado el 1 dic 12:00 en IG, TikTok y YouTube; 29 nov–7 dic verificado). Domingo 6 dic: métricas, fijar las horas definitivas y producir la semana del 8 al 14 dic (martes 8 SHOW vs SAGAS, el primero: Lagertha en *Vikings* frente a Saxo; miércoles 9 Ep. 10 «Los hijos de Loki», con voz y `audio/born-in-the-dark_inst.mp3`; jueves 10 palabras; viernes 11 REAL VIKINGS; sábado 12 Ep. 11 «La atadura de Fenrir», con voz; domingo 13 Hávamál con voz; lunes 14 runa 6/24 Kaunan, ya anunciada) y sus 2 carruseles (miércoles Myth vs History, viernes tatuaje del Ep. 8); con portadas (`covers.py`), primer comentario e historias diarias de 18:30 para esos 7 días. Alfonso usa Claude casi a diario: si en una sesión con él ya se ha producido esa semana, la tarea del domingo solo verifica. Ojo: la prueba de Metricool Starter acaba hacia el 10 dic; si la API da error de límite, avisar a Alfonso. **6 dic: la tarea no produjo nada; la semana 8–15 dic se produjo y programó a mano el 8 dic** (vídeo principal diario + short NORSE MYTHS de las 21:00 del 9 al 15 + estribillo Born in the Dark el 10; carruseles de esa semana no hechos, a la espera de la tabla única de reglas). Domingo 13 dic: métricas y producir la semana del 16 al 22 dic.
 - **Metricool Starter:** Alfonso lo contrata el 10 nov. Si `createScheduledPost` da error de límite, el plan aún no está activo: avísale. Con Starter activo, añadir como competidores (desde la web de Metricool, Analytics → Competidores) runar.hall y thevikingchronicles.
 - **Resumen mensual de noticias vikingas (aprobado 10 nov):** la tarea del domingo 29 nov produce un VÍDEO extra (no carrusel, decidido 22 nov), de 30 s como máximo y con el gancho nuevo de `engine/hook.py`, para el **martes 1 dic, 12:00** (IG + TikTok): 4–5 novedades del mes (arqueología, hallazgos, estudios) con fuente y fecha en cada diapositiva, buscadas con WebSearch; solo fuentes fiables (museos, universidades, revistas científicas, prensa seria). Repetir el primer martes de cada mes. En YouTube también, como Short a la misma hora. **Hecho el de noviembre** (`engine/v35_news_nov.py`, etiqueta `VIKING NEWS · <MES>`): sin fotos de los hallazgos (licencias), los objetos se dibujan por código (broches, espada, moneda, barco, hélice) y el texto lo dice («Illustrations drawn for this video»). Portada con clave `<fecha>_news` en `COVERS` (sin historia). Primer comentario: el de música. Siguiente: martes 5 ene (lo produce la tarea del domingo 3 ene).
-- **Reel semanal con audio oficial de Instagram:** la cuenta es de Empresa y sus canciones SÍ salen en la app, pero no en la API de Metricool. Una vez por semana (el vídeo sin voz que mejor encaje), prográmalo solo para Instagram con `autoPublish = false` y una versión del MP4 sin música (`*_nomusic.mp4`): Metricool avisa a Alfonso en el móvil y él lo publica eligiendo la canción en la app. TikTok y YouTube de ese día, con el audio incrustado como siempre.
+- **[SUSPENDIDO 24 nov, ver Reglas vigentes] Reel semanal con audio oficial de Instagram:** la cuenta es de Empresa y sus canciones SÍ salen en la app, pero no en la API de Metricool. Una vez por semana (el vídeo sin voz que mejor encaje), prográmalo solo para Instagram con `autoPublish = false` y una versión del MP4 sin música (`*_nomusic.mp4`): Metricool avisa a Alfonso en el móvil y él lo publica eligiendo la canción en la app. TikTok y YouTube de ese día, con el audio incrustado como siempre.
 - **Vigilar (15 nov):** TikTok clavado en ~250 vistas por vídeo desde el 7 nov (Fehu y Prólogo, sin distribuir); Myth vs History y el primer carrusel muy flojos en Instagram. Si el 6 dic siguen igual, proponer cambios a Alfonso (no tocar lo programado sin su OK).
 - **Antes de producir, mira `getScheduledPosts` y produce solo los días que falten.**
 - Temas ya usados (no repetir): días de la semana, palabras nórdicas en inglés, enanos de Tolkien, Týr = «dios», «rune» = secreto (rún, raunen), cascos con cuernos, vikingos y el baño (laugardagr), vikingos en América (carrusel), ¿se tatuaban? (carrusel), Birka Bj 581 (Real Vikings), grafitis vikingos (carrusel), nombre de Odín = furia, berserkers y setas, Hávamál 76, 55, 47 y 1, nombres ASTRID, ERIK, SIGRID, FREYA e INGRID.
