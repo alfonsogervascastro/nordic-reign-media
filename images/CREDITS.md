@@ -26,3 +26,6 @@
 | pogany_children_of_loki_1920.jpg | The Children of Loki (from *The Children of Odin*, low resolution) | Willy Pogány (1882–1955) | 1920 | Wikimedia Commons |
 | huard_skrymir_thor.jpg | Giant Skrymir and Thor (caption cropped) | Louis Huard (1813–1874) | 19th c. | Wikimedia Commons |
 | smith_third_gift_hammer_1902.jpg | "The third gift — an enormous hammer" | Elmer Boyd Smith (1860–1943) | 1902 | Wikimedia Commons |
+
+- arbo_valkyrie_1869: Peter Nicolai Arbo, Valkyrjen (1869), Nasjonalmuseet NG.M.00259, public domain (Wikimedia Commons).
+- arbo_hervor_1880: Peter Nicolai Arbo, Hervors død (1880), public domain (Wikimedia Commons); upscaled x4 Real-ESRGAN.

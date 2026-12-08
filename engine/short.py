@@ -32,6 +32,17 @@ TEXT_Y = 300
 END = ("Full episode on the profile.", None)
 
 SHORTS = {
+    # 8 Dec — SHOW vs SAGAS 1 (Saxo, Gesta Danorum 9, trans. Elton 1894)
+    "lagertha": dict(series="SHOW vs SAGAS", label="VIKINGS", seed=81, bpm=64, music=("../audio/the-bride-in-thunder_inst.mp3", 0.0),
+        end_text=("Show or saga:", "which Lagertha wins?"), scenes=[
+        ("Vikings got Lagertha|from one book.", None, "arbo_valkyrie_1869", (650, 250, 1350, 1000), "full"),
+        ("In the show: Ragnar's first wife,|a shieldmaiden.", None, "arbo_valkyrie_1869", (300, 100, 1600, 1500), "fit"),
+        ("Saxo's History of the Danes,|around 1200.", "Saxo's History of the Danes, around twelve hundred.", "arbo_hervor_1880", (0, 200, 1000, 1050), "fit"),
+        ("He calls her Ladgerda. She fought in front,|her hair loose over her shoulders.", None, "arbo_valkyrie_1869", (620, 260, 1380, 1050), "fit"),
+        ("Ragnar left her|for another woman.", None, "arbo_hervor_1880", (0, 0, 2400, 1511), "fit"),
+        ("She still came to save him,|with 120 ships.", "She still came to save him, with a hundred and twenty ships.", "arbo_hervor_1880", (1600, 100, 2300, 1150), "fit"),
+        ("Back home, she killed her husband|with a spearhead hidden in her gown.", None, "arbo_valkyrie_1869", (350, 20, 1050, 700), "fit"),
+    ], end=("arbo_valkyrie_1869", (0, 0, 1704, 2088))),
     # 30 Nov — Ep. 3 (Gylfaginning 16)
     "squirrel": dict(label="EP. 3", seed=23, bpm=60, music=None, scenes=[
         ("A squirrel carries insults|up the world tree.", None, "bagge_yggdrasil_1847", (850, 1300, 1250, 2050), "full"),
@@ -210,7 +221,9 @@ def build(name):
     scenes = [dict(display=s[0], say=s[1] or s[0].replace("|", " "), image=s[2], box=s[3], mode=s[4],
                    extra=s[5] if len(s) > 5 else None) for s in cfg["scenes"]]
     end_img, end_box = cfg["end"]
-    scenes.append(dict(display=END[0], say=END[0], image=end_img, box=end_box, mode="fit", extra=None))
+    end_lines = cfg.get("end_text", ("Full episode", "on the profile."))
+    end_say = " ".join(end_lines)
+    scenes.append(dict(display=end_say, say=cfg.get("end_say", end_say), image=end_img, box=end_box, mode="fit", extra=None))
     # timeline = the narration itself (lead/tail kept short: a short has no room for pauses)
     lead, tail = 0.15, 0.30
     t, segs = 0.0, []
@@ -226,10 +239,10 @@ def build(name):
     for s in scenes[1:]:
         c = Card(s["a"] + 0.02, s["b"] + 0.25, TEXT_Y, lines_for(s["display"]), gap=12)
         if s is scenes[-1]:
-            c = Card(s["a"] + 0.02, dur, TEXT_Y, [T("Full episode", 76, LIGHT), T("on the profile.", 76, GOLD)], gap=10)
+            c = Card(s["a"] + 0.02, dur, TEXT_Y, [T(end_lines[0], 76, LIGHT), T(end_lines[1], 76, GOLD)], gap=10)
         cards.append(c)
     hk = hook_lines(scenes[0]["display"])
-    label = nr.Label("THE NORSE SAGA", cfg["label"])
+    label = nr.Label(cfg.get("series", "THE NORSE SAGA"), cfg["label"])
     h_end = scenes[0]["b"]
 
     def frame(img, t):
