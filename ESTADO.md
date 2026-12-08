@@ -190,4 +190,13 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 ## 8 dic
 - La tarea del domingo 6 no produjo la semana 8–14: a las 13:00 del 8 no había nada programado. Métricas en `metrics/2026-12-08.md`; se mantiene el segundo vídeo de las 21:00 (YouTube 8→15 seguidores, shorts de las 21:00 con mediana ~400 vistas).
 - Hecho y programado hoy: SHOW vs SAGAS 1 «Vikings got Lagertha from one book» (Saxo, Gesta Danorum 9; cuadros de Arbo, que no son Lagertha y así se dice en el texto), 8 dic YouTube 16:00, IG/TikTok 18:00, historia 18:30. Ep. 10 «Los hijos de Loki» (Gylfaginning 34) con apertura B (la serpiente en el fotograma 0), 9 dic mismas horas. Ambos con `engine/short.py` (nuevas claves `series` y `end_text`). Sin short de las 21:00 el 8 dic.
-- Pendiente de la semana: jueves 10 clip de estribillo Born in the Dark (lobos, necesita el portátil) + palabras; viernes 11 REAL VIKINGS; sábado 12 Ep. 11; domingo 13 Hávamál; lunes 14 Kaunan; shorts de las 21:00 del 9 al 14. Ideas de Hugin pendientes de OK: prueba A/B de aperturas, control de calidad con ffprobe, tabla única de reglas vigentes (el PLAYBOOK se contradice sobre carruseles), página «Empieza aquí».
+- **Semana 8–15 dic programada entera** (8 dic, tarde). Vídeo principal: YouTube 16:00, IG Reel + TikTok 18:00, historia 18:30.
+  - 10 jue: clip de estribillo «Born in the Dark» (lobos, NPS, `engine/chorus_born.py`) a las 12:00 en IG + TikTok; WORDS FROM THE NORTH «Thursday» (Þórr).
+  - 11 vie: REAL VIKINGS «Leif Eriksson / L'Anse aux Meadows, 1021» (Kuitems et al., Nature 2021; Krohg 1893).
+  - 12 sáb: Ep. 11 «The Binding of Fenrir» (Gylfaginning 34; Bauer, Pogány).
+  - 13 dom: Hávamál 44 (amistad; Bellows 1923).
+  - 14 lun: Runa 6/24 Kaunan (poemas rúnicos, Dickins 1915). Siguiente lunes: Gebo.
+  - 15 mar: SHOW vs SAGAS 2 «God of War got Freya wrong» (Gylfaginning 20, 35, 49; Blommér 1852, Dollman 1909).
+  - Shorts NORSE MYTHS de las 21:00 (solo TikTok + YouTube): 9 Thor novia (Þrymskviða), 10 Elli (Gylf. 46–47), 11 guante de Skrymir (Gylf. 45), 12 cuerno y el mar (Gylf. 46–47), 13 la mosca y el mango corto (Skáldskaparmál 35), 14 pesca de la Serpiente (Gylf. 48), 15 cabras (Gylf. 44).
+  - Ganchos: las caras quedaban bajo la franja del texto → versiones `images/*_tall.jpg` (cuadro con franja superior difuminada). El short «askembla» se descartó por desnudos en el gancho.
+  - Siguiente producción: semana del 16 dic (Ep. 12, Gebo, REAL VIKINGS/MYTH vs HISTORY alterno, SHOW vs SAGAS 3). Ideas de Hugin pendientes de OK: prueba A/B de aperturas, control de calidad con ffprobe, tabla única de reglas vigentes (el PLAYBOOK se contradice sobre carruseles), página «Empieza aquí».

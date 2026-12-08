@@ -107,7 +107,7 @@ SHORTS = {
     ], end=("smith_thor_bride_1902", (0, 0, 1280, 2084))),
     "elli": dict(series="NORSE MYTHS", label="THOR", seed=122, bpm=60, music=("../audio/thunder-of-the-gods_inst.mp3", 20.0),
         end_text=("Who could beat", "old age?"), scenes=[
-        ("Thor lost a wrestling match|to an old woman.", None, "froelich_thor_elli", (850, 0, 1450, 1048), "full"),
+        ("Thor lost a wrestling match|to an old woman.", None, "froelich_thor_elli_tall", (845, 200, 1495, 1356), "full"),
         ("In the hall of Utgarda-Loki,|the giants set him a test.", "In the hall of Oot-garda Loki, the giants set him a test.", "froelich_thor_elli", (0, 0, 2400, 1048), "fit"),
         ("His opponent: Elli,|the king's old nurse.", None, "froelich_thor_elli", (700, 0, 1700, 1048), "fit"),
         ("The harder Thor pulled,|the firmer she stood.", None, "froelich_thor_elli", (500, 0, 1900, 1048), "fit"),
