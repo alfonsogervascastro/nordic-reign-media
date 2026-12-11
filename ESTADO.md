@@ -209,3 +209,10 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
   - Listas de YouTube puestas al día: saga Ep. 4–9 y runas 3–5 añadidas.
   - YouTube Studio ya muestra «Studio for Artists»: el Canal Oficial de Artista parece activo.
 
+## 11 dic
+- Métricas por serie (`metrics/2026-12-11.md`): en YouTube los datos sueltos (mediana 642) y los shorts de mito de las 21:00 (~410) rinden 5–7 veces más que los episodios de la saga (88); en Instagram la saga es lo mejor (Ep. 10 con apertura B: 1.281 vistas, 43 % de salto); TikTok da ~210 a todo. Instagram 82 seguidores, YouTube 19.
+- Cambios aprobados por Alfonso tras hablarlo con Hugin (en las Reglas vigentes del PLAYBOOK): títulos de YouTube de la saga con el gancho primero (desde el Ep. 11: «Why the Gods Feared Fenrir | The Norse Saga Ep. 11»); seguimiento de la apertura B en Ep. 11–13; runas al short de las 21:00 solo en YouTube y el lunes principal pasa a dato suelto (desde el 21 dic); clip de estribillo cada dos semanas (siguiente 24 dic); TikTok igual, pendiente de capturas de retención de Alfonso; sello de lugar y año y voto del siguiente tema en REAL VIKINGS y MYTH vs HISTORY.
+- `short.py`: extras `stamp:<texto>` (sello) y `rune:<nombre>` (runa grande). Nuevas imágenes: `rantzau_jelling_1591` y `froelich_thyre_1855` (dominio público); versiones `_tall` de Arbo (valquiria), Dollman, Winge (Loki y Sigyn), Rosen y Doepler (Ragnarök).
+- Semana 16–22 dic producida el 11 dic: Ep. 12 (martillo), Yule, valquirias (MYTH vs HISTORY), Ep. 13 (Thor novia), Hávamál 21, Harald Bluetooth (REAL VIKINGS), Marvel y Loki (SHOW vs SAGAS); shorts Naglfar, gatos de Freyja, Hervor, muérdago, Sigyn, Gebo (lunes, solo YouTube) y Vídar.
+- AUTUMN en runas: vídeo enviado por Alfonso a la seguidora de TikTok (@gdottequeenhall); la versión con mención (`2026-12-11_name_autumn_tag.mp4`) solo se publica si ella dice que sí.
+

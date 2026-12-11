@@ -242,6 +242,140 @@ SHORTS = {
         ("The giant lost his bet,|and Thor killed him.", None, "winge_thor_giants_1872", (250, 0, 1050, 1000), "fit"),
         ("Later, Loki gave birth to a foal|with eight legs: Sleipnir.", "Later, Loki gave birth to a foal with eight legs: Slayp-neer.", "froelich_odin_ravens_1895", (50, 450, 1100, 1050), "fit"),
     ], end=("froelich_odin_ravens_1895", (0, 0, 1328, 1152))),
+    # ===== Semana 16–22 dic (producida el 11 dic) =====
+    # 16 Dec main — Ep. 12 (Skáldskaparmál 35)
+    "ep12": dict(label="EP. 12", seed=131, bpm=62, music=("../audio/forge-of-svartalfheim_inst.mp3", 0.0),
+        end_text=("Which treasure", "would you take?"), scenes=[
+        ("Thor's hammer was made|because Loki cut a woman's hair.", None, "smith_third_gift_hammer_1902", (650, 460, 1450, 1882), "full"),
+        ("Loki cut off the golden hair of Sif,|Thor's wife.", None, "smith_third_gift_hammer_1902", (950, 0, 1462, 800), "fit"),
+        ("To save his skin, he had dwarves|make her new hair of real gold.", None, "smith_third_gift_hammer_1902", (0, 0, 1100, 1100), "fit"),
+        ("The same smiths made a ship that folds like cloth,|and Odin's spear, Gungnir.", "The same smiths made a ship that folds like cloth, and Odin's spear, Goong-neer.", "smith_third_gift_hammer_1902", (500, 1750, 1462, 2400), "fit"),
+        ("Then Loki bet his head|that no one could do better.", None, "rackham_buzzing_fly_1901", (0, 1100, 1100, 2150), "fit"),
+        ("The dwarf Sindri forged a golden boar,|the ring Draupnir, and a hammer.", "The dwarf Sin-dree forged a golden boar, the ring Drowp-neer, and a hammer.", "smith_third_gift_hammer_1902", (0, 1550, 900, 2050), "fit"),
+        ("Loki, as a fly, stung his brother at the bellows.|The hammer's handle came out short.", None, "rackham_buzzing_fly_1901", (0, 0, 1600, 1300), "fit"),
+        ("The gods still chose the hammer, Mjölnir.|Loki lost his bet.", "The gods still chose the hammer, Myol-neer. Loki lost his bet.", "smith_third_gift_hammer_1902", (750, 1000, 1462, 1550), "fit"),
+        ("The dwarf could have his head, but not his neck.|So he sewed Loki's lips shut.", None, "rackham_buzzing_fly_1901", (0, 1100, 1100, 2150), "fit"),
+    ], end=("smith_third_gift_hammer_1902", (0, 0, 1462, 2400))),
+    # 17 Dec main — WORDS: Yule (Heimskringla, Hákonar saga góða 15)
+    "yule": dict(series="WORDS FROM THE NORTH", label="YULE", seed=132, bpm=60, music=("../audio/before-the-end-begins.mp3", 0.0),
+        end_text=("What do you call", "Christmas at home?"), scenes=[
+        ("Yule is older|than Christmas in the North.", None, "rosen_odin_wanderer_1886_tall", (650, 640, 1550, 2240), "full"),
+        ("In Old Norse, the midwinter feast|was called jól.", "In Old Norse, the midwinter feast was called yole.", "rosen_odin_wanderer_1886", (300, 450, 1300, 1350), "fit"),
+        ("Snorri says it began on midwinter night|and lasted three days.", None, "rosen_odin_wanderer_1886", (0, 0, 1637, 2400), "fit"),
+        ("Then King Hákon the Good made a law:|Yule would be held with Christmas.", "Then King How-kon the Good made a law: Yule would be held with Christmas.", "froelich_thyre_1855", (950, 0, 1957, 1106), "fit"),
+        ("The name stayed. Christmas is still jul|in Danish, Swedish and Norwegian.", "The name stayed. Christmas is still yool in Danish, Swedish and Norwegian.", "rosen_odin_wanderer_1886", (300, 450, 1300, 1350), "fit"),
+        ("In Icelandic it is jól.|And English kept its own word: Yule.", "In Icelandic it is yole. And English kept its own word: Yule.", "rosen_odin_wanderer_1886", (0, 0, 1637, 2400), "fit"),
+    ], end=("rosen_odin_wanderer_1886", (0, 0, 1637, 2400))),
+    # 18 Dec main — MYTH vs HISTORY: valkyries (Njáls saga 157, Darraðarljóð)
+    "valk": dict(series="MYTH vs HISTORY", label="VALKYRIES", seed=133, bpm=62, music=("../audio/hall-of-illusions_inst.mp3", 0.0),
+        end_text=("Comment which myth", "I should check next."), scenes=[
+        ("Valkyries weren't angels.|They wove with human guts.", None, "arbo_valkyrie_1869_tall", (60, 445, 904, 1945), "full"),
+        ("Painters and opera made them|beautiful maidens riding to battle.", None, "arbo_valkyrie_1869_tall", (0, 700, 1704, 2788), "fit"),
+        ("But valkyrie means|chooser of the slain.", None, "arbo_valkyrie_1869_tall", (200, 900, 1400, 2000), "fit"),
+        ("In Njál's saga, on the day of a great battle,|a man looks into a hut and sees women at a loom.", "In Nyowl's saga, on the day of a great battle, a man looks into a hut and sees women at a loom.", "arbo_valkyrie_1869_tall", (700, 1900, 1704, 2600), "fit", "stamp:CLONTARF · 1014"),
+        ("The weights were men's heads.|The threads, men's guts.", None, "arbo_valkyrie_1869_tall", (800, 2000, 1704, 2550), "fit"),
+        ("A sword was the shuttle,|and arrows were the reels.", None, "arbo_valkyrie_1869_tall", (250, 800, 1300, 1700), "fit"),
+    ], end=("arbo_valkyrie_1869_tall", (0, 700, 1704, 2788))),
+    # 19 Dec main — Ep. 13 (Þrymskviða)
+    "ep13": dict(label="EP. 13", seed=134, bpm=62, music=("../audio/the-bride-in-thunder_inst.mp3", 0.0),
+        end_text=("Who played it best:", "Thor or Loki?"), scenes=[
+        ("The giant wanted a bride.|He got Thor.", None, "smith_thor_bride_1902", (350, 0, 1050, 1244), "full"),
+        ("Thor woke up,|and his hammer was gone.", None, "winge_thor_giants_1872", (250, 0, 1050, 800), "fit"),
+        ("The giant Thrym had hidden it|eight miles under the earth.", "The giant Thrim had hidden it eight miles under the earth.", "winge_thor_giants_1872", (400, 0, 1000, 600), "fit"),
+        ("His price: the goddess Freyja|as his wife.", "His price: the goddess Freya as his wife.", "blommer_freja_1852", (690, 50, 1010, 440), "fit"),
+        ("Freyja raged so hard|her necklace burst.", "Freya raged so hard her necklace burst.", "blommer_freja_1852", (690, 50, 1010, 440), "fit"),
+        ("Heimdall had an idea:|dress Thor as the bride.", "Hame-dahl had an idea: dress Thor as the bride.", "smith_thor_bride_1902", (200, 300, 1100, 1500), "fit"),
+        ("Loki went with him|as the bridesmaid.", None, "smith_thor_bride_1902", (0, 300, 700, 1700), "fit"),
+        ("At the feast, the bride ate an ox, eight salmon,|and drank three casks of mead.", None, "smith_thor_bride_1902", (100, 200, 1200, 2000), "fit"),
+        ("Loki explained: she had fasted eight nights,|longing to be here.", None, "smith_thor_bride_1902", (0, 300, 700, 1700), "fit"),
+        ("Then they laid the hammer|in the bride's lap.", None, "smith_thor_bride_1902", (350, 800, 1000, 1700), "fit"),
+        ("Thor laughed, took it,|and killed Thrym and all his kin.", "Thor laughed, took it, and killed Thrim and all his kin.", "winge_thor_giants_1872", (250, 0, 1050, 800), "fit"),
+    ], end=("smith_thor_bride_1902", (0, 0, 1280, 2084))),
+    # 20 Dec main — HÁVAMÁL 21 (Bellows 1923)
+    "havamal21": dict(series="HÁVAMÁL", label="21", seed=135, bpm=58, music=("../audio/odins-sacrifice.mp3", 30.0),
+        end_text=("Who needs to hear this", "before Christmas?"), scenes=[
+        ("Odin's rule|for the feast.", None, "rosen_odin_wanderer_1886_tall", (650, 640, 1550, 2240), "full"),
+        ("The herds know well|when home they shall fare,", None, "hamiltonsmith_aurochs_1827", (0, 0, 2400, 1432), "fit"),
+        ("and then from the grass|they go;", None, "hamiltonsmith_aurochs_1827", (300, 0, 1500, 900), "fit"),
+        ("but the foolish man|his belly's measure", None, "rosen_odin_wanderer_1886", (300, 450, 1300, 1350), "fit"),
+        ("shall never know|aright.", None, "rosen_odin_wanderer_1886", (0, 0, 1637, 2400), "fit"),
+        ("Even cattle know when to stop eating.|Fools don't.", None, "hamiltonsmith_aurochs_1827", (0, 0, 2400, 1432), "fit"),
+    ], end=("rosen_odin_wanderer_1886", (0, 0, 1637, 2400))),
+    # 21 Dec main — REAL VIKINGS: Harald Bluetooth (Jelling stone DR 42; Bluetooth SIG)
+    "bluetooth": dict(series="REAL VIKINGS", label="HARALD BLUETOOTH", seed=136, bpm=62, music=("../audio/thunder-of-the-gods_inst.mp3", 0.0),
+        end_text=("Comment which Viking", "comes next."), scenes=[
+        ("Your phone's Bluetooth|is named after a Viking king.", None, "rantzau_jelling_1591", (500, 60, 900, 771), "full"),
+        ("Harald Bluetooth ruled Denmark|in the 900s.", "Harald Bluetooth ruled Denmark in the nine hundreds.", "rantzau_jelling_1591", (0, 0, 1348, 520), "fit", "stamp:JELLING · c. 965"),
+        ("At Jelling he raised a stone|for his parents, Gorm and Thyra.", "At Yelling he raised a stone for his parents, Gorm and Teera.", "froelich_thyre_1855", (300, 0, 1000, 1106), "fit"),
+        ("Its runes say he won all of Denmark and Norway,|and made the Danes Christian.", None, "rantzau_jelling_1591", (520, 150, 900, 480), "fit"),
+        ("In 1996, an Intel engineer|made his name a code name.", "In nineteen ninety-six, an Intel engineer made his name a code name.", "rantzau_jelling_1591", (0, 0, 1348, 805), "fit"),
+        ("The logo is two runes joined:|H and B, his initials.", None, "rantzau_jelling_1591", (0, 520, 1348, 805), "fit"),
+    ], end=("rantzau_jelling_1591", (0, 0, 1348, 805))),
+    # 22 Dec main — SHOW vs SAGAS 3: Marvel's Loki (Gylfaginning 33; Lokasenna 9)
+    "marvel": dict(series="SHOW vs SAGAS", label="MARVEL", seed=137, bpm=64, music=("../audio/inside-the-lie.mp3", 0.0),
+        end_text=("Show or saga:", "which Loki wins?"), scenes=[
+        ("Marvel turned Loki's mother|into his father.", None, "winge_loki_sigyn_1863_tall", (390, 435, 1010, 1535), "full"),
+        ("In the films, Laufey is a frost giant king|and Loki's father.", "In the films, Low-fay is a frost giant king and Loki's father.", "pogany_children_of_loki_1920", (0, 0, 2400, 1326), "fit"),
+        ("In Snorri's Edda, Laufey is his mother.|His father is the giant Fárbauti.", "In Snorri's Edda, Low-fay is his mother. His father is the giant Far-bow-tee.", "winge_loki_sigyn_1863_tall", (300, 650, 1300, 1500), "fit"),
+        ("The films make him|Thor's adopted brother.", None, "pogany_children_of_loki_1920", (150, 200, 1100, 800), "fit"),
+        ("In the poems he is Odin's blood brother:|he reminds Odin they once mixed their blood.", None, "rosen_odin_wanderer_1886", (300, 450, 1300, 1350), "fit"),
+    ], end=("pogany_children_of_loki_1920", (0, 0, 2400, 1326))),
+    # ---- shorts de las 21:00 ----
+    "naglfar": dict(series="NORSE MYTHS", label="RAGNARÖK", seed=141, bpm=60, music=("../audio/before-the-end-begins.mp3", 20.0),
+        end_text=("Will you trim yours", "tonight?"), scenes=[
+        ("Trim your nails.|The end of the world depends on it.", None, "doepler_ragnarok_1905_tall", (400, 200, 1466, 2095), "full"),
+        ("At Ragnarök, a ship called Naglfar|brings the giants to battle.", "At Ragnarok, a ship called Nagl-far brings the giants to battle.", "doepler_ragnarok_1905", (0, 0, 2400, 1895), "fit"),
+        ("Snorri says it is made|of dead men's nails.", None, "doepler_ragnarok_1905", (400, 0, 1700, 1000), "fit"),
+        ("Everyone who dies with untrimmed nails|adds to the ship.", None, "doepler_ragnarok_1905", (0, 700, 2400, 1895), "fit"),
+        ("So people were warned|to keep their nails short.", None, "doepler_ragnarok_1905", (0, 0, 2400, 1895), "fit"),
+    ], end=("doepler_ragnarok_1905", (0, 0, 2400, 1895))),
+    "cats": dict(series="NORSE MYTHS", label="FREYJA", seed=142, bpm=62, music=("../audio/the-bride-in-thunder_inst.mp3", 30.0),
+        end_text=("Cats or goats:", "what would pull yours?"), scenes=[
+        ("Freyja's chariot|is pulled by cats.", "Freya's chariot is pulled by cats.", "blommer_freja_1852", (690, 50, 1010, 440), "fit"),
+        ("Freyja is the goddess of love,|and Snorri says it plainly:", "Freya is the goddess of love, and Snorri says it plainly:", "blommer_freja_1852", (690, 50, 1010, 440), "fit"),
+        ("she drives her cats|and sits in a chariot.", None, "blommer_freja_1852", (1100, 850, 1920, 1287), "fit"),
+        ("Thor's chariot is pulled by goats.|Hers, by cats.", None, "blommer_freja_1852", (690, 50, 1010, 440), "fit"),
+    ], end=("blommer_freja_1852", (1100, 850, 1920, 1287))),
+    "hervor": dict(series="NORSE MYTHS", label="HERVOR", seed=143, bpm=60, music=("../audio/chains-beneath-the-mountain_inst.mp3", 20.0),
+        end_text=("Would you have", "taken the sword?"), scenes=[
+        ("She woke her dead father|to take his sword.", None, "arbo_hervor_1880", (200, 0, 1000, 1400), "full"),
+        ("Hervor sailed alone to Samsey,|where her father lay in his grave mound.", "Her-vor sailed alone to Sahm-say, where her father lay in his grave mound.", "arbo_hervor_1880", (0, 0, 2400, 1511), "fit"),
+        ("At night, among the grave fires,|she called him by name.", None, "arbo_hervor_1880", (200, 0, 1100, 750), "fit"),
+        ("She demanded Tyrfing,|a sword made by dwarves.", "She demanded Teer-fing, a sword made by dwarves.", "arbo_hervor_1880", (1100, 600, 1700, 1100), "fit"),
+        ("He warned her: it would destroy|all her kin. She took it.", None, "arbo_hervor_1880", (500, 700, 1500, 1300), "fit"),
+    ], end=("arbo_hervor_1880", (0, 0, 2400, 1511))),
+    "mistletoe": dict(series="NORSE MYTHS", label="BALDR", seed=144, bpm=58, music=("../audio/nine-days-below.mp3", 0.0),
+        end_text=("Still want a kiss", "under the mistletoe?"), scenes=[
+        ("Only one plant|could kill a god.", None, "dollman_frigg_1909_tall", (600, 108, 1556, 1808), "full"),
+        ("Baldr's mother Frigg made everything swear|never to harm him.", "Bal-der's mother Frigg made everything swear never to harm him.", "dollman_frigg_1909", (600, 0, 2000, 1000), "fit"),
+        ("Fire and water, iron and stone,|trees, beasts and sickness.", None, "dollman_frigg_1909", (0, 0, 2751, 1868), "fit"),
+        ("She skipped one small plant, mistletoe.|She thought it too young to ask.", None, "dollman_frigg_1909", (900, 100, 1700, 900), "fit"),
+        ("Loki found it, gave it to blind Höd,|and Baldr fell dead.", "Loki found it, gave it to blind Huth, and Bal-der fell dead.", "dollman_frigg_1909", (0, 0, 2751, 1868), "fit"),
+    ], end=("dollman_frigg_1909", (0, 0, 2751, 1868))),
+    "sigyn": dict(series="NORSE MYTHS", label="LOKI", seed=145, bpm=58, music=("../audio/chains-beneath-the-mountain_inst.mp3", 0.0),
+        end_text=("Would you hold the bowl", "for Loki?"), scenes=[
+        ("Earthquakes are Loki|trying to break free.", None, "winge_loki_sigyn_1863_tall", (390, 435, 1010, 1535), "full"),
+        ("The gods bound him in a cave|and hung a snake above his face.", None, "winge_loki_sigyn_1863_tall", (0, 600, 1600, 2684), "fit"),
+        ("His wife Sigyn holds a bowl|to catch the venom.", None, "winge_loki_sigyn_1863_tall", (300, 650, 1300, 1600), "fit"),
+        ("When it fills, she goes to empty it,|and the venom drips on him.", None, "winge_loki_sigyn_1863_tall", (600, 1400, 1600, 2684), "fit"),
+        ("He writhes so hard the earth shakes.|Snorri says: that is an earthquake.", None, "winge_loki_sigyn_1863_tall", (0, 600, 1600, 2684), "fit"),
+    ], end=("winge_loki_sigyn_1863_tall", (0, 600, 1600, 2684))),
+    "gebo": dict(series="RUNE  7 / 24", label="GEBO", seed=146, bpm=60, music=("../audio/hall-of-illusions_inst.mp3", 20.0),
+        end_text=("Who would you give", "this rune to?"), scenes=[
+        ("This rune|means a gift.", None, "rosen_odin_wanderer_1886_tall", (650, 640, 1550, 2240), "full"),
+        ("Rune 7 of 24: Gebo,|the sound G.", "Rune seven of twenty-four: Geh-bo, the sound G.", "rosen_odin_wanderer_1886", (300, 450, 1300, 1350), "fit", "rune:gebo"),
+        ("Only the Old English poem keeps it:|generosity brings credit and honour.", None, "rosen_odin_wanderer_1886", (0, 0, 1637, 2400), "fit"),
+        ("It is help for broken men|who have nothing else.", None, "rosen_odin_wanderer_1886", (300, 450, 1300, 1350), "fit"),
+        ("The Norse poems skip it:|their alphabet had no G rune.", None, "rosen_odin_wanderer_1886", (0, 0, 1637, 2400), "fit", "rune:gebo"),
+    ], end=("rosen_odin_wanderer_1886", (0, 0, 1637, 2400))),
+    "vidarr": dict(series="NORSE MYTHS", label="RAGNARÖK", seed=147, bpm=60, music=("../audio/born-in-the-dark_inst.mp3", 0.0),
+        end_text=("Will you throw", "your scraps away?"), scenes=[
+        ("Throw away your shoe scraps.|A god needs them.", None, "bauer_tyr_fenrir_1911", (1150, 850, 1950, 2150), "full"),
+        ("At Ragnarök, the wolf Fenrir|swallows Odin.", "At Ragnarok, the wolf Fenrir swallows Odin.", "doepler_ragnarok_1905", (0, 0, 2400, 1895), "fit"),
+        ("His son Vídar steps on the wolf's lower jaw|and tears it apart.", "His son Vee-dar steps on the wolf's lower jaw and tears it apart.", "bauer_tyr_fenrir_1911", (0, 1100, 2058, 2250), "fit"),
+        ("His shoe is made from the scraps|people cut from their shoes.", None, "bauer_tyr_fenrir_1911", (300, 1300, 1300, 2000), "fit"),
+        ("So whoever wants to help the gods|should throw those scraps away.", None, "doepler_ragnarok_1905", (0, 0, 2400, 1895), "fit"),
+    ], end=("doepler_ragnarok_1905", (0, 0, 2400, 1895))),
 }
 
 # ---------------- pictures ----------------
@@ -332,6 +466,25 @@ def runes_overlay(img, k):
     for i, r in enumerate(names):
         nr.draw_rune(img, r, 150 + i * 165, 1560, 120, 190, (k * 1.6 - i * 0.12) * 1.4)
 
+def stamp_overlay(img, text, k):
+    """Place/date stamp (REAL VIKINGS, MYTH vs HISTORY), e.g. "JELLING · c. 965": small caps in gold low on the picture."""
+    op = max(0.0, min(1.0, (k - 0.05) / 0.12))
+    if op <= 0:
+        return
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    f = nr.font("title", 46)
+    bb = d.textbbox((0, 0), text, font=f)
+    w, h = bb[2] - bb[0], bb[3] - bb[1]
+    x, y = (W - w) / 2, 1640
+    d.rectangle([x - 34, y - 22, x + w + 34, y + h + 30], fill=(10, 10, 14, int(170 * op)), outline=GOLD + (int(200 * op),), width=2)
+    d.text((x - bb[0], y - bb[1]), text, font=f, fill=GOLD + (int(255 * op),))
+    img.alpha_composite(lay)
+
+def rune_overlay(img, rune, k):
+    """One big rune carved in over the lower picture (RUNE n/24 shorts)."""
+    nr.draw_rune(img, rune, W / 2 - 110, 1330, 220, 380, min(1.0, k * 2.2), width=22)
+
 def wrap(text, col):
     """One line if it fits at 70-58 px; otherwise two balanced lines at 64 px."""
     d = ImageDraw.Draw(Image.new("RGBA", (W, H)))
@@ -398,8 +551,13 @@ def build(name):
             k = ease((t - s["a"]) / XF) if i == 1 else 1.0
             img.alpha_composite(Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 0)), BAND, k) if k < 1 else BAND)
             label.draw(img, t - h_end, dur - h_end)
+            kk = (t - s["a"]) / (s["b"] - s["a"])
             if s["extra"] == "runes":
-                runes_overlay(img, (t - s["a"]) / (s["b"] - s["a"]))
+                runes_overlay(img, kk)
+            elif s["extra"] and s["extra"].startswith("stamp:"):
+                stamp_overlay(img, s["extra"][6:], kk)
+            elif s["extra"] and s["extra"].startswith("rune:"):
+                rune_overlay(img, s["extra"][5:], kk)
         for c in cards:
             c.draw(img, t)
     return cfg, segs, dur, frame, cards
