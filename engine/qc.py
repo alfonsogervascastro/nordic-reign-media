@@ -100,11 +100,17 @@ def check(path, out_dir, max_dur=None):
         warn.append("sin pista de audio")
     (ok if 0 < dur <= max_dur + 0.5 else warn).append(f"{dur:.1f} s (máx. {max_dur:.0f})")
 
+    if not (v and a):
+        warn.append("negros, imagen quieta, silencios y sonoridad NO medidos (falta una pista)")
     if v and a:
         d = detect(path)
-        if d["lufs"] is not None:
+        if d["lufs"] is None:
+            warn.append("sonoridad NO medida (ffmpeg no devolvió LUFS)")
+        else:
             (ok if -17 <= d["lufs"] <= -11 else warn).append(f"{d['lufs']:.1f} LUFS")
-        if d["peak"] is not None and d["peak"] > -0.5:
+        if d["peak"] is None:
+            warn.append("pico NO medido")
+        elif d["peak"] > -0.5:
             warn.append(f"pico {d['peak']:.1f} dBFS (riesgo de saturación)")
         for s, e in d["black"]:
             warn.append(f"negro {s:.1f}–{e:.1f} s")
