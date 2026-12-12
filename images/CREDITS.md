@@ -33,3 +33,5 @@
 | blommer_freja_1852.jpg | Freja Seeking Her Husband | Nils Blommér (1816–1853) | 1852 | Wikimedia Commons (Nationalmuseum), public domain |
 | dollman_frigg_1909.jpg | Frigg spinning the clouds | John Charles Dollman (1851–1934) | 1909 | Wikimedia Commons, public domain |
 | *_tall.jpg | same paintings with a blurred mirrored strip added on top so the hook frame can sit lower | — | — | derived |
+| rantzau_jelling_1591.jpg | Prospect of Jelling with the mounds and runestones (Monumenta Danica) | Heinrich Rantzau (1526–1598) | 1591 | Wikimedia Commons, public domain |
+| froelich_thyre_1855.jpg | Thyra Danebod | Lorenz Frølich (1820–1908) | 1855 | Wikimedia Commons, public domain |
