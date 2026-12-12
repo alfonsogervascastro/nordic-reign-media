@@ -216,3 +216,9 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - Semana 16–22 dic producida el 11 dic: Ep. 12 (martillo), Yule, valquirias (MYTH vs HISTORY), Ep. 13 (Thor novia), Hávamál 21, Harald Bluetooth (REAL VIKINGS), Marvel y Loki (SHOW vs SAGAS); shorts Naglfar, gatos de Freyja, Hervor, muérdago, Sigyn, Gebo (lunes, solo YouTube) y Vídar.
 - AUTUMN en runas: vídeo enviado por Alfonso a la seguidora de TikTok (@gdottequeenhall); la versión con mención (`2026-12-11_name_autumn_tag.mp4`) solo se publica si ella dice que sí.
 
+
+### 12 dic: semana 16–22 programada
+- 41 publicaciones en Metricool del 16 al 22 dic (sin huecos, sin Facebook): YouTube 16:00, Instagram reel y TikTok 18:00, historia 18:30, shorts 21:00 en TikTok y YouTube (Gebo del 21, solo YouTube).
+- Vídeos desde los commits 9020dd05 (16–19) y 02a5fbfa (resto).
+- images/CREDITS.md: añadidos Rantzau 1591 y Frølich Thyra 1855.
+- El domingo 13: solo métricas y revisar el Ep. 11 con el título nuevo (mediana saga en YouTube: 88).
