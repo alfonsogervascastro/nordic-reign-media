@@ -222,3 +222,13 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - Vídeos desde los commits 9020dd05 (16–19) y 02a5fbfa (resto).
 - images/CREDITS.md: añadidos Rantzau 1591 y Frølich Thyra 1855.
 - El domingo 13: solo métricas y revisar el Ep. 11 con el título nuevo (mediana saga en YouTube: 88).
+
+## 13 dic (tarea del domingo, solo métricas)
+- Informe en `metrics/2026-12-13.md`. Seguidores: Instagram 79 → 86 (+7), YouTube 15 → 19 (+4); TikTok sin dato fiable.
+- Instagram: Ep. 11 (apertura B) 1.376 vistas en menos de 24 h y 35,9 % de salto (el mejor salto de la saga; Ep. 10: 1.283 y 43,3 %). Mediana del vídeo principal 289 (antes ~125). Peor: Raidho 91.
+- YouTube (Metricool solo hasta el 11): principal 16:00 mediana ~365 frente a 211 de los shorts de las 21:00 (al revés que en noviembre; muestra pequeña). Elli 612, Sleipnir 527. El título nuevo del Ep. 11 aún sin datos: mirarlo el domingo 20.
+- TikTok: ~220 en todo (principal, 21:00 y estribillo).
+- Verificado con `getScheduledPosts`: 13–22 dic completo (YouTube 16:00, IG reel + TikTok 18:00, historia 18:30, shorts 21:00; Gebo del 21 solo YouTube) y nada en Facebook. No hacía falta producir.
+- Documento de Hugin: sin relevos nuevos desde el 12 dic.
+- **Pendiente:** listas de YouTube con los Shorts del 6–12 dic (Ep. 10 y 11 a «The Norse Saga»; Raidho a «Runes»; Thursday a «Words from the North»): esta ejecución no tenía navegador.
+- Siguiente: domingo 20 dic, métricas (título del Ep. 11 en YouTube, cierre del seguimiento de la apertura B con Ep. 12 y 13) y producir 23–29 dic (estribillo el jueves 24).
