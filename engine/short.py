@@ -321,7 +321,7 @@ SHORTS = {
         ("In the poems he is Odin's blood brother:|he reminds Odin they once mixed their blood.", None, "rosen_odin_wanderer_1886", (300, 450, 1300, 1350), "fit"),
     ], end=("pogany_children_of_loki_1920", (0, 0, 2400, 1326))),
     # ---- shorts de las 21:00 ----
-    "naglfar": dict(series="NORSE MYTHS", label="RAGNARÖK", seed=141, bpm=60, music=("../audio/before-the-end-begins.mp3", 20.0),
+    "naglfar": dict(open_b=("doepler_ragnarok_1905_tall", (1350, 300, 2350, 1700), "full"), series="NORSE MYTHS", label="RAGNARÖK", seed=141, bpm=60, music=("../audio/before-the-end-begins.mp3", 20.0),
         end_text=("Will you trim yours", "tonight?"), scenes=[
         ("Trim your nails.|The end of the world depends on it.", None, "doepler_ragnarok_1905_tall", (400, 200, 1466, 2095), "full"),
         ("At Ragnarök, a ship called Naglfar|brings the giants to battle.", "At Ragnarok, a ship called Nagl-far brings the giants to battle.", "doepler_ragnarok_1905", (0, 0, 2400, 1895), "fit"),
@@ -336,7 +336,7 @@ SHORTS = {
         ("she drives her cats|and sits in a chariot.", None, "blommer_freja_1852", (1100, 850, 1920, 1287), "fit"),
         ("Thor's chariot is pulled by goats.|Hers, by cats.", None, "blommer_freja_1852", (690, 50, 1010, 440), "fit"),
     ], end=("blommer_freja_1852", (1100, 850, 1920, 1287))),
-    "hervor": dict(series="NORSE MYTHS", label="HERVOR", seed=143, bpm=60, music=("../audio/chains-beneath-the-mountain_inst.mp3", 20.0),
+    "hervor": dict(open_b=("arbo_hervor_1880", (1100, 850, 1800, 1200), "full"), series="NORSE MYTHS", label="HERVOR", seed=143, bpm=60, music=("../audio/chains-beneath-the-mountain_inst.mp3", 20.0),
         end_text=("Would you have", "taken the sword?"), scenes=[
         ("She woke her dead father|to take his sword.", None, "arbo_hervor_1880", (200, 0, 1000, 1400), "full"),
         ("Hervor sailed alone to Samsey,|where her father lay in his grave mound.", "Her-vor sailed alone to Sahm-say, where her father lay in his grave mound.", "arbo_hervor_1880", (0, 0, 2400, 1511), "fit"),
@@ -352,7 +352,7 @@ SHORTS = {
         ("She skipped one small plant, mistletoe.|She thought it too young to ask.", None, "dollman_frigg_1909", (900, 100, 1700, 900), "fit"),
         ("Loki found it, gave it to blind Höd,|and Baldr fell dead.", "Loki found it, gave it to blind Huth, and Bal-der fell dead.", "dollman_frigg_1909", (0, 0, 2751, 1868), "fit"),
     ], end=("dollman_frigg_1909", (0, 0, 2751, 1868))),
-    "sigyn": dict(series="NORSE MYTHS", label="LOKI", seed=145, bpm=58, music=("../audio/chains-beneath-the-mountain_inst.mp3", 0.0),
+    "sigyn": dict(open_b=("winge_loki_sigyn_1863_tall", (950, 113, 1550, 1180), "full"), series="NORSE MYTHS", label="LOKI", seed=145, bpm=58, music=("../audio/chains-beneath-the-mountain_inst.mp3", 0.0),
         end_text=("Would you hold the bowl", "for Loki?"), scenes=[
         ("Earthquakes are Loki|trying to break free.", None, "winge_loki_sigyn_1863_tall", (390, 435, 1010, 1535), "full"),
         ("The gods bound him in a cave|and hung a snake above his face.", None, "winge_loki_sigyn_1863_tall", (0, 600, 1600, 2684), "fit"),
@@ -410,11 +410,14 @@ def _box916(src, box):
     return (int(cx - w / 2), int(cy - h / 2), int(cx + w / 2), int(cy + h / 2))
 
 Z = 1.07   # slow push-in over each shot
+OPEN_CUT = 0.7   # opening test B: first shot length (s)
 
 class Shot:
-    def __init__(self, image, box, mode):
+    def __init__(self, image, box, mode, z=None):
         src = _src(image)
         self.mode = mode
+        Z = z or globals()["Z"]
+        self.Z = Z
         if mode == "full":
             self.big = _grade(_cover(src.crop(_box916(src, box)), int(W * Z), int(H * Z)))
         else:
@@ -432,6 +435,7 @@ class Shot:
 
     def frame(self, k):
         """k = 0..1 progress through the shot."""
+        Z = self.Z
         z = 1 + (Z - 1) * k                                                       # pushes in
         if self.mode == "full":
             cw, ch = self.big.width / (Z / z), self.big.height / (Z / z)
@@ -531,6 +535,10 @@ def build(name):
             c = Card(s["a"] + 0.02, dur, TEXT_Y, [T(end_lines[0], 76, LIGHT), T(end_lines[1], 76, GOLD)], gap=10)
         cards.append(c)
     hk = hook_lines(scenes[0]["display"])
+    # TikTok opening test (13 Dec): version B opens on a tight crop of the action with a fast push-in,
+    # then hard-cuts to the normal hook shot at OPEN_CUT. Text, voice, length and the rest stay identical.
+    ob = cfg.get("open_b") if os.environ.get("NR_OPEN_B") else None
+    ob_shot = Shot(*ob, z=1.22) if ob else None
     label = nr.Label(cfg.get("series", "THE NORSE SAGA"), cfg["label"])
     h_end = scenes[0]["b"]
 
@@ -539,6 +547,8 @@ def build(name):
         s = scenes[i]
         span = (s["b"] - s["a"]) if i < len(scenes) - 1 else (dur - s["a"])
         cur = s["shot"].frame(min(1.0, (t - s["a"]) / (span + XF)))
+        if i == 0 and ob_shot is not None and t < OPEN_CUT:
+            cur = ob_shot.frame(max(0.0, 1.0 - t / OPEN_CUT))   # fast push-in toward the action
         if i > 0 and t < s["a"] + XF:
             p = scenes[i - 1]
             prev = p["shot"].frame(1.0)
