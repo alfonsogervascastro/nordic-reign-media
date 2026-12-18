@@ -240,3 +240,9 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - B = los primeros 0,7 s en un recorte cerrado de la acción con acercamiento rápido y corte seco al plano del gancho de siempre (`open_b` en `engine/short.py`, se activa con `NR_OPEN_B=1`). Texto, voz, duración y resto, idénticos.
 - Pares: Naglfar 16 (B) / gatos 17 (A); Hervor 18 (B) / muérdago 19 (A); Sigyn 20 (B) / Vídar 22 (A). Sustituidos en Metricool los 3 TikTok B (`*_tkB.mp4`, commit 7336df01). Instagram y YouTube sin cambios.
 - Medir a 48 h en TikTok Studio: % que sigue a 2 s y a 3 s (principal), tiempo medio, % visto entero, seguidores. B gana si mejora en 2 de 3 pares sin empeorar el % visto. No se toca hora, duración ni la saga.
+
+### 18 dic (madrugada): informe de Muse sobre Instagram
+- Datos de Muse (17 nov–16 dic): 9.479 vistas, 6.549 espectadores, 47 visitas al perfil, 1 clic en la bio. Top: Ep. 11 (1.541), Ep. 12 (1.397, 0 seguidores), Ep. 10 (1.283). Ven 12–17 s de 35–46 s.
+- Aprobado por Alfonso: 3 episodios de saga por semana desde el 23 dic (mié, sáb, dom; Hávamál pasa al short de las 21:00); cierre de saga con promesa fechada («Follow the saga. Episode N, <día>») dicho y en pantalla, y anuncio del siguiente antes del segundo 10; primer comentario de IG con elección binaria; bio con cadencia (la cambia Alfonso).
+- Orden previsto: Ep. 14 Thor pesca la Serpiente (mié 23), Ep. 15 Baldr (sáb 26), Ep. 16 Loki atado (dom 27).
+- Hecho: primer comentario del Ep. 13 en IG cambiado («Episode 14 drops Wednesday…»).
