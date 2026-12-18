@@ -246,3 +246,6 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - Aprobado por Alfonso: 3 episodios de saga por semana desde el 23 dic (mié, sáb, dom; Hávamál pasa al short de las 21:00); cierre de saga con promesa fechada («Follow the saga. Episode N, <día>») dicho y en pantalla, y anuncio del siguiente antes del segundo 10; primer comentario de IG con elección binaria; bio con cadencia (la cambia Alfonso).
 - Orden previsto: Ep. 14 Thor pesca la Serpiente (mié 23), Ep. 15 Baldr (sáb 26), Ep. 16 Loki atado (dom 27).
 - Hecho: primer comentario del Ep. 13 en IG cambiado («Episode 14 drops Wednesday…»).
+- 18 dic (Alfonso): los episodios 14 (pesca de la Serpiente), 15 (Baldr) y 16 (Loki atado) salen SOLO en Instagram, porque repiten shorts de las 21:00 del 14, 19 y 20 dic en TikTok y YouTube. En YouTube y TikTok esos huecos van con otro dato o mito suelto.
+- Historia de avance del Ep. 14: martes 22 dic 20:00, IG, en aviso al móvil (Alfonso añade el sticker de encuesta «Will Thor kill the serpent? Yes / Not yet»). Imagen `2026-12/covers/2026-12-22_teaser_ep14_story.jpg`.
+- Colaboración: @Nick_Wonder_Worker (canal Saint Nicholas, 953 suscriptores, EE. UU.) propone un vídeo conjunto para 2027. Idea: «Is Santa really Odin?». Alfonso le escribe.
