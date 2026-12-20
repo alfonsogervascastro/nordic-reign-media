@@ -252,7 +252,7 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 
 ## 20 dic (tarea del domingo: métricas + semana 23–29 dic)
 - Informe en `metrics/2026-12-20.md`. Seguidores: Instagram 86 → 93, YouTube 19 → 27, TikTok 11 → 15 (campo correcto: `TKEV07`; el `TKEV01` de informes anteriores es el número de vídeos).
-- **Dato sin confirmar:** Metricool da 10.893 vistas al Ep. 13 en TikTok (mediana ~236), con 23 me gusta, 0 comentarios y 0 compartidos. Puede ser reparto real, promoción o error. Alfonso tiene que mirarlo en TikTok Studio (fuentes de tráfico).
+- **Ep. 13 en TikTok: promoción pagada**, no reparto orgánico (Alfonso, 20 dic): la puso el 19 por la noche con objetivo «más visualizaciones»; ~26.800 vistas, muy pocos seguidores. También promociona un reel en Instagram (9 € en 3 días, sin anotar cuál). Es una prueba para decidir si promocionar una vez al mes. El 27: separar lo pagado de lo orgánico y calcular euros por seguidor.
 - Apertura B en la saga, cerrada: Ep. 10, 11 y 12 por encima de 1.200 vistas en Instagram y salto del 43 al 32 % (antes ~64 %). Se queda. El Ep. 13 va más lento (283 a las 17 h, salto 44 %): mirarlo el 27.
 - Título con gancho en YouTube: Ep. 11 986 vistas (mediana anterior 88), Ep. 12 182 con un día de datos. Se mantiene.
 - Prueba de apertura en TikTok: por vistas no hay diferencia (222/260 y 241/250). Falta la retención a 3 s, solo en TikTok Studio.
