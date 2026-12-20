@@ -37,6 +37,17 @@ COVERS = [
     ("2026-12-05", "THE NORSE SAGA  ·  EP. 9", ("Odin's horse was", "born from a lie"), BAGGE),
     ("2026-12-06", "HÁVAMÁL  ·  1", ("Odin's first rule:", "check the doors"), ROSEN),
     ("2026-12-07", "RUNE  5 / 24", ("RAIDHO", "The rider's rune"), ("runes", ["raidho"])),
+    # semana 23-29 dic; "_tk" = portada de TikTok los dias en que la saga sale solo en Instagram
+    ("2026-12-23", "THE NORSE SAGA  ·  EP. 14", ("Thor fished with", "an ox's head"), ("crop", (I + "doepler_thor_serpent_1905.jpg", (1076, 0, 2400, 1272)))),
+    ("2026-12-24", "WORDS FROM THE NORTH", ("Your Christmas", "speaks Old Norse"), I + "smith_thor_bride_1902.jpg"),
+    ("2026-12-25", "REAL VIKINGS", ("She gave birth", "in America"), I + "rasmussen_greenland_1875.jpg"),
+    ("2026-12-26", "THE NORSE SAGA  ·  EP. 15", ("The gods shot", "at Baldr for fun"), I + "smith_baldr_arrow_1902.jpg"),
+    ("2026-12-27", "THE NORSE SAGA  ·  EP. 16", ("How the gods", "tied Loki down"), I + "winge_loki_sigyn_1863.jpg"),
+    ("2026-12-28", "MYTH vs HISTORY", ("Skull cups?", "A mistranslation"), ("crop", (I + "hamiltonsmith_aurochs_1827.jpg", (0, 0, 1300, 1250)))),
+    ("2026-12-29", "SHOW vs SAGAS", ("God of War's", "Heimdall"), I + "doepler_heimdall_1905.jpg"),
+    ("2026-12-23_tk", "WORDS FROM THE NORTH", ("Husband is", "a Viking word"), I + "froelich_thyre_1855.jpg"),
+    ("2026-12-26_tk", "NORSE MYTHS", ("Thor needed", "gloves"), WINGE),
+    ("2026-12-27_tk", "REAL VIKINGS", ("Saved his head", "with a poem"), ("crop", (I + "egil_manuscript_17c.jpg", (60, 30, 1060, 990)))),
     # extras: key "<date>_<slug>" -> <date>_<slug>_cover.jpg (no story)
     ("2026-12-01_news", "VIKING NEWS  ·  NOV 2026", ("A king's coin,", "a lost grave"), ("coin", None)),
 ]
@@ -50,6 +61,12 @@ def art(img, a):
         P.draw(img, 2.0, 0.0, 1.0, dur=4.0)
         return
     kind, val = a
+    if kind == "crop":  # (path, (x0, y0, x1, y1)): keep the face or the key object in the frame
+        import tempfile
+        p = os.path.join(tempfile.mkdtemp(), "crop.jpg")
+        Image.open(val[0]).convert("RGB").crop(val[1]).save(p, quality=95)
+        nr.Painting(p, 1000, 960, cy=860, zoom=0.04, feather=0.10).draw(img, 2.0, 0.0, 1.0, dur=4.0)
+        return
     if kind == "coin":  # code-drawn Olaf Haraldsson penny from v35_news_nov
         import v35_news_nov
         v35_news_nov.coin(img, 2.0, 0.0, 1.0, cy=880, r=360)

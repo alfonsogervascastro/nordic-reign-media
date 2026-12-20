@@ -35,3 +35,8 @@
 | *_tall.jpg | same paintings with a blurred mirrored strip added on top so the hook frame can sit lower | — | — | derived |
 | rantzau_jelling_1591.jpg | Prospect of Jelling with the mounds and runestones (Monumenta Danica) | Heinrich Rantzau (1526–1598) | 1591 | Wikimedia Commons, public domain |
 | froelich_thyre_1855.jpg | Thyra Danebod | Lorenz Frølich (1820–1908) | 1855 | Wikimedia Commons, public domain |
+| smith_baldr_arrow_1902.jpg | "Each arrow overshot his head" (Baldr, Loki disguised, Höd) | Elmer Boyd Smith (1860–1943) | 1902 | Wikimedia Commons, public domain; upscaled Real-ESRGAN |
+| doepler_heimdall_1905.jpg | Heimdall an der Himmelsbrücke | Emil Doepler (1855–1922) | c. 1905 | Wikimedia Commons, public domain; upscaled |
+| doepler_thor_litr_1905.jpg | Thor kicks Litr (Baldr's funeral) | Emil Doepler (1855–1922) | c. 1905 | Wikimedia Commons, public domain; upscaled |
+| egil_manuscript_17c.jpg | Egill Skallagrímsson, Icelandic manuscript AM 426 fol. | unknown | 17th c. | Wikimedia Commons, public domain; upscaled (original 305 px) |
+| rasmussen_greenland_1875.jpg | Sommernat under den Grønlandske Kyst circa Aar 1000 | Carl Rasmussen (1841–1893) | 1875 | Wikimedia Commons, public domain |
