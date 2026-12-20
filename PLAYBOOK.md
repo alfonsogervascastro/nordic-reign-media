@@ -2,7 +2,7 @@
 
 Este repositorio aloja los vídeos que se publican en Instagram y YouTube a través de Metricool, y el motor que los genera. Es la fuente de verdad para la tarea semanal.
 
-## REGLAS VIGENTES (8 dic 2026, cambios del 11 dic; aprobadas por Alfonso)
+## REGLAS VIGENTES (8 dic 2026, cambios del 11 y del 18 dic; aprobadas por Alfonso)
 
 **Si algo de más abajo contradice esta sección, manda esta sección.** Lo de abajo es contexto e histórico (cómo se llegó a cada regla). Al cambiar una regla, cámbiala aquí con fecha y marca la antigua como sustituida.
 
@@ -14,20 +14,20 @@ Este repositorio aloja los vídeos que se publican en Instagram y YouTube a trav
 | 18:00 | El mismo vídeo | Instagram REEL | `videoThumbnailUrl` (portada de `covers.py`), `firstCommentText`, 5 hashtags |
 | 18:00 | El mismo vídeo | TikTok (publicación aparte) | `title`, portada, 10 hashtags (5 + 5 generales), sin primer comentario |
 | 18:30 | Historia | Instagram STORY | `<fecha>_story.jpg`, sin texto |
-| 21:00 | Short corto de mito (serie NORSE MYTHS u otro dato) | TikTok + YouTube (dos publicaciones) | No va a Instagram. `engine/short.py`. **Lunes (desde el 21 dic): la runa de la semana, solo en YouTube** (prueba, 11 dic) |
-| Jueves 12:00, **semanas alternas** (11 dic) | Clip de estribillo de una canción del álbum | Instagram REEL + TikTok | No va a YouTube. Último: 10 dic → siguiente: 24 dic. Medir también los clics al botón de la canción en el SmartLink |
+| 21:00 | Short corto de mito (serie NORSE MYTHS u otro dato) | TikTok + YouTube (dos publicaciones) | No va a Instagram. `engine/short.py`. **Lunes (desde el 21 dic): la runa de la semana, solo en YouTube** (prueba, 11 dic). **Domingo (desde el 27 dic): HÁVAMÁL** (18 dic) |
+| Jueves 12:00, **semanas alternas** (11 dic) | Clip de estribillo de una canción del álbum | Instagram REEL + TikTok | No va a YouTube. Último: 10 dic. El del 24 dic (Hall of Illusions) no se hizo: falta la canción entera. Siguiente: 7 ene, o antes si hay sesión con el ordenador de Alfonso. Medir también los clics al botón de la canción en el SmartLink |
 | 1.er martes del mes 12:00 | Noticias vikingas del mes | Instagram, TikTok y YouTube | Siguiente: 5 ene |
 
 **Serie del vídeo principal por día:**
 
 | Día | Serie | Fuente / regla |
 | --- | --- | --- |
-| Martes | SHOW vs SAGAS | Banco de temas abajo. Siguiente: 22 dic |
-| Miércoles y sábado | THE NORSE SAGA · EP. n | Tabla de episodios. Siguiente: Ep. 12 (miér. 16 dic) |
+| Martes | SHOW vs SAGAS | Banco de temas abajo. Siguiente: 5 ene (29 dic: Heimdall en God of War) |
+| Miércoles, sábado y domingo (tres por semana desde el 23 dic) | THE NORSE SAGA · EP. n | Tabla de episodios. Siguiente: Ep. 17 (miér. 30 dic), ya anunciado como «the great winter» (Fimbulvetr). Los Ep. 14, 15 y 16 salen solo en Instagram; esos días YouTube y TikTok llevan otro dato o mito suelto |
 | Jueves | WORDS FROM THE NORTH | |
-| Viernes | REAL VIKINGS / MYTH vs HISTORY, alternos | 11 dic fue REAL VIKINGS → 18 dic MYTH vs HISTORY |
-| Domingo | HÁVAMÁL | Solo Bellows (1923) |
-| Lunes | Dato suelto (WORDS, REAL VIKINGS o MYTH vs HISTORY) (desde el 21 dic) | Las runas pasan al short de las 21:00 solo en YouTube. Siguiente runa: Gebo (7/24), lunes 21 dic |
+| Viernes | REAL VIKINGS / MYTH vs HISTORY, alternos | 25 dic fue REAL VIKINGS → 1 ene MYTH vs HISTORY |
+| — | HÁVAMÁL (short del domingo a las 21:00 desde el 27 dic) | Solo Bellows (1923) |
+| Lunes | Dato suelto (WORDS, REAL VIKINGS o MYTH vs HISTORY) (desde el 21 dic) | Las runas pasan al short de las 21:00 solo en YouTube. Siguiente runa: Hagalaz (9/24), lunes 4 ene |
 
 **Cómo es cada vídeo (todas las series):**
 - Motor: `engine/short.py` (9:16, voz Kokoro `am_michael`, subtítulos palabra a palabra). Todo lo que se lee en pantalla lo dice la voz. Escena solo de texto: centrada en vertical.
@@ -38,6 +38,7 @@ Este repositorio aloja los vídeos que se publican en Instagram y YouTube a trav
 - **Apertura B (regla desde el 8 dic):** imagen fuerte y la frase gancho visibles en el fotograma 0. La cara o el objeto clave no puede quedar bajo la franja del texto: si el recorte lo tapa, usar una versión `images/<cuadro>_tall.jpg` (cuadro con franja superior difuminada) y poner la cara hacia el 45 % de la altura.
 - Imágenes: solo cuadros y grabados de dominio público. Sin desnudos en ningún gancho ni en nada que vaya a Instagram. Vídeo de archivo: solo CC0, dominio público o CC BY (no SA), tomas firmes, crédito en el texto.
 - Cierre: una pregunta de opinión o identidad (`end_text`), dicha en voz. La saga, sin cierre de tatuaje; su texto dice «The Norse Saga, episode n. Start from the prologue on the profile.»
+- **Saga desde el 23 dic (18 dic):** antes del segundo 10 se anuncia el episodio siguiente; tras la pregunta, cierre dicho y en pantalla «Follow the saga. Episode N, <día>»; primer comentario de Instagram con elección entre dos cosas («Thor or the serpent? Pick one»).
 - Etiqueta de IA en las tres redes en todo lo que lleve voz o música hecha con Suno (`isAiGenerated`, `isAiGeneratedContent`, `isAigc`). Las historias, no.
 - Texto de la publicación: gancho, cuerpo, pregunta, fuente primaria, «Art: …», «Soundtrack: <canción> by Nordic Reign.», hashtags. Nunca «we/our/us». Sin rastro de IA (ver «marketingskills», punto 5). No suavizar las fuentes.
 - **Control de calidad antes de programar:** `python3 engine/qc.py <vídeos…>` y mirar la hoja de fotogramas que genera. Es un aviso, no un bloqueo: un plano oscuro o una pausa intencionados valen.
@@ -156,19 +157,19 @@ Fuente principal: Snorri Sturluson, Prose Edda (Gylfaginning, Skáldskaparmál) 
 | 7 | Odín entrega su ojo en el pozo de Mímir (y los cuervos Huginn y Muninn) | Odin's Sacrifice | ✔ 2026-11-28 |
 | 8 | Kvasir y el hidromiel de la poesía | — | ✔ 2026-12-02 |
 | 9 | La muralla de Asgard y el nacimiento de Sleipnir | Inside the Lie | ✔ 2026-12-05 |
-| 10 | Los hijos de Loki: Fenrir, Hel, Jörmungandr | Born in the Dark | |
-| 11 | La atadura de Fenrir y la mano de Týr (enlaza con el prólogo) | Born in the Dark | |
-| 12 | El pelo de Sif y la forja de Mjölnir | Forge of Svartalfheim | |
-| 13 | Thor vestido de novia | The Bride in Thunder | |
-| 14 | Las ilusiones de Útgarða-Loki | Hall of Illusions | |
-| 15 | Thor pesca a Jörmungandr | Thunder of the Gods | |
-| 16 | Las manzanas de Iðunn | — | |
-| 17 | Los sueños y la muerte de Baldr | — | |
-| 18 | Loki atado bajo la montaña, Sigyn | Chains Beneath the Mountain | |
-| 19 | Fimbulvetr y las señales del fin | Before the End Begins | |
-| 20 | Ragnarök I: los gigantes marchan, Odín cae ante Fenrir | Before the End Begins | |
-| 21 | Ragnarök II: Thor y Jörmungandr, Surtr quema el mundo | — | |
-| 22 | El mundo renace | — | |
+| 10 | Los hijos de Loki: Fenrir, Hel, Jörmungandr | Born in the Dark | ✔ 2026-12-09 |
+| 11 | La atadura de Fenrir y la mano de Týr (enlaza con el prólogo) | Born in the Dark | ✔ 2026-12-12 |
+| 12 | El pelo de Sif y la forja de Mjölnir | Forge of Svartalfheim | ✔ 2026-12-16 |
+| 13 | Thor vestido de novia | The Bride in Thunder | ✔ 2026-12-19 |
+| 14 | Thor pesca a Jörmungandr (solo Instagram; antes era el 15) | Thunder of the Gods | ✔ 2026-12-23 |
+| 15 | La muerte de Baldr (solo Instagram; antes era el 17) | Inside the Lie | ✔ 2026-12-26 |
+| 16 | Loki atado bajo la montaña (solo Instagram; antes era el 18) | Chains Beneath the Mountain | ✔ 2026-12-27 |
+| 17 | Fimbulvetr y las señales del fin (anunciado para el miér. 30 dic) | Before the End Begins | |
+| 18 | Ragnarök I: los gigantes marchan, Odín cae ante Fenrir | Before the End Begins | |
+| 19 | Ragnarök II: Thor y Jörmungandr, Surtr quema el mundo | — | |
+| 20 | El mundo renace | — | |
+
+Quedan fuera del orden Útgarða-Loki (*Hall of Illusions*) y las manzanas de Iðunn: usarlos como mito suelto o episodio especial. En las tablas de Música y Tatuajes, la numeración de episodios es la antigua.
 
 ## Música
 
@@ -237,6 +238,7 @@ Para cada episodio nuevo: crea su diseño en `designs.py` antes de producir el v
 
 ## Métricas semanales (cada domingo, antes de producir)
 
+0. **Seguidores de TikTok = `TKEV07`** (el `TKEV01` es el número de vídeos del día).
 1. Con Metricool (`getAnalyticsAvailableMetrics` y `getAnalyticsDataByMetrics`, blogId 7741806) lee los últimos 7 días de Instagram, TikTok y YouTube: seguidores, visualizaciones por vídeo, guardados, compartidos, comentarios y, si existen, retención o tasa de salto.
 2. Compáralo con los escenarios (mes contado desde el 2 nov 2026):
 
@@ -342,13 +344,13 @@ La imagen debe cambiar cada 3–4 segundos y siempre haber movimiento (empuje le
 
 ## Pendientes
 
-- **Programado hasta el lunes 7 dic (producido el 11 nov, a petición de Alfonso).** Domingo 15 nov: ✔ hecho (informe `metrics/2026-11-15.md`, línea base de horas anotada; semana 16–22 verificada). Domingo 22 nov: ✔ hecho (informe `metrics/2026-11-22.md`; base de YouTube completada; horas sin cambios hasta el 6 dic; 22–30 nov verificado). Domingo 29 nov: además, comparar A/B de ganchos (reel normal vs `TRIAL_REEL` de las 21:00) y volver a comparar horas con los vídeos del 19–23 nov a 8 días. Domingo 29 nov: ✔ hecho (informe `metrics/2026-11-29.md` con A/B del gancho y horas; vídeo de noticias de noviembre programado el 1 dic 12:00 en IG, TikTok y YouTube; 29 nov–7 dic verificado). Domingo 6 dic: métricas, fijar las horas definitivas y producir la semana del 8 al 14 dic (martes 8 SHOW vs SAGAS, el primero: Lagertha en *Vikings* frente a Saxo; miércoles 9 Ep. 10 «Los hijos de Loki», con voz y `audio/born-in-the-dark_inst.mp3`; jueves 10 palabras; viernes 11 REAL VIKINGS; sábado 12 Ep. 11 «La atadura de Fenrir», con voz; domingo 13 Hávamál con voz; lunes 14 runa 6/24 Kaunan, ya anunciada) y sus 2 carruseles (miércoles Myth vs History, viernes tatuaje del Ep. 8); con portadas (`covers.py`), primer comentario e historias diarias de 18:30 para esos 7 días. Alfonso usa Claude casi a diario: si en una sesión con él ya se ha producido esa semana, la tarea del domingo solo verifica. Ojo: la prueba de Metricool Starter acaba hacia el 10 dic; si la API da error de límite, avisar a Alfonso. **6 dic: la tarea no produjo nada (se paró por el límite de uso de la cuenta); la semana 8–15 dic se produjo y programó a mano el 8 dic** (vídeo principal diario + short NORSE MYTHS de las 21:00 del 9 al 15 + estribillo Born in the Dark el 10; carruseles de esa semana no hechos, a la espera de la tabla única de reglas). **La semana 16–22 dic se produjo el 11 dic**: el domingo 13 solo métricas (y comprobar Ep. 11 con el título nuevo); el domingo 20, producir del 23 al 29 dic. **13 dic: ✔ hecho** (informe `metrics/2026-12-13.md`; 13–22 dic verificado; el título del Ep. 11 aún sin datos en YouTube, se mira el 20; listas de YouTube del 6–12 dic pendientes por falta de navegador).
+- **Programado hasta el lunes 7 dic (producido el 11 nov, a petición de Alfonso).** Domingo 15 nov: ✔ hecho (informe `metrics/2026-11-15.md`, línea base de horas anotada; semana 16–22 verificada). Domingo 22 nov: ✔ hecho (informe `metrics/2026-11-22.md`; base de YouTube completada; horas sin cambios hasta el 6 dic; 22–30 nov verificado). Domingo 29 nov: además, comparar A/B de ganchos (reel normal vs `TRIAL_REEL` de las 21:00) y volver a comparar horas con los vídeos del 19–23 nov a 8 días. Domingo 29 nov: ✔ hecho (informe `metrics/2026-11-29.md` con A/B del gancho y horas; vídeo de noticias de noviembre programado el 1 dic 12:00 en IG, TikTok y YouTube; 29 nov–7 dic verificado). Domingo 6 dic: métricas, fijar las horas definitivas y producir la semana del 8 al 14 dic (martes 8 SHOW vs SAGAS, el primero: Lagertha en *Vikings* frente a Saxo; miércoles 9 Ep. 10 «Los hijos de Loki», con voz y `audio/born-in-the-dark_inst.mp3`; jueves 10 palabras; viernes 11 REAL VIKINGS; sábado 12 Ep. 11 «La atadura de Fenrir», con voz; domingo 13 Hávamál con voz; lunes 14 runa 6/24 Kaunan, ya anunciada) y sus 2 carruseles (miércoles Myth vs History, viernes tatuaje del Ep. 8); con portadas (`covers.py`), primer comentario e historias diarias de 18:30 para esos 7 días. Alfonso usa Claude casi a diario: si en una sesión con él ya se ha producido esa semana, la tarea del domingo solo verifica. Ojo: la prueba de Metricool Starter acaba hacia el 10 dic; si la API da error de límite, avisar a Alfonso. **6 dic: la tarea no produjo nada (se paró por el límite de uso de la cuenta); la semana 8–15 dic se produjo y programó a mano el 8 dic** (vídeo principal diario + short NORSE MYTHS de las 21:00 del 9 al 15 + estribillo Born in the Dark el 10; carruseles de esa semana no hechos, a la espera de la tabla única de reglas). **La semana 16–22 dic se produjo el 11 dic**: el domingo 13 solo métricas (y comprobar Ep. 11 con el título nuevo); el domingo 20, producir del 23 al 29 dic. **13 dic: ✔ hecho** (informe `metrics/2026-12-13.md`; 13–22 dic verificado; el título del Ep. 11 aún sin datos en YouTube, se mira el 20; listas de YouTube del 6–12 dic pendientes por falta de navegador). **20 dic: ✔ hecho** (informe `metrics/2026-12-20.md`; semana 23–29 dic producida y programada, 41 publicaciones). **Domingo 27 dic:** métricas (Ep. 13 a una semana, prueba de apertura en TikTok con retención) y producir del 30 dic al 5 ene, con las noticias del martes 5 ene (o dejarlas para el 3 ene).
 - **Metricool Starter:** Alfonso lo contrata el 10 nov. Si `createScheduledPost` da error de límite, el plan aún no está activo: avísale. Con Starter activo, añadir como competidores (desde la web de Metricool, Analytics → Competidores) runar.hall y thevikingchronicles.
 - **Resumen mensual de noticias vikingas (aprobado 10 nov):** la tarea del domingo 29 nov produce un VÍDEO extra (no carrusel, decidido 22 nov), de 30 s como máximo y con el gancho nuevo de `engine/hook.py`, para el **martes 1 dic, 12:00** (IG + TikTok): 4–5 novedades del mes (arqueología, hallazgos, estudios) con fuente y fecha en cada diapositiva, buscadas con WebSearch; solo fuentes fiables (museos, universidades, revistas científicas, prensa seria). Repetir el primer martes de cada mes. En YouTube también, como Short a la misma hora. **Hecho el de noviembre** (`engine/v35_news_nov.py`, etiqueta `VIKING NEWS · <MES>`): sin fotos de los hallazgos (licencias), los objetos se dibujan por código (broches, espada, moneda, barco, hélice) y el texto lo dice («Illustrations drawn for this video»). Portada con clave `<fecha>_news` en `COVERS` (sin historia). Primer comentario: el de música. Siguiente: martes 5 ene (lo produce la tarea del domingo 3 ene).
 - **[SUSPENDIDO 24 nov, ver Reglas vigentes] Reel semanal con audio oficial de Instagram:** la cuenta es de Empresa y sus canciones SÍ salen en la app, pero no en la API de Metricool. Una vez por semana (el vídeo sin voz que mejor encaje), prográmalo solo para Instagram con `autoPublish = false` y una versión del MP4 sin música (`*_nomusic.mp4`): Metricool avisa a Alfonso en el móvil y él lo publica eligiendo la canción en la app. TikTok y YouTube de ese día, con el audio incrustado como siempre.
 - **Vigilar (15 nov):** TikTok clavado en ~250 vistas por vídeo desde el 7 nov (Fehu y Prólogo, sin distribuir); Myth vs History y el primer carrusel muy flojos en Instagram. Si el 6 dic siguen igual, proponer cambios a Alfonso (no tocar lo programado sin su OK).
 - **Antes de producir, mira `getScheduledPosts` y produce solo los días que falten.**
-- Temas ya usados (no repetir): días de la semana, palabras nórdicas en inglés, enanos de Tolkien, Týr = «dios», «rune» = secreto (rún, raunen), cascos con cuernos, vikingos y el baño (laugardagr), vikingos en América (carrusel), ¿se tatuaban? (carrusel), Birka Bj 581 (Real Vikings), grafitis vikingos (carrusel), nombre de Odín = furia, berserkers y setas, Hávamál 76, 55, 47 y 1, nombres ASTRID, ERIK, SIGRID, FREYA e INGRID.
+- Temas ya usados (no repetir): días de la semana, palabras nórdicas en inglés, enanos de Tolkien, Týr = «dios», «rune» = secreto (rún, raunen), cascos con cuernos, vikingos y el baño (laugardagr), vikingos en América (carrusel), ¿se tatuaban? (carrusel), Birka Bj 581 (Real Vikings), grafitis vikingos (carrusel), nombre de Odín = furia, berserkers y setas, Hávamál 76, 55, 47 y 1, nombres ASTRID, ERIK, SIGRID, FREYA e INGRID. Semana 23–29 dic: husband, palabras nórdicas de la cena de Navidad, Gudrid, Egil Skallagrimsson, copas de cráneo (Ole Worm), Heimdall en God of War, Sköll y Hati, jabalí de Yule, Litr, guantes de Thor, Thökk, Skidbladnir, Hávamál 36, Wunjo.
 - **Mejoras de calidad (pedido por Alfonso, 11 nov):** cada vez que el motor mejore (efectos nuevos, mejores pinturas o montaje, voz, música, plantillas), avísale en el resumen con un ejemplo y propón aplicarlo a las series que ya existen; no cambies las series ya programadas sin su OK.
 - Imagen pendiente de descargar: `Arbo-Valkyrien_1864.jpg` (Peter Nicolai Arbo, valquiria; Wikimedia dio 429 el 6 nov). Úsala para un vídeo de palabras sobre «valkyrja» = «la que elige a los caídos».
 
@@ -419,6 +421,14 @@ La imagen debe cambiar cada 3–4 segundos y siempre haber movimiento (empuje le
 | 2026-12-05 | The Norse Saga · Ep. 9 | La muralla de Asgard y Sleipnir (voz, Inside the Lie) | 2026-12/2026-12-05_saga_ep09_wall_voz.mp4 |
 | 2026-12-06 | Hávamál | Estrofa 1 («check the doors», voz) | 2026-12/2026-12-06_havamal_01_voz.mp4 |
 | 2026-12-07 | Rune 5/24 | Raidho | 2026-12/2026-12-07_rune05_raidho_m.mp4 |
+| 8–22 dic | (todas) | Ver ESTADO.md, secciones 8, 11 y 12 dic | `2026-12/` |
+| 2026-12-23 | Saga Ep. 14 (IG) · Words: husband (YT, TT) · 21:00 Sköll | | `_saga_ep14_fishing_ig` · `_words_husband_yttk` · `shorts/_short_sunwolf` |
+| 2026-12-24 | Words: cena de Navidad · 21:00 jabalí de Yule | | `_words_christmas` · `shorts/_short_yuleboar` |
+| 2026-12-25 | Real Vikings: Gudrid · 21:00 Litr | | `_real_gudrid` · `shorts/_short_litr` |
+| 2026-12-26 | Saga Ep. 15 (IG) · guantes de Thor (YT, TT) · 21:00 Thökk | | `_saga_ep15_baldr_ig` · `_myths_gloves_yttk` · `shorts/_short_thokk` |
+| 2026-12-27 | Saga Ep. 16 (IG) · Real Vikings: Egil (YT, TT) · 21:00 Hávamál 36 | | `_saga_ep16_loki_ig` · `_real_egil_yttk` · `shorts/_short_havamal36` |
+| 2026-12-28 | Myth vs History: copas de cráneo · 21:00 runa 8 Wunjo (YT) | | `_myth_skulls` · `shorts/_rune_wunjo` |
+| 2026-12-29 | Show vs Sagas: Heimdall · 21:00 Skidbladnir | | `show/_show_heimdall` · `shorts/_short_pocketship` |
 
 Desde el 10 nov, los vídeos sin voz del 12 al 23 nov se sustituyeron por versiones con canción (`*_m.mp4`): 12 Forge of Svartalfheim, 13 Thunder of the Gods, 16 Hall of Illusions, 17 The Bride in Thunder, 19 Born in the Dark, 20 Inside the Lie, 23 Before the End Begins.
 

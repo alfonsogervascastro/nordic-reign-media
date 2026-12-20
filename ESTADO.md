@@ -249,3 +249,24 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - 18 dic (Alfonso): los episodios 14 (pesca de la Serpiente), 15 (Baldr) y 16 (Loki atado) salen SOLO en Instagram, porque repiten shorts de las 21:00 del 14, 19 y 20 dic en TikTok y YouTube. En YouTube y TikTok esos huecos van con otro dato o mito suelto.
 - Historia de avance del Ep. 14: martes 22 dic 20:00, IG, en aviso al móvil (Alfonso añade el sticker de encuesta «Will Thor kill the serpent? Yes / Not yet»). Imagen `2026-12/covers/2026-12-22_teaser_ep14_story.jpg`.
 - Colaboración: @Nick_Wonder_Worker (canal Saint Nicholas, 953 suscriptores, EE. UU.) propone un vídeo conjunto para 2027. Idea: «Is Santa really Odin?». Alfonso le escribe.
+
+## 20 dic (tarea del domingo: métricas + semana 23–29 dic)
+- Informe en `metrics/2026-12-20.md`. Seguidores: Instagram 86 → 93, YouTube 19 → 27, TikTok 11 → 15 (campo correcto: `TKEV07`; el `TKEV01` de informes anteriores es el número de vídeos).
+- **Dato sin confirmar:** Metricool da 10.893 vistas al Ep. 13 en TikTok (mediana ~236), con 23 me gusta, 0 comentarios y 0 compartidos. Puede ser reparto real, promoción o error. Alfonso tiene que mirarlo en TikTok Studio (fuentes de tráfico).
+- Apertura B en la saga, cerrada: Ep. 10, 11 y 12 por encima de 1.200 vistas en Instagram y salto del 43 al 32 % (antes ~64 %). Se queda. El Ep. 13 va más lento (283 a las 17 h, salto 44 %): mirarlo el 27.
+- Título con gancho en YouTube: Ep. 11 986 vistas (mediana anterior 88), Ep. 12 182 con un día de datos. Se mantiene.
+- Prueba de apertura en TikTok: por vistas no hay diferencia (222/260 y 241/250). Falta la retención a 3 s, solo en TikTok Studio.
+- **Fallo del 14 dic:** el reel de Kaunan y la historia no salieron en Instagram por sesión de Meta caducada. Desde el 15 funciona. No se republica.
+- **Semana 23–29 dic programada** (41 publicaciones, comprobadas una a una con `getScheduledPosts`: sin huecos, sin Facebook, sin borradores). Principal 16:00 YouTube y 18:00 Instagram + TikTok, historia 18:30, short 21:00:
+  - 23 mié: Ep. 14 Thor pesca (IG) / «husband» (YT, TT); 21:00 Sköll y el sol.
+  - 24 jue: palabras nórdicas de la cena de Navidad; 21:00 jabalí de Yule.
+  - 25 vie: REAL VIKINGS Gudrid; 21:00 Litr.
+  - 26 sáb: Ep. 15 Baldr (IG) / guantes de Thor (YT, TT); 21:00 Thökk.
+  - 27 dom: Ep. 16 Loki atado (IG) / REAL VIKINGS Egil (YT, TT); 21:00 Hávamál 36.
+  - 28 lun: MYTH vs HISTORY copas de cráneo; 21:00 Wunjo (solo YT).
+  - 29 mar: SHOW vs SAGAS Heimdall en God of War; 21:00 Skidbladnir.
+- Saga con lo aprobado el 18 dic: anuncio del siguiente antes del segundo 10, cierre con fecha y primer comentario con elección. **Decisión mía, por revisar:** el Ep. 16 anuncia el Ep. 17 del miércoles 30 como «the great winter» (Fimbulvetr). Útgarða-Loki e Iðunn quedan fuera del orden. Tabla de episodios renumerada en el PLAYBOOK.
+- Textos de la semana en `engine/posts_2026-12-23.py` (los genera y comprueba hashtags, longitud y voz). `covers.py` admite `("crop", (ruta, caja))`.
+- Cuadros nuevos: Boyd Smith (Baldr), Doepler (Heimdall, Litr), Egil (manuscrito del s. XVII), Rasmussen (barco). Wikimedia limitó las descargas: faltan Skadi (Huard), los lobos de Dollman, Freyr (Gehrts) y Hamlet (Delacroix).
+- **No hecho:** estribillo del jueves 24 (*Hall of Illusions*): el estribillo empieza en 1:49 y el fragmento del repo acaba en 1:28; la canción entera está en el ordenador de Alfonso. Listas de YouTube con los Shorts del 6 al 19 dic: sin navegador.
+- Siguiente: domingo 27 dic, métricas y producir 30 dic–5 ene (Ep. 17, 18 y 19; noticias de diciembre el martes 5 ene a las 12:00).
