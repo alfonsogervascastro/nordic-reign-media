@@ -42,8 +42,10 @@ def picture(d, f):
 # ---------------- snow: real positions in the scene, seen with the camera of the render
 _r = np.random.default_rng(1); N = 9000
 FP, FS, FK, FF = _r.random((N, 3)), _r.uniform(.003, .0085, N), _r.uniform(.8, 1.25, N), _r.random((N, 2)) * 6.28
-def snow(fr, cams, f):
-    c = cams[f]; t = f / FPS; box = np.array([20, 24, 22.]); pos, fwd, wind = (np.array(c[k]) for k in ("pos", "fwd", "wind"))
+def snow(fr, cams, f, t=None):
+    i = min(int(f), len(cams) - 1); c = cams[i]; t = f / FPS if t is None else t; box = np.array([20, 24, 22.]); pos, fwd, wind = (np.array(c[k]) for k in ("pos", "fwd", "wind"))
+    if f > i and i + 1 < len(cams) and cams[i + 1]["fov"] == c["fov"]:                       # between two frames of the same shot
+        n = cams[i + 1]; u = f - i; pos, fwd = pos * (1 - u) + np.array(n["pos"]) * u, fwd * (1 - u) + np.array(n["fwd"]) * u; fwd /= np.linalg.norm(fwd)
     right = np.cross(fwd, (0, 0, 1)); right /= np.linalg.norm(right); up = np.cross(right, fwd); fpx = H / 2 / np.tan(np.radians(c["fov"]) / 2)
     gust = 1 + .25 * np.sin(t * .9 + 1)
     turb = np.stack([np.sin(t * 1.7 + FF[:, 0]), np.cos(t * 1.3 + FF[:, 1]), .6 * np.sin(t * 2.1 + FF[:, 1])], -1) * .35
@@ -66,10 +68,10 @@ _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 VIG = (np.clip(1 - .30 * (((_xx - W / 2) / (W * .62)) ** 2 + ((_yy - H * .47) / (H * .66)) ** 2), .5, 1) * 255).astype(np.uint8); VIG = cv2.merge([VIG] * 3)
 _v = np.arange(256) / 255; CURVE = (255 * np.clip(_v + .16 * (_v - .42) * 4 * _v * (1 - _v), 0, 1)).astype(np.uint8)       # a little more contrast
 GRAIN = [np.random.default_rng(i).normal(0, 2.6, (H, W)).astype(np.int8) for i in range(6)]
-def finish(fr, f):
+def finish(fr, f, vig=True):
     s = cv2.resize(fr, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hot = cv2.multiply(cv2.subtract(s, (150, 165, 185, 0)), (1.0, 1.15, 1.3, 0))
     glow = cv2.addWeighted(cv2.GaussianBlur(hot, (0, 0), 7), .40, cv2.GaussianBlur(hot, (0, 0), 34), .45, 0); fr = cv2.add(fr, cv2.resize(glow, (W, H)))
-    fr = cv2.LUT(cv2.multiply(fr, VIG, scale=1 / 255), CURVE); g = GRAIN[f % 6]; return cv2.add(fr, cv2.merge([g, g, g]).astype(np.int16), dtype=cv2.CV_8U)
+    fr = cv2.LUT(cv2.multiply(fr, VIG, scale=1 / 255) if vig else fr, CURVE); g = GRAIN[f % 6]; return cv2.add(fr, cv2.merge([g, g, g]).astype(np.int16), dtype=cv2.CV_8U)
 
 # ---------------- words
 @lru_cache(20)
