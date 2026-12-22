@@ -44,12 +44,17 @@ def _curve(img, contrast=1.10, sat=1.06, cool=6):
     g = cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
     return cv2.addWeighted(im, sat, g, 1 - sat, 0)
 
+def border(im, m):
+    """Replace the m-pixel edge (printed frame, scan border) with a mirror of what is next to it; coordinates do not move."""
+    return cv2.copyMakeBorder(im[m:-m, m:-m], m, m, m, m, cv2.BORDER_REFLECT)
+
 def painting(name):
     return _curve(load(name))
 
-def engraving(name, dark, light, gamma=1.0):
+def engraving(name, dark, light, gamma=1.0, edge=0):
     """Line art on white paper: ink -> dark, paper -> light (RGB), so it does not glare next to the paintings."""
-    g = cv2.cvtColor(load(name), cv2.COLOR_BGR2GRAY)
+    im = load(name); im = border(im, edge) if edge else im
+    g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
     x = (np.arange(256, dtype=np.float32) / 255)[:, None] ** gamma
     lut = np.array(dark[::-1], np.float32) * (1 - x) + np.array(light[::-1], np.float32) * x
     return cv2.LUT(cv2.cvtColor(g, cv2.COLOR_GRAY2BGR), lut.astype(np.uint8)[None])
@@ -143,6 +148,66 @@ def firelight(cx, cy, r=900):
     def d(f, t, k, cam):
         b = 0.75 + 0.15 * np.sin(t * 9) + 0.10 * np.sin(t * 23 + 1)
         return cv2.add(f, cv2.resize((m * warm * b).astype(np.uint8), (W, H)))
+    return d
+
+def arrows(times, target, seed=4, col=(40, 52, 66), ang0=0.12):
+    """Arrows that fly in from the left and stop at `target` (picture pixels), one per time in `times`."""
+    r = np.random.default_rng(seed); J = r.normal(0, 1, (len(times), 3))
+    def d(f, t, k, cam):
+        cx, cy, cw = cam; s = W / cw; f = f.copy()
+        for at, (a, b, c) in zip(times, J):
+            u = (t - at) / 0.16
+            if u < 0: continue
+            th = ang0 + 0.10 * c; ex = (target[0] + 45 * a - cx) * s + W / 2; ey = (target[1] + 90 * b - cy) * s + H / 2
+            q = 1 - min(1, u); wob = 0.03 * np.exp(-(t - at) * 5) * np.sin((t - at) * 60) if u >= 1 else 0
+            dx, dy = np.cos(th + wob), np.sin(th + wob); tx, ty = ex - q * 1500 * dx, ey - q * 1500 * dy; L = 430
+            p = lambda m, n=0: (int(tx - m * dx - n * dy), int(ty - m * dy + n * dx))
+            cv2.line(f, p(0), p(L), (225, 232, 238), 15, cv2.LINE_AA); cv2.line(f, p(0), p(L), col, 9, cv2.LINE_AA)
+            cv2.fillPoly(f, [np.array([p(-26), p(26, 16), p(26, -16)])], col, cv2.LINE_AA)
+            for n in (1, -1): cv2.fillPoly(f, [np.array([p(L - 90), p(L - 60, 22 * n), p(L + 10, 22 * n), p(L)])], (60, 70, 190), cv2.LINE_AA)
+        return f
+    return d
+
+def drops(x, y0, y1, times, col=(80, 235, 160)):
+    """Drops that fall from y0 to y1 (picture pixels) and burst."""
+    def d(f, t, k, cam):
+        cx, cy, cw = cam; s = W / cw; lay = np.zeros_like(f)
+        px = int((x - cx) * s + W / 2); a, b = (y0 - cy) * s + H / 2, (y1 - cy) * s + H / 2
+        for at in times:
+            u = t - at
+            if u < 0: continue
+            y = a + 2600 * u * u
+            if y < b: cv2.ellipse(lay, (px, int(y)), (9, 22), 0, 0, 360, col, -1, cv2.LINE_AA)
+            else:
+                v = u - np.sqrt(max(0, b - a) / 2600)
+                if v < 0.3:
+                    for q in range(9):
+                        th = np.pi * (1.1 + 0.8 * q / 8); cv2.circle(lay, (int(px + 330 * v * np.cos(th)), int(b + 330 * v * np.sin(th) + 900 * v * v)), 6, [c * (1 - v / 0.3) for c in col], -1, cv2.LINE_AA)
+        return cv2.add(cv2.add(f, cv2.GaussianBlur(cv2.resize(lay, (W // 4, H // 4)), (0, 0), 4).repeat(4, 0).repeat(4, 1)), lay)
+    return d
+
+def falling_water(n=420, seed=6, a=0.55):
+    """A curtain of falling water: blurred vertical streaks."""
+    r = np.random.default_rng(seed); tex = np.zeros((H // 2, W // 4), np.float32)
+    for _ in range(n):
+        x, y, L = int(r.random() * W / 4), int(r.random() * H / 2), int(60 + 260 * r.random())
+        tex[np.arange(y, y + L) % (H // 2), x] += r.random()
+    tex = np.clip(cv2.GaussianBlur(tex, (0, 0), 0.9, sigmaY=6) * 330, 0, 255).astype(np.uint8)
+    def d(f, t, k, cam):
+        l1 = np.roll(tex, int(t * 1500) % (H // 2), 0); l2 = np.roll(tex[:, ::-1], int(t * 950) % (H // 2), 0)
+        m = cv2.resize(cv2.addWeighted(l1, a, l2, a * 0.7, 0), (W, H)); return cv2.add(f, cv2.merge([m, cv2.convertScaleAbs(m, alpha=.93), cv2.convertScaleAbs(m, alpha=.78)]))
+    return d
+
+def glint(at, p0, p1, dur=0.45):
+    """A quick silver streak along an arc (screen pixels): something fast in the water."""
+    def d(f, t, k, cam):
+        u = (t - at) / dur
+        if not 0 <= u <= 1: return f
+        lay = np.zeros((H // 2, W // 2, 3), np.uint8); q = np.linspace(max(0, u - 0.25), u, 14)
+        x = p0[0] + (p1[0] - p0[0]) * q; y = p0[1] + (p1[1] - p0[1]) * q - 420 * np.sin(np.pi * q)
+        P = np.stack([x, y], 1) / 2
+        for i in range(13): cv2.line(lay, tuple(int(v) for v in P[i]), tuple(int(v) for v in P[i + 1]), (235, 230, 215), 2 + i, cv2.LINE_AA)
+        return cv2.add(cv2.add(f, cv2.resize(cv2.GaussianBlur(lay, (0, 0), 9), (W, H))), cv2.resize(lay, (W, H)))
     return d
 
 # ---------------- shots ----------------
@@ -301,6 +366,14 @@ def effect(kind, rng):
         t = tt(1.6); return np.sin(2 * np.pi * np.cumsum(70 + 90 * (t / 1.6) ** 2) / SR + 2 * np.sin(2 * np.pi * 11 * t)) * (t / 1.6) ** 2 * 0.5
     if kind == "deep":
         t = tt(3.5); return (np.sin(2 * np.pi * 41 * t) + 0.6 * np.sin(2 * np.pi * 43.5 * t)) * np.sin(np.pi * t / 3.5) * 0.7
+    if kind == "clang":
+        t = tt(1.8); return sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, d in ((311, 3), (742, 4), (1187, 6), (1893, 9))) + _bp(n(1.8), 1500, 7000) * np.exp(-t * 50)
+    if kind == "drip":
+        t = tt(0.35); return np.sin(2 * np.pi * np.cumsum(700 + 900 * (t / 0.35) ** 0.5) / SR) * np.exp(-t * 16)
+    if kind == "arrow":
+        t = tt(0.4); return _bp(n(0.4), 1500, 6000) * np.minimum(1, t / 0.15) * (t < 0.2) + _bp(n(0.4), 100, 900) * (t >= 0.2) * np.exp(-(t - 0.2) * 40) * 4
+    if kind == "rumble":
+        t = tt(2.2); return _bp(n(2.2), 28, 130) * np.sin(np.pi * t / 2.2)
     raise KeyError(kind)
 
 def soundtrack(path, dur, voice, fx, music, start, sea_env=None):
@@ -321,6 +394,29 @@ def soundtrack(path, dur, voice, fx, music, start, sea_env=None):
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", f("v"), "-ss", str(start), "-t", str(dur), "-i", music, "-i", f("fx"),
                     "-filter_complex", fc, "-map", "[a]", "-t", str(dur), path], check=True)
     for k in ("fx", "v"): os.remove(f(k))
+
+def timeline(lines):
+    """Narration plus the helpers an episode script needs: starts, ends, w(line, word) = time that word is spoken, captions."""
+    S, E, words, voice = narration(lines)
+    disp = [l[0].replace("|", " ").split() for l in lines]
+    for i, r in enumerate(words):
+        if r is None: words[i] = list(np.linspace(S[i], E[i], len(disp[i]), endpoint=False)); print("no word times, spread evenly: line", i)
+    w = lambda i, n: max(S[i], words[i][n] - 0.04)
+    caps = [g for i in range(1, len(lines) - 1) for g in groups(disp[i], words[i], E[i] + 0.25)]
+    return S, E, w, disp, caps, voice, E[-1] + 1.3
+
+def main(build):
+    """build() -> (film, voice, fx, sea envelope, music file, music start). Args: <out.mp4> | stills <out.jpg> [t ...]"""
+    film, voice, fx, env, music, start = build()
+    if sys.argv[1] == "stills":
+        ts = [float(x) for x in sys.argv[3:]] or [s.a + f * (min(s.b, film.dur) - s.a) for s in film.shots for f in (0.25, 0.8)]
+        ims = [cv2.resize(film.frame(t), (270, 480), interpolation=cv2.INTER_AREA) for t in ts]
+        for t, im in zip(ts, ims): cv2.putText(im, f"{t:.1f}", (6, 472), 0, .6, (0, 255, 255), 2)
+        while len(ims) % 8: ims.append(np.zeros_like(ims[0]))
+        cv2.imwrite(sys.argv[2], np.vstack([np.hstack(ims[i:i + 8]) for i in range(0, len(ims), 8)])); print("dur", round(film.dur, 1), "shots", len(film.shots))
+    else:
+        a = sys.argv[1] + ".wav"; soundtrack(a, film.dur, voice, fx, os.path.join(HERE, "../audio", music), start, env)
+        render(film, sys.argv[1], a); os.remove(a); print(sys.argv[1], round(film.dur, 1))
 
 # ---------------- render ----------------
 class Film:
