@@ -272,7 +272,9 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - Siguiente: domingo 27 dic, métricas y producir 30 dic–5 ene (Ep. 17, 18 y 19; noticias de diciembre el martes 5 ene a las 12:00).
 
 ## 22 dic: promociones, TikTok Studio y prueba de vídeos cortos
-- Instagram, 9 €: de 93 a 145 seguidores en tres días (~0,19 € por seguidor, estimado). Reel promocionado: Ep. 11, deducido por las visualizaciones públicas (2.964) frente a las orgánicas de Metricool (1.559).
+- Instagram, 9 €, reel del Ep. 11 (confirmado con las estadísticas internas): con 6,83 € gastados, 1.403 visualizaciones y 49 seguidores pagados (0,14 € cada uno); orgánicos, 1.559 y 5. Provisional: acaba la noche del 22.
+- La saga da visualizaciones pero casi no da seguidores orgánicos (Ep. 10, 12 y 13: 1, 0 y 2). Los Ep. 6 a 9 se quedaron en 105–145 visualizaciones: despegan Thor, Loki y Fenrir con una acción en la primera frase. En Instagram no acortar: los que ganan duran 35–46 s.
+- Repetir promoción (sin decidir por Alfonso): mirar el 30 dic si los seguidores pagados se quedan.
 - TikTok, 10 €: ~26.600 visualizaciones y 5 seguidores; 97 % del público de Latinoamérica. No repetir con el objetivo de visualizaciones.
 - Reels de prueba de Instagram: siguen necesitando 200 seguidores.
 - Apertura B en TikTok: mejor retención a 3 s en los dos pares completos (31/15 y 28/24), sin efecto en visualizaciones. Falta leer Vídar (22 dic).
