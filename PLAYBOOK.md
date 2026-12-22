@@ -56,8 +56,9 @@ Este repositorio aloja los vídeos que se publican en Instagram y YouTube a trav
 
 Para el resto de vídeos sigue `short.py` hasta que Alfonso decida con los datos de esos tres.
 
-Motor `engine/cine.py`; guiones `engine/cine_ep14.py`, `cine_ep15.py` y `cine_ep16.py` (mismo texto y voz que en `short.py`; vídeos `2026-12/*_ig_cine.mp4`). Cuadro a pantalla completa con su color original, varios planos por frase cortados en la palabra, cámara que viaja a lo que se nombra, agua, barco y telas en movimiento, subtítulos grandes por grupos y efectos de sonido sintetizados. No es el efecto 3D descartado el 21 nov.
+Motor `engine/cine.py`; guiones `engine/cine_ep14.py`, `cine_ep15.py` y `cine_ep16.py` (misma voz que en `short.py`; vídeos programados: `2026-12/*_ig_cine2.mp4`). Cuadro a pantalla completa con su color original, varios planos por frase cortados en la palabra, cámara que viaja a lo que se nombra, agua, barco y telas en movimiento, subtítulos grandes por grupos y efectos de sonido sintetizados. No es el efecto 3D descartado el 21 nov.
 - Uso: `NR_ASR=<modelo Parakeet>/ python3 cine_ep15.py stills hoja.jpg` (hoja de planos, segundos) y `python3 cine_ep15.py <salida.mp4>` (unos 70 s con 4 núcleos).
+- **Cierre y frase para compartir (22 dic, aprobado por Alfonso para los Ep. 14, 15 y 16):** el cierre adelanta lo que pasa en el siguiente episodio y da un motivo para seguir («On Saturday, mistletoe kills a god. Follow to see how»), en lugar de «Follow the saga. Episode N, <día>». Una sola petición en el vídeo. Cada episodio lleva una frase que apetezca enviar (14: la piedra de Altuna; 15: el muérdago de los besos; 16: «Who would hold the bowl for you?»). La elección entre dos cosas sigue en el primer comentario. Medir: seguidores, compartidos y comentarios por visualización.
 - Cada episodio necesita sus planos (`shots`) escritos mirando los cuadros: coordenadas en píxeles del cuadro. Modelo para copiar: `cine_ep16.py`.
 - Comprobar siempre la voz con el reconocimiento automático sobre la mezcla final: en la primera versión los efectos la tapaban.
 - Al usar cuadros nuevos, añadir el autor a los créditos del texto.
