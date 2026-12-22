@@ -116,11 +116,15 @@ def sound(path, clips, dur):
     v = np.zeros(int(dur * narrate.SR), np.float32)
     for (s, *_), c in zip(LINES, clips): i = int(s * narrate.SR); v[i:i + len(c)] += c[:len(v) - i]
     wavfile.write(path + ".v.wav", narrate.SR, (v / np.abs(v).max() * .9 * 32767).astype(np.int16))
+    mix(path, dur, "before-the-end-begins.mp3", .30)
+
+def mix(path, dur, music, fx):
+    """voice + effects + music; the voice pushes the other two down."""
     fc = ("[0:a]aresample=44100,aformat=channel_layouts=stereo,equalizer=f=140:width_type=o:width=1.2:g=2,aecho=0.8:0.5:40:0.10,apad,asplit=3[v][k1][k2];"
           f"[1:a]aformat=channel_layouts=stereo,afade=t=in:d=0.5,afade=t=out:st={dur-1.6:.2f}:d=1.6,volume=0.22,equalizer=f=2500:width_type=o:width=1.5:g=-6[m];[m][k1]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=380[md];"
-          "[2:a]aformat=channel_layouts=stereo,volume=0.30,equalizer=f=2500:width_type=o:width=1.5:g=-5[x];[x][k2]sidechaincompress=threshold=0.02:ratio=6:attack=8:release=260[xd];"
+          f"[2:a]aformat=channel_layouts=stereo,volume={fx},equalizer=f=2500:width_type=o:width=1.5:g=-5[x];[x][k2]sidechaincompress=threshold=0.02:ratio=6:attack=8:release=260[xd];"
           f"[md][xd][v]amix=inputs=3:duration=first:normalize=0,atrim=0:{dur},loudnorm=I=-14:TP=-2:LRA=11,aresample=44100,alimiter=limit=0.8:level=0,afade=t=out:st={dur-0.6:.2f}:d=0.6[a]")
-    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", path + ".v.wav", "-t", str(dur), "-i", os.path.join(HERE, "../../audio/before-the-end-begins.mp3"), "-i", path + ".fx.wav", "-filter_complex", fc, "-map", "[a]", "-t", str(dur), path], check=True)
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", path + ".v.wav", "-t", str(dur), "-i", os.path.join(HERE, "../../audio", music), "-i", path + ".fx.wav", "-filter_complex", fc, "-map", "[a]", "-t", str(dur), path], check=True)
     for k in (".fx.wav", ".v.wav"): os.remove(path + k)
 
 def main():
@@ -131,8 +135,11 @@ def main():
     if sys.argv[2] == "stills":
         cv2.imwrite(sys.argv[3], np.hstack([cv2.resize(frame(int(float(s) * FPS)), (540, 960), interpolation=cv2.INTER_AREA) for s in sys.argv[4:]])); return
     out = sys.argv[2]; sound(out + ".wav", clips, dur)
+    encode(out, frame, n)
+
+def encode(out, frame, n):
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", out + ".wav", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for f in range(n): p.stdin.write(frame(f).tobytes())
-    p.stdin.close(); p.wait(); os.remove(out + ".wav"); print(out, round(dur, 1))
+    p.stdin.close(); p.wait(); os.remove(out + ".wav"); print(out, round(n / FPS, 1))
 
 if __name__ == "__main__": main()
