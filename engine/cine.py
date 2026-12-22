@@ -433,8 +433,9 @@ class Film:
             return fr
         put(fr, self.label, 170)
         if T >= self.end[0]:
-            for i, (txt, gold) in enumerate(self.end[1]):
-                put(fr, cap_layer(txt.split(), None, 92, 0 if gold else None), 1120 + i * 130)
+            size = min([92] + [int(92 * 930 / ImageDraw.Draw(Image.new("L", (8, 8))).textlength(x, font=_font(92))) for x, _ in self.end[1]])
+            for i, (txt, gold) in enumerate(self.end[1]):     # one row each, all the same size
+                put(fr, cap_layer(txt.split(), None, size, 0 if gold else None), 1120 + i * int(size * 1.41))
             return fr
         for a, b, words, times in self.caps:
             if a <= T < b:

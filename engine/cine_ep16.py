@@ -1,4 +1,4 @@
-"""The Norse Saga Ep. 16 (Loki bound) in the CINE look; same text and voice as SHORTS["ep16"] in short.py.
+"""The Norse Saga Ep. 16 (Loki bound) in the CINE look; same voice as SHORTS["ep16"] in short.py; the question and the closing changed on 22 Dec.
 Loki is naked in Winge's picture: every camera stays off his hips (Instagram). Usage as cine_ep15.py."""
 import numpy as np, cv2
 import cine as c
@@ -15,8 +15,8 @@ LINES = [
     ("With the entrails they bound Loki|over three stones. They became iron.", None, 0.45),
     ("Skadi hung a snake above him.|Its venom drips on his face.", "Skah-dee hung a snake above him. Its venom drips on his face.", 0.50),
     ("His wife Sigyn catches it in a bowl.|When she empties it, he shakes, and so does the earth.", None, 0.60),
-    ("He lies there until Ragnarök.|Would you untie him?", "He lies there until Ragnarok. Would you untie him?", 0.45),
-    ("Follow the saga.|Episode 17, Wednesday.", None, 0.0),
+    ("He lies there until Ragnarök.|Who would hold the bowl for you?", "He lies there until Ragnarok. Who would hold the bowl for you?", 0.45),
+    ("On Wednesday,|the last winter. Follow to see the world end.", None, 0.0),
 ]
 
 def net(rope, ground, glow):
@@ -91,10 +91,10 @@ def build():
     add(q, S[10], "mount", (940, 760, 900), (940, 700, 800), [], [specks(90, col=(150, 160, 170), vy=420)], [(i * .16, 60) for i in range(16)])
     # 10
     x = w(10, 5); add(S[10], x, "rag", (1300, 700, 620), (1180, 947, 1060), [fire], [specks(170, vy=-240)], curve=out)
-    add(x, S[11], "loki", (1310, 1080, 460), (1320, 1060, 330), [hair], [specks(40)])
+    add(x, S[11], "loki", (900, 520, 620), (780, 470, 460), [veil, snake], [specks(40)])
     # 11
     add(S[11], 999, "mount", (930, 560, 760), (900, 800, 1000), [], [snow(260, 420), snow(120, 700)], curve=lambda k: ease(k * 330))
-    film = c.Film("THE NORSE SAGA", "EP. 16", pictures(), L, caps, (S[1], disp[0], 5), (S[11], [("Follow the saga.", False), ("Episode 17, Wednesday.", True)]), dur)
+    film = c.Film("THE NORSE SAGA", "EP. 16", pictures(), L, caps, (S[1], disp[0], 5), (S[11], [("On Wednesday,", False), ("the last winter.", False), ("Follow to see", True), ("the world end.", True)]), dur)
     fx = [(0, "boom", .8), (w(0, 5), "clang", .5), (w(1, 4), "whoosh", .7), (w(2, 3), "whoosh", .4), (S[3], "deep", .7), (w(3, 6), "splash", .8), (S[4], "whoosh", .6), (w(4, 7), "boom", .5), (S[5], "splash", .4),
           (w(5, 6) - .05, "splash", .9), (w(5, 9), "boom", .9), (w(5, 9), "thunder", .6), (w(6, 7), "boom", .6), (w(6, 10), "crack", .9), (w(6, 10), "boom", 1), (S[7], "clang", .3), (w(7, 11), "clang", .8), (w(7, 11), "boom", .7), (S[8], "hiss", .6)]
     a = w(8, 6); fx += [(a + t, "drip", .5) for t in (.75, 1.6, 2.3)] + [(w(9, 3) + t, "drip", .4) for t in (.35, .95, 1.55)]

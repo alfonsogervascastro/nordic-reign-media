@@ -1,4 +1,4 @@
-"""The Norse Saga Ep. 14 in the CINE look (test against 2026-12-23_saga_ep14_fishing_ig.mp4: same text, same voice, same music).
+"""The Norse Saga Ep. 14 in the CINE look (test against 2026-12-23_saga_ep14_fishing_ig.mp4: same voice and music; the text ends differently since 22 Dec).
 Usage: python3 cine_ep14.py <out.mp4> | python3 cine_ep14.py stills <out.jpg> <t> <t> ..."""
 import sys, os
 import numpy as np, cv2
@@ -15,9 +15,10 @@ LINES = [
     ("He dragged its head up to the edge.|It stared at him and spat venom.", None, 0.60),
     ("Hymir turned pale,|and cut the line.", "Hee-mir turned pale, and cut the line.", 0.65),
     ("Thor threw his hammer after it.|Some say it took the serpent's head off.", None, 0.60),
-    ("Snorri does not believe them.|He says the serpent still lives in the sea.", None, 0.60),
+    ("Snorri says|it still lives in the sea.", None, 0.50),
+    ("In Sweden, a Viking carved this on stone,|foot through the boat and all.", None, 0.55),
     ("Should Hymir|have cut the line?", "Should Hee-mir have cut the line?", 0.45),
-    ("Follow the saga.|Episode 15, Saturday.", None, 0.0),
+    ("On Saturday,|mistletoe kills a god. Follow to see how.", None, 0.0),
 ]
 D = 1.2    # outline below was traced on a 2000 px wide copy
 SERPENT = np.array([(1145, 30), (1130, 0), (870, 0), (760, 30), (700, 80), (640, 130), (580, 190), (520, 240), (470, 290), (430, 340), (400, 400),
@@ -121,12 +122,15 @@ def shots(S, E, w):
     add(y, z, "doe", (900, 500, 560), (1090, 330, 520), [head(lambda t: np.sin(t * 2))], [rain()])
     add(z, N(8), "doe", (1130, 260, 420), (1160, 300, 520), [head(lambda t: out(t / 0.2), -70, 60)], [flash(0.0, peak=0.95, dur=0.6), rain()], [(0, 70)], out)
     # 9
-    x = w(9, 5); add(N(8), x, "ras", (1260, 880, 960), (1080, 880, 968), [sea(1010, 7), rock(1010, 960, 520, 520, 2)], [])
+    x = w(9, 3); add(N(8), x, "ras", (1260, 880, 960), (1080, 880, 968), [sea(1010, 7), rock(1010, 960, 520, 520, 2)], [])
     add(x, N(9), "dive", (560, 2500, 1000), (600, DEEP - 1250, 900), [push(740, DEEP - 1320, 320, 300, 34, 12, lambda t: np.sin(t * 1.4))], [specks(n=60, col=(150, 130, 70), vy=-60, vx=5)], curve=lambda k: ease(k) ** 0.8)
-    # 10
-    add(N(9), N(10), "doe", (1200, 636, 715), (1880, 636, 715), [beard, cloak, head(lambda t: np.sin(t * 2))], [rain(90), specks(n=40)])
+    # 10 the runestone at Altuna (U 1161) shows the same scene; the camera stays on the painting
+    x = w(10, 8); add(N(9), x, "doe", (1200, 636, 715), (1700, 636, 715), [beard, cloak], [specks(n=40)])
+    add(x, N(10), "doe", (1830, 760, 560), (1790, 1020, 400), [cloak], [spray(1660, 1180, -1.7, 0.1, col=(225, 220, 200), spread=0.6)], [(0.1, 30)], out)
     # 11
-    add(N(10), 999, "bal", BAL1, BAL0, [], [specks(n=60)], curve=lambda k: ease(k * 300))
+    add(N(10), N(11), "doe", (1200, 636, 715), (1880, 636, 715), [beard, cloak, head(lambda t: np.sin(t * 2))], [rain(90), specks(n=40)])
+    # 12
+    add(N(11), 999, "bal", BAL1, BAL0, [], [specks(n=60)], curve=lambda k: ease(k * 300))
     return L
 BAL0, BAL1 = (600, 700, 900), (640, 520, 560)
 
@@ -137,14 +141,14 @@ def build():
     for i, (d, r) in enumerate(zip(disp, W_)):
         if r is None: W_[i] = list(np.linspace(S[i], E[i], len(d), endpoint=False)); print("line without word times:", i)
     w = lambda i, n: max(S[i], W_[i][n] - 0.04)
-    caps = [g for i in range(1, 11) for g in c.groups(disp[i], W_[i], E[i] + 0.25)]
+    caps = [g for i in range(1, 12) for g in c.groups(disp[i], W_[i], E[i] + 0.25)]
     L = shots(S, E, w)
-    film = c.Film("THE NORSE SAGA", "EP. 14", pictures(), L, caps, (S[1], disp[0], 5), (S[11], [("Follow the saga.", False), ("Episode 15, Saturday.", True)]), dur)
+    film = c.Film("THE NORSE SAGA", "EP. 14", pictures(), L, caps, (S[1], disp[0], 5), (S[12], [("On Saturday,", False), ("mistletoe kills a god.", False), ("Follow to see how.", True)]), dur)
     fx = [(0, "boom", .8), (w(0, 2), "whoosh", .5), (w(1, 8), "boom", .7), (w(3, 11), "crack", .9), (w(3, 11), "boom", .9),
           (S[4] + .7, "thunder", .7), (S[4] + (E[4] - S[4]) * .62 + .5, "splash", .5), (E[4], "deep", .8), (w(5, 3), "boom", 1), (w(5, 3), "splash", .7),
           (w(5, 4), "tension", .6), (w(5, 9), "crack", .9), (w(5, 9), "splash", .8), (w(6, 0), "splash", .5), (w(6, 13), "hiss", .8), (S[7] + .15, "thunder", .6),
-          (w(7, 3) - .5, "tension", .5), (w(7, 4), "snap", 1), (w(8, 1), "thunder", .9), (w(8, 1), "whoosh", .8), (w(8, 11), "boom", 1), (w(8, 11), "thunder", .8), (w(9, 6), "deep", .9), (S[11], "boom", .6)]
-    env = [(0, .10), (S[4] - .3, .05), (S[4] + .3, .45), (E[4], .4), (E[4] + .5, .04), (w(5, 4), .4), (S[8], .4), (S[9], .3), (w(9, 5), .3), (w(9, 6), .05), (S[10], .25), (dur, .1)]
+          (w(7, 3) - .5, "tension", .5), (w(7, 4), "snap", 1), (w(8, 1), "thunder", .9), (w(8, 1), "whoosh", .8), (w(8, 11), "boom", 1), (w(8, 11), "thunder", .8), (w(9, 3), "deep", .9), (w(10, 11) + .1, "crack", .5), (w(10, 11) + .1, "splash", .4), (S[12], "boom", .6)]
+    env = [(0, .10), (S[4] - .3, .05), (S[4] + .3, .45), (E[4], .4), (E[4] + .5, .04), (w(5, 4), .4), (S[8], .4), (S[9], .3), (w(9, 3), .3), (w(9, 4), .05), (S[10], .25), (dur, .1)]
     return film, voice, fx, env
 
 if __name__ == "__main__":

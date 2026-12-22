@@ -1,4 +1,4 @@
-"""The Norse Saga Ep. 15 (Baldr) in the CINE look; same text and voice as SHORTS["ep15"] in short.py.
+"""The Norse Saga Ep. 15 (Baldr) in the CINE look; same voice as SHORTS["ep15"] in short.py; the mistletoe line and the closing changed on 22 Dec.
 Usage: python3 cine_ep15.py <out.mp4> | python3 cine_ep15.py stills <out.jpg> [t ...]"""
 import numpy as np
 import cine as c
@@ -10,13 +10,13 @@ LINES = [
     ("Baldr had dreamed of his own death.|So his mother, Frigg, asked the world for an oath.", "Bal-der had dreamed of his own death. So his mother, Frigg, asked the world for an oath.", 0.30),
     ("Fire, iron, stones, beasts and venom|swore not to harm him.", None, 0.40),
     ("Loki, dressed as a woman,|asked her if anything was left out.", None, 0.35),
-    ("Only the mistletoe, she said.|It seemed too young.", None, 0.40),
+    ("Only the mistletoe, she said.|The plant people kiss under at Christmas.", None, 0.45),
     ("Loki gave it to blind Höd|and aimed for him. Baldr fell dead.", "Loki gave it to blind Huth and aimed for him. Bal-der fell dead.", 1.00),
     ("Hermód rode nine nights to Hel|to ask for him back.", "Hair-mode rode nine nights to Hel to ask for him back.", 0.35),
     ("Hel agreed,|if everything in the world wept for him.", None, 0.50),
     ("One giantess refused, Thökk.|People say she was Loki.", "One giantess refused, Thuck. People say she was Loki.", 0.50),
     ("Who killed Baldr:|Loki or Höd?", "Who killed Bal-der: Loki or Huth?", 0.45),
-    ("Follow the saga.|Episode 16, tomorrow.", None, 0.0),
+    ("Tomorrow,|the gods hunt Loki down. Follow to see him caught.", None, 0.0),
 ]
 
 def pictures():
@@ -80,7 +80,7 @@ def build():
     add(y, S[11], "sun", (1290, 1000, 420), (1290, 960, 360), [], [], [(0, 24)], out)
     # 11
     add(S[11], 999, "loki", (1290, 1080, 560), (1100, 760, 820), [], [specks(60)], curve=lambda k: ease(k * 330))
-    film = c.Film("THE NORSE SAGA", "EP. 15", pictures(), L, caps, (S[1], disp[0], 5), (S[11], [("Follow the saga.", False), ("Episode 16, tomorrow.", True)]), dur)
+    film = c.Film("THE NORSE SAGA", "EP. 15", pictures(), L, caps, (S[1], disp[0], 5), (S[11], [("Tomorrow,", False), ("the gods hunt Loki down.", False), ("Follow to see him caught.", True)]), dur)
     fx = [(0, "arrow", .6), (.41, "arrow", .6), (.91, "arrow", .6), (w(1, 4), "thunder", .6), (w(2, 7), "whoosh", .4), (T[0], "whoosh", .6), (T[1], "clang", .5), (T[2], "boom", .8), (T[3], "boom", .6), (T[4], "hiss", .7),
           (T[5], "whoosh", .4), (S[6], "whoosh", .3), (w(6, 6), "tension", .7), (z - .04, "arrow", 1), (z + .16, "boom", 1), (S[7], "whoosh", .5), (S[7] + .9, "thunder", .5), (S[8], "deep", .8),
           (w(8, 7), "thunder", .4), (w(9, 8), "boom", .8), (w(10, 3), "boom", .6), (w(10, 4), "boom", .6), (S[11], "boom", .6)]
