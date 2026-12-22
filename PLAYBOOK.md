@@ -52,6 +52,18 @@ Este repositorio aloja los vídeos que se publican en Instagram y YouTube a trav
 
 **Rutina de la tarea del domingo:** 1) leer el documento de Hugin; 2) métricas (`metrics/AAAA-MM-DD.md`); 3) `getScheduledPosts` y producir solo los días que falten hasta 7 días por delante, siguiendo estas tablas; 4) `qc.py`; 5) programar y verificar; 6) añadir a las listas de YouTube los Shorts de la semana (Studio → Contenido → Shorts → marcar → «Add to playlist»); 7) ESTADO.md, documento del proyecto y relevo a Hugin.
 
+## Estilo «cine» (22 dic; Alfonso lo aprueba para los Ep. 14, 15 y 16 de la saga, solo Instagram)
+
+Para el resto de vídeos sigue `short.py` hasta que Alfonso decida con los datos de esos tres.
+
+Motor `engine/cine.py`; guiones `engine/cine_ep14.py`, `cine_ep15.py` y `cine_ep16.py` (misma voz que en `short.py`; vídeos programados: `2026-12/*_ig_cine2.mp4`). Cuadro a pantalla completa con su color original, varios planos por frase cortados en la palabra, cámara que viaja a lo que se nombra, agua, barco y telas en movimiento, subtítulos grandes por grupos y efectos de sonido sintetizados. No es el efecto 3D descartado el 21 nov.
+- Uso: `NR_ASR=<modelo Parakeet>/ python3 cine_ep15.py stills hoja.jpg` (hoja de planos, segundos) y `python3 cine_ep15.py <salida.mp4>` (unos 70 s con 4 núcleos).
+- **Cierre y frase para compartir (22 dic, aprobado por Alfonso para los Ep. 14, 15 y 16):** el cierre adelanta lo que pasa en el siguiente episodio y da un motivo para seguir («On Saturday, mistletoe kills a god. Follow to see how»), en lugar de «Follow the saga. Episode N, <día>». Una sola petición en el vídeo. Cada episodio lleva una frase que apetezca enviar (14: la piedra de Altuna; 15: el muérdago de los besos; 16: «Who would hold the bowl for you?»). La elección entre dos cosas sigue en el primer comentario. Medir: seguidores, compartidos y comentarios por visualización.
+- Cada episodio necesita sus planos (`shots`) escritos mirando los cuadros: coordenadas en píxeles del cuadro. Modelo para copiar: `cine_ep16.py`.
+- Comprobar siempre la voz con el reconocimiento automático sobre la mezcla final: en la primera versión los efectos la tapaban.
+- Al usar cuadros nuevos, añadir el autor a los créditos del texto.
+- Medir a las 48 h y a los 7 días en Instagram: tasa de salto y tiempo medio visto, frente a los Ep. 10–13 (31,9–43,2 % y 12–17 s). El Ep. 11 tuvo promoción pagada: no usar sus visualizaciones como referencia. El texto, la voz, la música, la portada y la hora no cambian, para que la comparación sea del estilo.
+
 ## Coordinación con Hugin (desde el 4 dic)
 
 Alfonso trabaja también con Hugin (ChatGPT). El documento compartido es «Nordic Reign | Hugin y Claude» (Google Doc `1aaYwT1OTMe6eynehNDDKjIoYLDgiLHFLJEDXvvwr3kk`). Al empezar cada sesión, leerlo con Google Docs y ver si hay relevos nuevos de Hugin. Al terminar, añadir al final un relevo con fecha: qué se ha hecho, qué queda y qué se necesita de Hugin. Sin borrar ni reescribir el texto de Hugin.
