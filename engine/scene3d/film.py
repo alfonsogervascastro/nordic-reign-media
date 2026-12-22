@@ -118,7 +118,7 @@ def sound(path, clips, dur):
     wavfile.write(path + ".v.wav", narrate.SR, (v / np.abs(v).max() * .9 * 32767).astype(np.int16))
     fc = ("[0:a]aresample=44100,aformat=channel_layouts=stereo,equalizer=f=140:width_type=o:width=1.2:g=2,aecho=0.8:0.5:40:0.10,apad,asplit=3[v][k1][k2];"
           f"[1:a]aformat=channel_layouts=stereo,afade=t=in:d=0.5,afade=t=out:st={dur-1.6:.2f}:d=1.6,volume=0.22,equalizer=f=2500:width_type=o:width=1.5:g=-6[m];[m][k1]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=380[md];"
-          "[2:a]aformat=channel_layouts=stereo,volume=0.42,equalizer=f=2500:width_type=o:width=1.5:g=-5[x];[x][k2]sidechaincompress=threshold=0.02:ratio=6:attack=8:release=260[xd];"
+          "[2:a]aformat=channel_layouts=stereo,volume=0.30,equalizer=f=2500:width_type=o:width=1.5:g=-5[x];[x][k2]sidechaincompress=threshold=0.02:ratio=6:attack=8:release=260[xd];"
           f"[md][xd][v]amix=inputs=3:duration=first:normalize=0,atrim=0:{dur},loudnorm=I=-14:TP=-2:LRA=11,aresample=44100,alimiter=limit=0.8:level=0,afade=t=out:st={dur-0.6:.2f}:d=0.6[a]")
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", path + ".v.wav", "-t", str(dur), "-i", os.path.join(HERE, "../../audio/before-the-end-begins.mp3"), "-i", path + ".fx.wav", "-filter_complex", fc, "-map", "[a]", "-t", str(dur), path], check=True)
     for k in (".fx.wav", ".v.wav"): os.remove(path + k)
