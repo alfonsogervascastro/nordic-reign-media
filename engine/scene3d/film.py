@@ -16,7 +16,6 @@ import nr, narrate
 
 W, H, FPS, SR = 1080, 1920, 24, 44100
 BITE, DARK, OUT = 10.05, 11.6, 15.3
-CUTS = [round(c * FPS) for c in (4.1, 7.2, DARK)]
 LINES = [  # start, spoken text, captions
     (0.35, "Three winters came. No summer between them.", ["Three winters came.", "No summer", "between them."]),
     (4.45, "Snow drove in from every side.", ["Snow drove in", "from every side."]),
@@ -65,11 +64,12 @@ def snow(fr, cams, f):
 
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 VIG = (np.clip(1 - .30 * (((_xx - W / 2) / (W * .62)) ** 2 + ((_yy - H * .47) / (H * .66)) ** 2), .5, 1) * 255).astype(np.uint8); VIG = cv2.merge([VIG] * 3)
+_v = np.arange(256) / 255; CURVE = (255 * np.clip(_v + .16 * (_v - .42) * 4 * _v * (1 - _v), 0, 1)).astype(np.uint8)       # a little more contrast
 GRAIN = [np.random.default_rng(i).normal(0, 2.6, (H, W)).astype(np.int8) for i in range(6)]
 def finish(fr, f):
     s = cv2.resize(fr, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hot = cv2.multiply(cv2.subtract(s, (150, 165, 185, 0)), (1.0, 1.15, 1.3, 0))
-    glow = cv2.addWeighted(cv2.GaussianBlur(hot, (0, 0), 7), .55, cv2.GaussianBlur(hot, (0, 0), 34), .75, 0); fr = cv2.add(fr, cv2.resize(glow, (W, H)))
-    fr = cv2.multiply(fr, VIG, scale=1 / 255); g = GRAIN[f % 6]; return cv2.add(fr, cv2.merge([g, g, g]).astype(np.int16), dtype=cv2.CV_8U)
+    glow = cv2.addWeighted(cv2.GaussianBlur(hot, (0, 0), 7), .40, cv2.GaussianBlur(hot, (0, 0), 34), .45, 0); fr = cv2.add(fr, cv2.resize(glow, (W, H)))
+    fr = cv2.LUT(cv2.multiply(fr, VIG, scale=1 / 255), CURVE); g = GRAIN[f % 6]; return cv2.add(fr, cv2.merge([g, g, g]).astype(np.int16), dtype=cv2.CV_8U)
 
 # ---------------- words
 @lru_cache(20)
