@@ -33,7 +33,7 @@ def sound(path, clips, dur):
 def main():
     d, clips = sys.argv[1], film.speak(); caps = film.timeline(clips, DUR); n = int(DUR * FPS); cut = int(np.ceil(BACK * FPS))
     def frame(f):
-        t = f / FPS; fr = film.finish(film.picture(d, f), f)
+        t = f / FPS; fr = film.finish(cv2.convertScaleAbs(film.picture(d, f), alpha=1.02 + .23 * float(smooth(2.2, 4.5, f / FPS))), f)
         if f >= cut: fr = cv2.convertScaleAbs(fr, alpha=float(smooth(BACK + .02, BACK + .75, t)))                          # black after the bite, then the empty canvas
         return cv2.convertScaleAbs(film.captions(fr, t, caps), alpha=float(1 - smooth(DUR - .35, DUR - .02, t)))
     if sys.argv[2] == "stills": cv2.imwrite(sys.argv[3], np.hstack([cv2.resize(frame(int(float(s) * FPS)), (405, 720), interpolation=cv2.INTER_AREA) for s in sys.argv[4:]])); return
