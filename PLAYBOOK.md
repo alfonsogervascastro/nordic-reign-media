@@ -52,6 +52,13 @@ Este repositorio aloja los vídeos que se publican en Instagram y YouTube a trav
 
 **Rutina de la tarea del domingo:** 1) leer el documento de Hugin; 2) métricas (`metrics/AAAA-MM-DD.md`); 3) `getScheduledPosts` y producir solo los días que falten hasta 7 días por delante, siguiendo estas tablas; 4) `qc.py`; 5) programar y verificar; 6) añadir a las listas de YouTube los Shorts de la semana (Studio → Contenido → Shorts → marcar → «Add to playlist»); 7) ESTADO.md, documento del proyecto y relevo a Hugin.
 
+## Estilo nuevo «cine» (22 dic, PENDIENTE del OK de Alfonso; no usarlo en producción hasta entonces)
+
+Motor `engine/cine.py`; ejemplo completo `engine/cine_ep14.py` (mismo texto, voz y música que el Ep. 14 de `short.py`). Cuadro a pantalla completa con su color original, varios planos por frase cortados en la palabra, cámara que viaja a lo que se nombra, agua, barco y telas en movimiento, subtítulos grandes por grupos y efectos de sonido sintetizados. No es el efecto 3D descartado el 21 nov.
+- Uso: `NR_ASR=<modelo Parakeet>/ python3 cine_ep14.py stills hoja.jpg` (hoja de planos, segundos) y `python3 cine_ep14.py <salida.mp4>` (unos 70 s con 4 núcleos).
+- Cada episodio necesita sus planos (`shots`) escritos mirando los cuadros: coordenadas en píxeles del cuadro.
+- Comprobar siempre la voz con el reconocimiento automático sobre la mezcla final: en la primera versión los efectos la tapaban.
+
 ## Coordinación con Hugin (desde el 4 dic)
 
 Alfonso trabaja también con Hugin (ChatGPT). El documento compartido es «Nordic Reign | Hugin y Claude» (Google Doc `1aaYwT1OTMe6eynehNDDKjIoYLDgiLHFLJEDXvvwr3kk`). Al empezar cada sesión, leerlo con Google Docs y ver si hay relevos nuevos de Hugin. Al terminar, añadir al final un relevo con fecha: qué se ha hecho, qué queda y qué se necesita de Hugin. Sin borrar ni reescribir el texto de Hugin.
