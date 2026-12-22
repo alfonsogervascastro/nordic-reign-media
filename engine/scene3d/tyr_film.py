@@ -4,9 +4,11 @@ import numpy as np, cv2
 import film
 from film import FPS, SR, W, H, bp, smooth
 BITE, PULL, RUNE = 13.45, 7.3, 14.0
+film.BITE = film.DARK = 99.0                                 # film.py dims the snow after its own bite; here it stays lit
+LIFT = {g: (255 * (np.arange(256) / 255) ** g).astype(np.uint8) for g in (.76, .90)}
 film.LINES = [
     (0.08, "Teer put his hand in the wolf's mouth.", ["Týr put his hand", "in the wolf's mouth."]),
-    (3.15, "It was a promise: the gods would set him free.", ["It was a promise:", "the gods would", "set him free."]),
+    (3.15, "It was a promise: the gods would set the wolf free.", ["It was a promise:", "the gods would", "set the wolf free."]),
     (6.70, "But the harder Fenreer pulled, the tighter the ribbon held.", ["But the harder", "Fenrir pulled,", "the tighter", "the ribbon held."]),
     (10.75, "And the gods laughed. All except Teer.", ["And the gods laughed.", "All except Týr."]),
     (14.45, "He lost his hand.", ["He lost his hand."])]
@@ -31,7 +33,7 @@ def sound(path, clips, dur):
 def main():
     d = sys.argv[1]; cams = json.load(open(os.path.join(d, "camera.json"))); n = len(cams); dur = n / FPS; clips = film.speak(); caps = film.timeline(clips, dur)
     def frame(f):
-        t = f / FPS; fr = film.captions(film.finish(film.snow(film.picture(d, f), cams, f), f), t, caps); return cv2.convertScaleAbs(fr, alpha=float(1 - smooth(dur - .5, dur - .04, t)))
+        t = f / FPS; fr = film.captions(film.finish(film.snow(cv2.LUT(film.picture(d, f), LIFT[.76 if 6.5 <= t < 10.6 else .90]), cams, f), f), t, caps); return cv2.convertScaleAbs(fr, alpha=float(1 - smooth(dur - .5, dur - .04, t)))
     if sys.argv[2] == "stills": cv2.imwrite(sys.argv[3], np.hstack([cv2.resize(frame(int(float(s) * FPS)), (405, 720), interpolation=cv2.INTER_AREA) for s in sys.argv[4:]])); return
     print([(round(s, 2), round(s + len(c) / film.narrate.SR, 2)) for (s, *_), c in zip(film.LINES, clips)]); sound(sys.argv[2] + ".wav", clips, dur); film.encode(sys.argv[2], frame, n)
 
