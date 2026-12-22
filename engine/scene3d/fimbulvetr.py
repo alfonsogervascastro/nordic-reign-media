@@ -480,7 +480,7 @@ def main():
     c = sc.cycles; c.samples = a.spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .03; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.denoising_prefilter = "ACCURATE"; c.use_light_tree = False; c.max_bounces = 2; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 2; c.sample_clamp_indirect = 4; c.caustics_reflective = c.caustics_refractive = False
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = .25; r.image_settings.file_format = "PNG"; r.image_settings.compression = 15
     os.makedirs(a.out, exist_ok=True); N = int(DUR * FPS)
-    fr = [int(v) for v in a.frames.split(",")] if a.frames else list(range(N))[slice(*[int(v) if v else None for v in a.range.split(":")])] if a.range else [f for f in range(N) if f % 2 == 0 or f == N - 1 or 9.35 < f / FPS < BITE + 1.15 or any(f in (math.ceil(s[1] * FPS), math.ceil(s[1] * FPS) - 1) for s in SHOTS)]
+    fr = [int(v) for v in a.frames.split(",")] if a.frames else list(range(N))[slice(*[int(v) if v else None for v in a.range.split(":")])] if a.range else [f for f in range(N) if f % 2 == 0 or f == N - 1 or BITE - .7 < f / FPS < BITE + 1.15 or any(f in (math.ceil(s[1] * FPS), math.ceil(s[1] * FPS) - 1) for s in SHOTS)]
     cams = []
     for f in range(N): direct(f / FPS, S); cams.append(S["shot"])
     json.dump(cams, open(os.path.join(a.out, "camera.json"), "w"))
