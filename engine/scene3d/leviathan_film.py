@@ -18,10 +18,11 @@ def between(f):
     return cv2.addWeighted(cv2.remap(a, X - fw[..., 0] / 2, Y - fw[..., 1] / 2, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), .5, cv2.remap(b, X - bw[..., 0] / 2, Y - bw[..., 1] / 2, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), .5, 0)
 GRAIN = [np.clip(cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), .8) * 15 + 128, 0, 255).astype(np.uint8) for _ in range(6)]
 yy, xx = np.mgrid[0:H // 4, 0:W // 4]; VIG = cv2.resize((1 - .42 * smooth(.55, 1.25, np.hypot((xx / (W / 4) - .5) * 1.25, (yy / (H / 4) - .5) * 1.55))).astype(np.float32), (W, H))
-LUT = np.clip(255 * (lambda x: np.clip((x - .035) / .74, 0, 1) ** 1.12)(np.arange(256) / 255), 0, 255).astype(np.uint8); LUT = (.75 * LUT + .25 * 255 * smooth(0, 1, LUT / 255)).astype(np.uint8)
+LUT = np.clip(255 * (lambda x: np.clip((x - .035) / .80, 0, 1) ** 1.3)(np.arange(256) / 255), 0, 255).astype(np.uint8); LUT = (.75 * LUT + .25 * 255 * smooth(0, 1, LUT / 255)).astype(np.uint8)
 def picture(f):
     t = f / FPS; im = cv2.resize(between(f), (W, H), interpolation=cv2.INTER_CUBIC); im = cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 2.0), -.45, 0); im = cv2.LUT(im, LUT)
     q = cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA).astype(np.int16); warm = np.clip(q[..., 2] - q[..., 0] - 45, 0, 255).astype(np.uint8); hot = cv2.bitwise_and(q.astype(np.uint8), cv2.merge([np.where(warm > 20, 255, 0).astype(np.uint8)] * 3)); g = cv2.addWeighted(cv2.GaussianBlur(hot, (0, 0), 5), .9, cv2.GaussianBlur(hot, (0, 0), 22), 1.3, 0); im = cv2.add(im, cv2.resize(g, (W, H)))
+    mask = cv2.resize(cv2.GaussianBlur(np.where(warm > 20, 255, 0).astype(np.uint8), (0, 0), 1.2), (W, H)); im = cv2.subtract(im, cv2.merge([cv2.convertScaleAbs(mask, alpha=k) for k in (.55, .27, 0)]))      # flames and eyes stay amber instead of clipping to white
     im = cv2.multiply(im, cv2.merge([VIG] * 3), dtype=cv2.CV_8U); n = GRAIN[f % 6]; n = np.roll(n, (f * 97 % H, f * 53 % W), (0, 1)); im = cv2.addWeighted(im, 1, cv2.merge([n] * 3), .55, -70.4)
     return im
 def card():
@@ -52,7 +53,7 @@ if __name__ == "__main__":
     out = sys.argv[2]
     if out.endswith(".wav"): wavfile.write(out, SR, (sound() * 32767).astype(np.int16)); sys.exit()
     if out.endswith(".jpg"): cv2.imwrite(out, np.hstack([cv2.resize(picture(int(f)), (540, 960), interpolation=cv2.INTER_AREA) for f in sys.argv[3:]])); sys.exit()
-    wav = out + ".wav"; wavfile.write(wav, SR, (sound() * 32767).astype(np.int16)); p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-af", "loudnorm=I=-15:TP=-1.2:LRA=14", "-ar", "44100", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "14M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out], stdin=subprocess.PIPE)
+    wav = out + ".wav"; wavfile.write(wav, SR, (sound() * 32767).astype(np.int16)); p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-af", "volume=-2.5dB", "-ar", "44100", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "14M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out], stdin=subprocess.PIPE)
     for f in range(F0, F1 + 1): p.stdin.write(picture(f).tobytes())
     c = card(); n = int(CARD * FPS)
     for i in range(n): a = smooth(4, 14, i) * (1 - smooth(n - 8, n - 1, i)); p.stdin.write((c * a).astype(np.uint8).tobytes())
