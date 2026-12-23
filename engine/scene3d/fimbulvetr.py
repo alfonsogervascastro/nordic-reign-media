@@ -487,6 +487,6 @@ def main():
     for f in fr:
         p = os.path.join(a.out, f"{f:04d}.png")
         if os.path.exists(p): continue
-        direct(f / FPS, S); r.filepath = p; bpy.ops.render.render(write_still=True)
+        direct(f / FPS, S); S.get("pose", lambda t: None)(f / FPS); r.filepath = p; bpy.ops.render.render(write_still=True)
 
 if __name__ == "__main__": main()

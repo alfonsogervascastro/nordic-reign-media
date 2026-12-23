@@ -78,8 +78,22 @@ def ribbon(rng):
     return out
 
 
-def build(hair=1.0, seed=3, jaw=0.0, peak=40.0, head=16.0, glow=0.0):
-    rng = np.random.default_rng(seed); M = W.materials(); root = D.objects.new("wolf", None); bpy.context.scene.collection.objects.link(root); out = []; fl = LAB[F0[:, 0]]; P = P0.copy(); sk = LAB == SKIN; P[sk] = fierce(P[sk]); w = np.zeros(len(P)); w = lowerjaw()
+def alive(P, lean=(0, 0, 0), breath=0.0):
+    """Life in the body with the paws planted: it leans (metres at the withers) and the chest swells."""
+    k = smooth(.10, .75, P[..., 2])[..., None]; b = breath * np.exp(-((P[..., 0] - .45) / .30) ** 2) * smooth(.38, .55, P[..., 2]); return P + k * np.asarray(lean, float) + np.stack([0 * b, P[..., 1] * b, -.3 * (.75 - P[..., 2]) * b], -1)
+
+
+def move(root, S, jaw, peak, head, lean=(0, 0, 0), breath=0.0):
+    """Pose of one frame. S: the list filled by build(rig=...), each piece with its standing points and its share of the jaw."""
+    for o, P, w in S:
+        V = alive(deform(P, w, jaw, peak, head), lean, breath).reshape(-1).astype(np.float32)
+        if o.type == "MESH": o.data.vertices.foreach_set("co", V); o.data.update()
+        else: o.data.position_data.foreach_set("vector", V); o.data.update_tag()
+    return alive(deform(A((1.19, 0, .800)), np.array([.5]), jaw, peak, head), lean, breath)[0]
+
+
+def build(hair=1.0, seed=3, jaw=0.0, peak=40.0, head=16.0, glow=0.0, rig=None):
+    rig = [] if rig is None else rig; rng = np.random.default_rng(seed); M = W.materials(); root = D.objects.new("wolf", None); bpy.context.scene.collection.objects.link(root); out = []; fl = LAB[F0[:, 0]]; P = P0.copy(); sk = LAB == SKIN; P[sk] = fierce(P[sk]); w = np.zeros(len(P)); w = lowerjaw()
     teeth = []
     for k in np.unique(LAB):
         q = P0[LAB == k]
@@ -88,7 +102,7 @@ def build(hair=1.0, seed=3, jaw=0.0, peak=40.0, head=16.0, glow=0.0):
         if q[:, 0].min() > 1.09 and q[:, 2].min() > .77 and q[:, 2].max() < .86:                                         # a tooth: it widens towards its gum
             teeth.append(k); lo, hi = q[:, 2].min(), q[:, 2].max(); a = q[q[:, 2] > hi - .3 * (hi - lo)]; b = q[q[:, 2] < lo + .3 * (hi - lo)]; m = (q.min(0) + q.max(0)) / 2; w[LAB == k] = float(m[2] < np.interp(m[0], [1.10, 1.15, 1.20], [.838, .822, .806]) if m[0] < 1.165 else q[:, 0].max() < 1.238 and np.ptp(b[:, :2], axis=0).sum() > np.ptp(a[:, :2], axis=0).sum())
     tg = LAB == TONGUE; P[tg, 0] = 1.10 + (P[tg, 0] - 1.10) * .84; V = deform(P, w, jaw, peak, head)
-    def part(name, mask, mat, col): f = F0[mask]; u, i = np.unique(f, return_inverse=True); c = col(u, mask, i.reshape(-1, 3)); o = W.mesh(name, V[u], i.reshape(-1, 3), mat, c); out.append(o); return o
+    def part(name, mask, mat, col): f = F0[mask]; u, i = np.unique(f, return_inverse=True); c = col(u, mask, i.reshape(-1, 3)); o = W.mesh(name, V[u], i.reshape(-1, 3), mat, c); out.append(o); rig.append((o, P[u], w[u])); return o
     vc = np.zeros((len(P), 3)); cnt = np.zeros(len(P)); tc = lum(UV); np.add.at(vc, F0.ravel(), tc.reshape(-1, 3)); np.add.at(cnt, F0.ravel(), 1); vc /= np.maximum(cnt, 1)[:, None]
     wet = np.clip(1.6 - vc.max(1) / .16, 0, 1) * (P[:, 0] > 1.08)                                                         # nose, lips, eyelids: black in the texture
     # the skin is subdivided for a smooth outline; coat colour per corner comes from the texture
@@ -99,16 +113,16 @@ def build(hair=1.0, seed=3, jaw=0.0, peak=40.0, head=16.0, glow=0.0):
     # eyes
     a, b = np.meshgrid(np.linspace(0, np.pi, 60), np.linspace(0, 2 * np.pi, 72, endpoint=False), indexing="ij"); n0 = np.stack([np.cos(a), np.sin(a) * np.cos(b), np.sin(a) * np.sin(b)], -1).reshape(-1, 3); k = np.arange(59)[:, None] * 72; i = np.arange(72); F = np.stack([k + i, k + (i + 1) % 72, k + 72 + (i + 1) % 72, k + 72 + i], -1).reshape(-1, 4)
     ang = a.reshape(-1); b = b.reshape(-1); fib = .5 + .5 * np.sin(b * 23 + 3 * np.sin(b * 5)); mix = lambda c, w, k: c * (1 - w[:, None]) + k * w[:, None]; c = A(.66, .36, .06) * (.6 + .5 * fib[:, None]); c = mix(c, smooth(.36, .26, ang), A(.90, .62, .18)); c = mix(c, smooth(.60, .74, ang), A(.02, .012, .008)); c = mix(c, smooth(.23, .19, ang), A(.001, .001, .001))
-    for s in (-1, 1): look = unit(A(.93, s * .36, -.04)); sx = unit(np.cross(A(0, 0, 1), look)); R = np.stack([look, sx, np.cross(look, sx)], 1); e = n0 * (ER * (1 + .05 * smooth(.7, .0, ang)))[:, None] @ R.T + EC * (1, s, 1); out.append(W.mesh(f"eye{s}", deform(e, np.zeros(len(e)), jaw, peak, head), F, M["eye"], c))
+    for s in (-1, 1): look = unit(A(.93, s * .36, -.04)); sx = unit(np.cross(A(0, 0, 1), look)); R = np.stack([look, sx, np.cross(look, sx)], 1); e = n0 * (ER * (1 + .05 * smooth(.7, .0, ang)))[:, None] @ R.T + EC * (1, s, 1); out.append(W.mesh(f"eye{s}", deform(e, np.zeros(len(e)), jaw, peak, head), F, M["eye"], c)); rig.append((out[-1], e, np.zeros(len(e))))
     # hair: roots on the skin, colour from the coat texture
     f = F0[fl == SKIN]; uv = UV[fl == SKIN]; T = P[f]; fn = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); ar = np.linalg.norm(fn, axis=1); vn = np.zeros_like(P); [np.add.at(vn, f[:, j], fn) for j in range(3)]; vn = unit(vn); x = T.mean(1)[:, 0]; dens = 1 + 5.0 * smooth(1.0, 1.10, x) + 1.0 * smooth(.35, .15, T.mean(1)[:, 2])
     for name, n, k, r, per, lift in (("under", 420000, .62, .00026, 16, .55), ("guard", 330000, 1.0, .00033, 48, .30)):
         n = int(n * hair); i = rng.choice(len(f), n, p=ar * dens / (ar * dens).sum()); r2 = rng.random((n, 2)); s = np.sqrt(r2[:, :1]); bc = np.concatenate([1 - s, s * (1 - r2[:, 1:]), s * r2[:, 1:]], 1); p = np.einsum("ij,ijk->ik", bc, T[i]); nn = unit(np.einsum("ij,ijk->ik", bc, vn[f[i]])); u = np.einsum("ij,ijk->ik", bc, uv[i]); tx = lum(u); wt = np.einsum("ij,ij->i", bc, wet[f[i]]); jw = np.einsum("ij,ij->i", bc, w[f[i]])
-        keep = (wt < .25) & ~((tx.max(1) < .15) & (p[:, 0] > 1.08)); p, nn, tx, jw = p[keep], nn[keep], tx[keep], jw[keep]; fw, L, ear = flow(p, nn); S = W.groom(p, nn, fw, L * k, lift, rng, clump=.80, per=per); S = deform(S, jw[:, None], jaw, peak, head); c = coat(tx, p) * rng.uniform(.72, 1.3, (len(p), 1)); out.append(W.strands(name, S, c, r * (.62 + .38 * smooth(.008, .03, L)), M["hair"]))
+        keep = (wt < .25) & ~((tx.max(1) < .15) & (p[:, 0] > 1.08)); p, nn, tx, jw = p[keep], nn[keep], tx[keep], jw[keep]; fw, L, ear = flow(p, nn); S = W.groom(p, nn, fw, L * k, lift, rng, clump=.80, per=per); S0 = S; S = deform(S, jw[:, None], jaw, peak, head); c = coat(tx, p) * rng.uniform(.72, 1.3, (len(p), 1)); out.append(W.strands(name, S, c, r * (.62 + .38 * smooth(.008, .03, L)), M["hair"])); rig.append((out[-1], S0, jw[:, None]))
     w_ = []
     for s in (-1, 1):
         for i in range(12): b = A(1.195 + .010 * (i % 4), s * (.034 - .002 * (i % 4)), .842 - .007 * (i // 4)); d = unit(A(rng.uniform(-.3, .2), s, rng.uniform(-.4, .1))); t = np.linspace(0, 1, 6)[:, None]; l = rng.uniform(.05, .085); w_.append(b + d * t * l + A(-.6, 0, -.35) * t ** 2 * l * .6)
-    out.append(W.strands("whiskers", deform(np.stack(w_), np.zeros((len(w_), 1)), jaw, peak, head), np.tile(A(.03, .03, .03), (len(w_), 1)), .00030, M["hair"])); M["eye"].node_tree.nodes["glow"].inputs[1].default_value = glow
+    out.append(W.strands("whiskers", deform(np.stack(w_), np.zeros((len(w_), 1)), jaw, peak, head), np.tile(A(.03, .03, .03), (len(w_), 1)), .00030, M["hair"])); rig.append((out[-1], np.stack(w_), np.zeros((len(w_), 1)))); M["eye"].node_tree.nodes["glow"].inputs[1].default_value = glow
     for o in out: o.parent = root
     root["mouth"] = deform(A((1.19, 0, .800)), np.array([.5]), jaw, peak, head)[0].tolist(); return root
 
