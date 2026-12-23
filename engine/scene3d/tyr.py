@@ -93,7 +93,7 @@ def tyr(M):
     hd.add(*ball((-.015, 0, 1.70), (.098, .082, .125))); hd.tube([(-.105, 0, 1.715), (-.125, 0, 1.69), (-.105, 0, 1.672)], [.012, .018, .010], 8); hd.tube([(0, 0, 1.50), (0, 0, 1.64)], .065, 12); out.append(hd.make("headball", M["skin"]))
     be = Bag()
     for _ in range(900): p = np.array([rng.uniform(-.115, .01), rng.uniform(-.07, .07), rng.uniform(1.62, 1.67)]); d = np.array([rng.uniform(-.07, .02), p[1] * .2, -rng.uniform(.10, .22)]); be.tube([p, p + d * .5 + (-.015, 0, 0), p + d], [.006, .005, .001], 4)
-    for _ in range(700): t = rng.uniform(-1, 1); p = np.array([rng.uniform(.03, .085), .075 * t, 1.68]); d = np.array([rng.uniform(.0, .06), .02 * t, -rng.uniform(.12, .24)]); be.tube([p, p + d * .5 + (.02, 0, 0), p + d], [.007, .006, .001], 4)
+    for _ in range(700): t = rng.uniform(-1, 1); p = np.array([rng.uniform(.03, .092), .080 * t, 1.735]); d = np.array([rng.uniform(.0, .06), .02 * t, -rng.uniform(.17, .29)]); be.tube([p, p + d * .5 + (.02, 0, 0), p + d], [.007, .006, .001], 4)
     out.append(be.make("beard", M["beard"]))
     he = Bag(); k = np.linspace(0, 1, 22); rr = np.interp(k, [0, .1, .5, .8, 1], [.112, .112, .100, .062, .004]); T2 = th[::4]; V = np.stack([-.012 + rr[:, None] * 1.05 * np.cos(T2), rr[:, None] * .93 * np.sin(T2), np.repeat((1.735 + .165 * k)[:, None], len(T2), 1)], -1); he.add(V.reshape(-1, 3), gridfaces(22, len(T2), True))
     he.tube(np.stack([-.012 + .119 * np.cos(np.append(T2, T2[:1])), .108 * np.sin(np.append(T2, T2[:1])), np.full(len(T2) + 1, 1.742)], -1), .012, 8); he.tube([(-.124, 0, 1.745), (-.132, 0, 1.70), (-.126, 0, 1.675)], [.012, .011, .006], 6); out.append(he.make("helmet", M["iron"]))
