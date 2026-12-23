@@ -269,4 +269,4 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - Textos de la semana en `engine/posts_2026-12-23.py` (los genera y comprueba hashtags, longitud y voz). `covers.py` admite `("crop", (ruta, caja))`.
 - Cuadros nuevos: Boyd Smith (Baldr), Doepler (Heimdall, Litr), Egil (manuscrito del s. XVII), Rasmussen (barco). Wikimedia limitó las descargas: faltan Skadi (Huard), los lobos de Dollman, Freyr (Gehrts) y Hamlet (Delacroix).
 - **No hecho:** estribillo del jueves 24 (*Hall of Illusions*): el estribillo empieza en 1:49 y el fragmento del repo acaba en 1:28; la canción entera está en el ordenador de Alfonso. Listas de YouTube con los Shorts del 6 al 19 dic: sin navegador.
-- Siguiente: domingo 27 dic, métricas y producir 30 dic–5 ene (Ep. 17, 18 y 19; noticias de diciembre el martes 5 ene a las 12:00).
+- Siguiente: domingo 27 dic, métricas y producir 30 dic–5 ene (Ep. 17, 18 y 19; noticias de diciembre el martes 5 ene a las 12:00). **El Ep. 17 ya está producido y programado (IG, mié 30 dic, 18:00, solo cuadros; Metricool 481497539): no repetirlo. Quedan su historia de las 18:30 y los vídeos de YouTube y TikTok de ese día.**
