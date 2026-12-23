@@ -40,3 +40,4 @@
 | doepler_thor_litr_1905.jpg | Thor kicks Litr (Baldr's funeral) | Emil Doepler (1855–1922) | c. 1905 | Wikimedia Commons, public domain; upscaled |
 | egil_manuscript_17c.jpg | Egill Skallagrímsson, Icelandic manuscript AM 426 fol. | unknown | 17th c. | Wikimedia Commons, public domain; upscaled (original 305 px) |
 | rasmussen_greenland_1875.jpg | Sommernat under den Grønlandske Kyst circa Aar 1000 | Carl Rasmussen (1841–1893) | 1875 | Wikimedia Commons, public domain |
+| pogany_wolf_sun_cover.jpg | detail of The Children of Loki, recoloured, with a sun added (cover of Ep. 17) | Willy Pogány (1882–1955) | 1920 | derived |

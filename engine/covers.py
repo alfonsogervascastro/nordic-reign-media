@@ -45,6 +45,7 @@ COVERS = [
     ("2026-12-27", "THE NORSE SAGA  ·  EP. 16", ("How the gods", "tied Loki down"), I + "winge_loki_sigyn_1863.jpg"),
     ("2026-12-28", "MYTH vs HISTORY", ("Skull cups?", "A mistranslation"), ("crop", (I + "hamiltonsmith_aurochs_1827.jpg", (0, 0, 1300, 1250)))),
     ("2026-12-29", "SHOW vs SAGAS", ("God of War's", "Heimdall"), I + "doepler_heimdall_1905.jpg"),
+    ("2026-12-30", "THE NORSE SAGA  ·  EP. 17", ("The wolf", "swallows the sun"), I + "pogany_wolf_sun_cover.jpg"),
     ("2026-12-23_tk", "WORDS FROM THE NORTH", ("Husband is", "a Viking word"), I + "froelich_thyre_1855.jpg"),
     ("2026-12-26_tk", "NORSE MYTHS", ("Thor needed", "gloves"), WINGE),
     ("2026-12-27_tk", "REAL VIKINGS", ("Saved his head", "with a poem"), ("crop", (I + "egil_manuscript_17c.jpg", (60, 30, 1060, 990)))),
