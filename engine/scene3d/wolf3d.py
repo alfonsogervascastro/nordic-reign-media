@@ -132,7 +132,7 @@ def noise3(P, f, seed): r = np.random.default_rng(seed); k = r.normal(0, f, (12,
 
 def groom(P, N, flow, L, lift, rng, K=6, clump=.75, per=45, droop=.35, curl=.0):
     """Strands (n, K, 3): they leave the skin at `lift`, bend along the lie, sag, and gather in locks towards the tips."""
-    n = len(P); T = flow - (flow * N).sum(1, keepdims=True) * N; T = unit(T); j = np.stack([noise3(P, 26, 1 + i) for i in range(3)], -1) * .28 + rng.normal(0, .11, (n, 3)); T = unit(T + j - ((T + j) * N).sum(1, keepdims=True) * N)
+    n = len(P); T = flow - (flow * N).sum(1, keepdims=True) * N; T = unit(T); j = np.stack([noise3(P, 26, 1 + i) for i in range(3)], -1) * .28 * smooth(.006, .03, L)[:, None] + rng.normal(0, .11, (n, 3)); T = unit(T + j - ((T + j) * N).sum(1, keepdims=True) * N)
     L = L * rng.uniform(.62, 1.15, n) * (1 + .22 * noise3(P, 45, 9)); L = np.maximum(L, .003); t = np.linspace(0, 1, K); S = np.empty((n, K, 3)); S[:, 0] = P - N * np.minimum(.0015, L * .06)[:, None]; lift = np.broadcast_to(lift, n)
     for k in range(1, K):
         u = t[k]; d = unit(T + N * ((lift + .30 * smooth(.022, .008, L)) * (1.25 - 1.1 * u))[:, None] + A(0, 0, -1) * (droop * u * np.clip(L / .06, 0, 1.2))[:, None]); S[:, k] = S[:, k - 1] + d * (L / (K - 1))[:, None]
