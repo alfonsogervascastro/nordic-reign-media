@@ -121,7 +121,7 @@ def pose(t, S):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--size", default="720x1280"); ap.add_argument("--spp", type=int, default=20); ap.add_argument("--frames"); ap.add_argument("--range"); a = ap.parse_args(); S = build(); sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y = (int(v) for v in a.size.split("x")); c = sc.cycles; c.samples = a.spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 2; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.sample_clamp_indirect = 3; c.caustics_reflective = c.caustics_refractive = False; r.use_persistent_data = True
-    sc.view_settings.view_transform = "AgX"; sc.view_settings.exposure = .55; r.image_settings.file_format = "PNG"; r.image_settings.compression = 15; os.makedirs(a.out, exist_ok=True); N = int(DUR * FPS); fr = [int(v) for v in a.frames.split(",")] if a.frames else list(range(N))[slice(*[int(v) if v else None for v in a.range.split(":")])]
+    sc.view_settings.view_transform = "AgX"; sc.view_settings.exposure = .55; r.image_settings.file_format = "PNG"; r.image_settings.compression = 15; os.makedirs(a.out, exist_ok=True); N = int(DUR * FPS) + 40; fr = [int(v) for v in a.frames.split(",")] if a.frames else list(range(N))[slice(*[int(v) if v else None for v in a.range.split(":")])]
     import time
     for f in fr:
         p = os.path.join(a.out, f"{f:04d}.png")

@@ -10,4 +10,7 @@ For thor.py (Thor's view of the fishing trip) also:
 - `thor_arms.npz`, `thor_arms_*.jpg`: "FP Arms" by DJMaesen (https://sketchfab.com/3d-models/8416c380544949bb9b224278819cbe6b), licensed CC BY 4.0. Changed: hands closed round a rope, darker leather, silver arm rings (thor_prep.py).
 - Hymir is the Viking by lantra, in a grey cloak.
 
-Mandatory credit in every post that shows thor.py: "Jörmungandr based on elder dragon by eon, Hymir based on Viking by lantra, Thor's arms based on FP Arms by DJMaesen (all CC BY 4.0)".
+- `viper_ffish*`: "Japanese Pit Viper, Gloydius blomhoffii" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/6c0a89fdbce44ebc933a04f27326bf98), licensed CC BY 4.0. Changed: darker, lit eyes, opened mouth with fangs and tongue, new pose (viper.py). thor.py uses it instead of the dragon since 25 Dec 2026.
+- `ox_head.npz`: "Bull Head Sculpt" by FushiNoRyuu (https://sketchfab.com/3d-models/7e90085a20a74f819ad8b94a9ef39631), licensed CC BY 4.0. Changed: cut at the neck, no nose ring, new colours (ox_prep.py).
+
+Mandatory credit in every post that shows thor.py: "Jörmungandr based on Japanese Pit Viper by ffish.asia / floraZia.com, Hymir based on Viking by lantra, Thor's arms based on FP Arms by DJMaesen, ox head based on Bull Head Sculpt by FushiNoRyuu (all CC BY 4.0)".
