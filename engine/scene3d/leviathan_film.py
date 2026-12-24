@@ -1,11 +1,11 @@
 """Finishes leviathan.py: missing frames by optical flow, glow, mist, grain, end card and a soundtrack made from noise and oscillators.
-python3 leviathan_film.py <frames dir> <out.mp4>     Frames 22-311, every second one. Needs numpy, scipy, opencv, Pillow, ffmpeg."""
+python3 leviathan_film.py <frames dir> <out.mp4> [--thor]     --thor: for thor.py, no horn (there is no other ship) and the line creaks. Frames 22-311, every second one. Needs numpy, scipy, opencv, Pillow, ffmpeg."""
 import sys, os, subprocess, numpy as np, cv2, scipy.io.wavfile as wavfile
 from functools import lru_cache
 from scipy.signal import butter, sosfilt, fftconvolve
 from PIL import Image, ImageDraw, ImageFont
 W, H, FPS, SR = 1080, 1920, 24, 44100; F0, F1 = 22, 310; T0 = F0 / FPS; CUT = (F1 - F0 + 1) / FPS; CARD = 1.7; TOTAL = CUT + CARD
-HERE = os.path.dirname(os.path.abspath(__file__)); FONT = os.environ.get("FONT", os.path.join(HERE, "../fonts/Cinzel.ttf")); d_ = sys.argv[1]; rng = np.random.default_rng(1)
+HERE = os.path.dirname(os.path.abspath(__file__)); FONT = os.environ.get("FONT", os.path.join(HERE, "../fonts/Cinzel.ttf")); THOR = "--thor" in sys.argv; sys.argv = [a for a in sys.argv if a != "--thor"]; d_ = sys.argv[1]; rng = np.random.default_rng(1)
 smooth = lambda a, b, x: (lambda k: k * k * (3 - 2 * k))(np.clip((x - a) / (b - a), 0, 1))
 
 @lru_cache(8)
@@ -40,9 +40,11 @@ def sound():
     for c, a in ((1.7, .5), (3.6, .8), (6.4, .7), (8.8, .6)):                         # the planks complain
         u = T - c; ph = np.cumsum(60 + 45 * smooth(0, .5, u) + 12 * slow(14, int(c * 10))) / SR; puls = ((ph % 1) < .06).astype(float); out += .11 * a * (norm(bp(puls, 260, 1500) + .5 * bp(puls, 420, 520)) * smooth(0, .08, u) * (1 - smooth(.35, .75, u)))[:, None]
     for c, a in ((1.0, .55), (2.2, .8), (3.6, 1.0)): u = T - c; out += .30 * a * (np.sin(2 * np.pi * np.cumsum(38 + 26 * np.exp(-np.clip(u, 0, 9) * 5)) / SR) * (u > 0) * np.exp(-np.clip(u, 0, 9) * 2.6) * smooth(0, .02, u))[:, None]                     # something heavy under the hull
+    if THOR:                                                                       # the line tightens: a rope groaning over the gunwale at every pull
+        for c, a in ((2.2, .7), (3.6, 1.0), (4.6, .8)): u = T - c; ph = np.cumsum(np.clip(34 + 95 * smooth(0, .35, u) - 40 * smooth(.35, .8, u) + 22 * slow(18, int(c * 10) + 1), 5, None)) / SR; out += .15 * a * (norm(bp(((ph % 1) < .08).astype(float), 480, 2600) + .10 * bp(ns(), 900, 3200)) * smooth(0, .03, u) * (1 - smooth(.30, .85, u)))[:, None]
     rise = smooth(2.4, 6.5, T) * (1 - .45 * smooth(8.6, 10, T)); rum = norm(lp(ns(), 75, 3)) * (.6 + .4 * slow(6, 50)); out += .42 * (rum * rise)[:, None]; out += .16 * (np.sin(2 * np.pi * 34 * T) * rise + .6 * np.sin(2 * np.pi * 51.3 * T + .4 * np.sin(T * 9)) * rise)[:, None]
     fall = smooth(3.0, 5.5, T) * (1 - .72 * smooth(8.4, 10.6, T)); out += .26 * st(*[norm(bp(ns(), 350, 5200, 1) * (.6 + .7 * slow(9, 60 + i))) * fall for i in (0, 1)])
-    ph = np.cumsum(98 * (1 + .012 * smooth(4.3, 5.2, T) - .05 * smooth(6.0, 6.5, T)) + .5 * np.sin(T * 27)) / SR; horn = sum(np.sin(2 * np.pi * ph * k) / k ** 1.15 for k in range(1, 9)); horn = lp(horn, 620) * smooth(4.2, 4.7, T) * (1 - smooth(6.0, 6.6, T)); out += .060 * norm(horn)[:, None]                              # the other ship sounds its horn
+    ph = np.cumsum(98 * (1 + .012 * smooth(4.3, 5.2, T) - .05 * smooth(6.0, 6.5, T)) + .5 * np.sin(T * 27)) / SR; horn = sum(np.sin(2 * np.pi * ph * k) / k ** 1.15 for k in range(1, 9)); horn = lp(horn, 620) * smooth(4.2, 4.7, T) * (1 - smooth(6.0, 6.6, T)) * (0 if THOR else 1); out += .060 * (norm(horn))[:, None]                              # the other ship sounds its horn
     u = T - 9.3; env = smooth(0, .7, u) * (1 - .15 * smooth(2.0, 2.8, u)); f = 47 + 26 * smooth(0, .8, u) - 20 * smooth(1.0, 3.2, u) + 5 * (slow(17, 70) - .5); ph = np.cumsum(f) / SR; saw = 2 * (ph % 1) - 1; sub = 2 * ((ph * .5) % 1) - 1; br = ns(); v = saw * (.5 + .5 * slow(38, 71)) + .8 * sub + .9 * br * (.35 + .65 * (((ph * .5) % 1) < .45)); roar = 1.0 * bp(v, 60, 190) + .9 * bp(v, 280, 520) + .5 * bp(v, 820, 1300) + .16 * bp(br, 1800, 4200); roar = np.tanh(2.6 * norm(roar)) * env * (u > 0)
     groan_u = T - 6.7; gph = np.cumsum(31 + 13 * np.sin(np.clip(groan_u, 0, 2) * 1.57)) / SR; gr = np.tanh(2 * norm(bp(2 * (gph % 1) - 1 + .4 * ns(), 45, 420))) * smooth(0, .5, groan_u) * (1 - smooth(1.2, 1.9, groan_u)); out += .20 * gr[:, None]
     live = out + .52 * roar[:, None]; ir = rng.normal(0, 1, (int(2.6 * SR), 2)) * np.exp(-np.arange(int(2.6 * SR)) / SR * 2.4)[:, None]; ir = np.stack([lp(ir[:, i], 2200) for i in (0, 1)], 1); src = (roar * .8 + gr * .6 + horn / (np.abs(horn).max() + 1e-9) * .35) * (np.arange(N) / SR < CUT); wet = np.stack([norm(fftconvolve(src, ir[:, i])[:N]) for i in (0, 1)], 1)
