@@ -54,6 +54,7 @@ def sound():
     groan_u = T - 6.7; gph = np.cumsum(31 + 13 * np.sin(np.clip(groan_u, 0, 2) * 1.57)) / SR; gr = np.tanh(2 * norm(bp(2 * (gph % 1) - 1 + .4 * ns(), 45, 420))) * smooth(0, .5, groan_u) * (1 - smooth(1.2, 1.9, groan_u)); out += .20 * gr[:, None]
     live = out + .52 * roar[:, None]; ir = rng.normal(0, 1, (int(2.6 * SR), 2)) * np.exp(-np.arange(int(2.6 * SR)) / SR * 2.4)[:, None]; ir = np.stack([lp(ir[:, i], 2200) for i in (0, 1)], 1); src = (roar * .8 + gr * .6 + horn / (np.abs(horn).max() + 1e-9) * .35) * (np.arange(N) / SR < CUT); wet = np.stack([norm(fftconvolve(src, ir[:, i])[:N]) for i in (0, 1)], 1)
     s = np.arange(N) / SR; gate = 1 - smooth(CUT - .01, CUT + .03, s); live = live * gate[:, None] + wet * .20; k = s - CUT; boom = np.sin(2 * np.pi * np.cumsum(30 + 50 * np.exp(-np.clip(k, 0, 9) * 9)) / SR) * (k > 0) * np.exp(-np.clip(k, 0, 9) * 2.4); live += .55 * boom[:, None]; live *= (smooth(0, .15, s) * (1 - smooth(TOTAL - .5, TOTAL, s)))[:, None]
+    if THOR: live *= (1 + 1.2 * (1 - smooth(-.4, .5, T)) + .35 * smooth(.6, 1.6, T) * (1 - smooth(3.6, 5.5, T)))[:, None]             # a phone would not carry the quiet opening
     live = np.tanh(live * 1.5); return live / np.abs(live).max() * .89
 
 if __name__ == "__main__":
