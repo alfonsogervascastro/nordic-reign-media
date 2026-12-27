@@ -29,6 +29,12 @@ Este repositorio aloja los vídeos que se publican en Instagram y YouTube a trav
 | — | HÁVAMÁL (short del domingo a las 21:00 desde el 27 dic) | Solo Bellows (1923) |
 | Lunes | Dato suelto (WORDS, REAL VIKINGS o MYTH vs HISTORY) (desde el 21 dic) | Las runas pasan al short de las 21:00 solo en YouTube. Siguiente runa: Hagalaz (9/24), lunes 4 ene |
 
+**TikTok, 21:00: versión corta (prueba del 24 dic al 10 ene, aprobada por Alfonso el 22 dic):**
+- Solo el TikTok de las 21:00. YouTube mantiene su versión de siempre y el TikTok de las 18:00 no cambia: es la referencia.
+- 10–14 s, una sola idea en 3–4 frases, con el desenlace ya en el gancho; apertura B; sin fundido a negro, el final enlaza con el fotograma 0.
+- Motor: `engine/tiktok_short.py` (añadir el guion corto y su `open_b` en `CUTS`). Archivo: `shorts/<fecha>_short_<nombre>_tk12.mp4`. Control: `qc.py … --max 14`.
+- Se decide el 10 ene con TikTok Studio: se queda si supera el 45 % a los 3 s o el 15 % visto entero, o si algún vídeo pasa de 500 visualizaciones. Referencia (12 vídeos leídos el 22 dic): 15–39 % a los 3 s, 1–8 % visto entero, 211–268 visualizaciones. Si no llega, el siguiente cambio es el estilo visual.
+
 **Cómo es cada vídeo (todas las series):**
 - Motor: `engine/short.py` (9:16, voz Kokoro `am_michael`, subtítulos palabra a palabra). Todo lo que se lee en pantalla lo dice la voz. Escena solo de texto: centrada en vertical.
 - Duración: máximo 30 s fuera de la saga; saga, menos de 60 s.
