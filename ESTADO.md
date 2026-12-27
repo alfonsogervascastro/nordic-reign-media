@@ -294,6 +294,7 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
   - 3 dom: Ep. 19 Thor y la Serpiente, arde el mundo; 21:00 Hávamál 68.
   - 4 lun: REAL VIKINGS Oseberg; 21:00 Hagalaz (solo YT).
   - 5 mar: SHOW vs SAGAS el martillo de Marvel; 21:00 el dedo de Aurvandil.
+- **Programado y comprobado en Metricool (27 dic):** 41 publicaciones del 30 dic al 5 ene, todas pendientes de salir, sin borradores y nada en Facebook. Vídeos con etiqueta de IA; reels con portada y primer comentario.
 - Fuentes comprobadas: Gylfaginning 26, 38, 41, 46–47, 51 y Skáldskaparmál 17 (Brodeur), Hávamál 68 y Þrymskviða (Bellows), poemas rúnicos (Dickins), piedra DR 334, Jesch 2017, etymonline.
 - **Vegvísir aplazado:** no se puede dibujar bien sin la imagen del manuscrito Huld, y esta sesión no llega a Wikimedia (red bloqueada). Tampoco hay cuadros nuevos esta semana.
 - **Noticias de diciembre (martes 5 ene, 12:00):** las produce la tarea del domingo 3 ene, para cubrir el mes entero.
