@@ -280,3 +280,23 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - Apertura B en TikTok: mejor retención a 3 s en los dos pares completos (31/15 y 28/24), sin efecto en visualizaciones. Falta leer Vídar (22 dic).
 - Prueba nueva (OK de Alfonso): TikTok de las 21:00 en 10–14 s, del 24 dic al 10 ene (ver Reglas vigentes). Hechos: jabalí de Yule 24, Litr 25, Thökk 26, Hávamál 36 27, Skidbladnir 29. El 28 no hay TikTok a las 21:00.
 - La tanda del 30 dic al 10 ene debe salir ya con la versión corta en TikTok.
+
+## 27 dic (tarea del domingo: métricas + semana 30 dic–5 ene)
+- Informe en `metrics/2026-12-27.md`. Seguidores: Instagram 93 → 156 (casi todo por la promoción de 9 €; sin ella, ~1 al día), YouTube 27 → 32, TikTok 15 → 18.
+- Lo mejor: Loki de Marvel (1.327 en Instagram, 1.014 en YouTube) y Sköll en YouTube (911). REAL VIKINGS es lo más flojo en Instagram.
+- **Estilo cine, primeros datos:** Ep. 14, 177 vistas y 7,8 s; Ep. 15, 157 y 8,1 s (Ep. 10–13: más de 1.200 y 12–18 s). Bajó todo Instagram desde el 23, así que no es prueba. Decidir el 3 ene con los Ep. 14 a 17.
+- El estilo cine lo aprobó Alfonso hasta el Ep. 17. **Decisión mía, por revisar:** los Ep. 18 y 19 van con `short.py` en las tres redes.
+- **Semana 30 dic–5 ene** (textos en `engine/posts_2026-12-30b.py`; el reel de Instagram del 30 ya estaba en `posts_2026-12-30.py`). Principal 16:00 YouTube y 18:00 Instagram + TikTok, historia 18:30, short 21:00 (TikTok en versión corta `_tk12`):
+  - 30 mié: Ep. 17 Fimbulvetr (IG, versión cine; YT y TT, `short.py`); 21:00 Loki contra Logi.
+  - 31 jue: WORDS scale / skál; 21:00 einherjar.
+  - 1 vie: MYTH vs HISTORY «viking» no era un pueblo; 21:00 las manzanas de Iðunn.
+  - 2 sáb: Ep. 18 cae Odín; 21:00 la piedra en la cabeza de Thor.
+  - 3 dom: Ep. 19 Thor y la Serpiente, arde el mundo; 21:00 Hávamál 68.
+  - 4 lun: REAL VIKINGS Oseberg; 21:00 Hagalaz (solo YT).
+  - 5 mar: SHOW vs SAGAS el martillo de Marvel; 21:00 el dedo de Aurvandil.
+- Fuentes comprobadas: Gylfaginning 26, 38, 41, 46–47, 51 y Skáldskaparmál 17 (Brodeur), Hávamál 68 y Þrymskviða (Bellows), poemas rúnicos (Dickins), piedra DR 334, Jesch 2017, etymonline.
+- **Vegvísir aplazado:** no se puede dibujar bien sin la imagen del manuscrito Huld, y esta sesión no llega a Wikimedia (red bloqueada). Tampoco hay cuadros nuevos esta semana.
+- **Noticias de diciembre (martes 5 ene, 12:00):** las produce la tarea del domingo 3 ene, para cubrir el mes entero.
+- **No hecho:** listas de YouTube con los Shorts del 6 al 26 dic (sin navegador). Estribillo: siguiente, jueves 7 ene; hace falta la canción entera del ordenador de Alfonso.
+- Las ramas de los PR 1 (TikTok corto) y PR 2 (estilo cine) van incluidas en el PR de esta semana.
+- Siguiente: domingo 3 ene, métricas (cine sí o no), noticias de diciembre y producir 6–12 ene (Ep. 20 el miércoles 6, ya anunciado como «the world comes back»; runa Naudiz el 11). El 10 ene, retención de TikTok.

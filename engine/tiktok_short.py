@@ -45,6 +45,37 @@ CUTS = {
         ("It holds all the gods,|with their weapons.", None, SHIP, (500, 200, 1600, 1350), "fit"),
         ("On land, Freyr folds it like a cloth|and puts it in his pouch.", "On land, Frayr folds it like a cloth and puts it in his pouch.", BOAR, (700, 1650, 1462, 2400), "fit"),
     ]),
+    # 30 Dec - 5 Jan
+    "logi": dict(open_b=(BOAR, (780, 790, 1230, 1590), "full"), scenes=[
+        ("Loki lost an eating contest|to fire.", None, BOAR, (380, 250, 1180, 1672), "full"),
+        ("Loki ate all the meat.|Logi ate the meat, the bones and the trough.", "Loki ate all the meat. Loyi ate the meat, the bones and the trough.", "huard_skrymir_thor", (150, 200, 1500, 2300), "fit"),
+        ("Logi was wildfire.", "Loyi was wildfire.", "doepler_ragnarok_1905", (0, 0, 2400, 1895), "fit"),
+    ]),
+    "einherjar": dict(open_b=("arbo_valkyrie_1869_tall", (480, 530, 1127, 1680), "full"), scenes=[
+        ("In Valhalla, you fight|to the death every day.", None, "arbo_valkyrie_1869_tall", (290, 145, 1415, 2145), "full"),
+        ("It is not a punishment.|Snorri calls it their sport.", None, "arbo_hervor_1880", (0, 0, 2400, 1511), "fit"),
+        ("Then they ride home|and drink together.", None, "arbo_valkyrie_1869", (0, 0, 1704, 2088), "fit"),
+    ]),
+    "idunn": dict(open_b=(ODIN + "_tall", (540, 955, 1000, 1773), "full"), end_text=("What age", "would you stay?"), scenes=[
+        ("The Norse gods|grow old.", None, ODIN + "_tall", (650, 640, 1550, 2240), "full"),
+        ("The goddess Idunn has a box of apples.|One bite, and they are young again.", "The goddess Ee-thoon has a box of apples. One bite, and they are young again.", "dollman_frigg_1909", (600, 0, 2000, 1000), "fit"),
+        ("Even Odin|depends on her.", None, ODIN, (0, 0, 1637, 2400), "fit"),
+    ]),
+    "whetstone": dict(open_b=("winge_thor_giants_1872_tall", (480, 600, 860, 1276), "full"), end_text=("Would you", "tell her?"), scenes=[
+        ("Thor has a stone|stuck in his head.", None, "winge_thor_giants_1872_tall", (350, 262, 1050, 1506), "full"),
+        ("A healer was singing it loose.|He told her that her husband was coming home.", None, "dollman_frigg_1909", (600, 0, 2000, 1000), "fit"),
+        ("She was so happy|that she forgot the spell.", None, "winge_thor_giants_1872", (250, 0, 1050, 1000), "fit"),
+    ]),
+    "havamal68": dict(open_b=(ODIN + "_tall", (540, 955, 1000, 1773), "full"), scenes=[
+        ("Odin's list of the best things|you can have.", None, ODIN + "_tall", (650, 640, 1550, 2240), "full"),
+        ("Fire, the sun,|and your health.", None, "krohg_leiv_1893", (0, 0, 3840, 2552), "fit"),
+        ("And a life|not stained with sin.", None, ODIN, (0, 0, 1637, 2400), "fit"),
+    ]),
+    "toe": dict(open_b=("dollman_frigg_1909_tall", (760, 330, 1322, 1330), "full"), scenes=[
+        ("One of the stars|is a frozen toe.", None, "dollman_frigg_1909_tall", (550, 15, 1506, 1715), "full"),
+        ("Thor carried a man through an icy river.|One toe stuck out, and it froze.", None, SHIP, (0, 0, 2735, 1721), "fit"),
+        ("He broke it off|and threw it into the sky.", None, "winge_thor_giants_1872", (250, 0, 1050, 1000), "fit"),
+    ]),
 }
 for _name, _cut in CUTS.items():
     short.SHORTS[_name] = {**short.SHORTS[_name], **_cut}

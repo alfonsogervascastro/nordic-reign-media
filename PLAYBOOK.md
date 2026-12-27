@@ -22,12 +22,12 @@ Este repositorio aloja los vídeos que se publican en Instagram y YouTube a trav
 
 | Día | Serie | Fuente / regla |
 | --- | --- | --- |
-| Martes | SHOW vs SAGAS | Banco de temas abajo. Siguiente: 5 ene (29 dic: Heimdall en God of War) |
-| Miércoles, sábado y domingo (tres por semana desde el 23 dic) | THE NORSE SAGA · EP. n | Tabla de episodios. Siguiente: Ep. 17 (miér. 30 dic), ya anunciado como «the great winter» (Fimbulvetr). Los Ep. 14, 15 y 16 salen solo en Instagram; esos días YouTube y TikTok llevan otro dato o mito suelto |
+| Martes | SHOW vs SAGAS | Banco de temas abajo. Siguiente: 12 ene (29 dic: Heimdall en God of War; 5 ene: el martillo de Marvel) |
+| Miércoles, sábado y domingo (tres por semana desde el 23 dic) | THE NORSE SAGA · EP. n | Tabla de episodios. Siguiente: Ep. 20 (miér. 6 ene), ya anunciado como «the world comes back». Desde el Ep. 17 la saga vuelve a las tres redes (los Ep. 14, 15 y 16 salieron solo en Instagram) |
 | Jueves | WORDS FROM THE NORTH | |
-| Viernes | REAL VIKINGS / MYTH vs HISTORY, alternos | 25 dic fue REAL VIKINGS → 1 ene MYTH vs HISTORY |
+| Viernes | REAL VIKINGS / MYTH vs HISTORY, alternos | 1 ene fue MYTH vs HISTORY → 8 ene REAL VIKINGS |
 | — | HÁVAMÁL (short del domingo a las 21:00 desde el 27 dic) | Solo Bellows (1923) |
-| Lunes | Dato suelto (WORDS, REAL VIKINGS o MYTH vs HISTORY) (desde el 21 dic) | Las runas pasan al short de las 21:00 solo en YouTube. Siguiente runa: Hagalaz (9/24), lunes 4 ene |
+| Lunes | Dato suelto (WORDS, REAL VIKINGS o MYTH vs HISTORY) (desde el 21 dic) | Las runas pasan al short de las 21:00 solo en YouTube. Siguiente runa: Naudiz (10/24), lunes 11 ene |
 
 **TikTok, 21:00: versión corta (prueba del 24 dic al 10 ene, aprobada por Alfonso el 22 dic):**
 - Solo el TikTok de las 21:00. YouTube mantiene su versión de siempre y el TikTok de las 18:00 no cambia: es la referencia.
@@ -182,10 +182,10 @@ Fuente principal: Snorri Sturluson, Prose Edda (Gylfaginning, Skáldskaparmál) 
 | 14 | Thor pesca a Jörmungandr (solo Instagram; antes era el 15) | Thunder of the Gods | ✔ 2026-12-23 |
 | 15 | La muerte de Baldr (solo Instagram; antes era el 17) | Inside the Lie | ✔ 2026-12-26 |
 | 16 | Loki atado bajo la montaña (solo Instagram; antes era el 18) | Chains Beneath the Mountain | ✔ 2026-12-27 |
-| 17 | Fimbulvetr y las señales del fin (anunciado para el miér. 30 dic) | Before the End Begins | |
-| 18 | Ragnarök I: los gigantes marchan, Odín cae ante Fenrir | Before the End Begins | |
-| 19 | Ragnarök II: Thor y Jörmungandr, Surtr quema el mundo | — | |
-| 20 | El mundo renace | — | |
+| 17 | Fimbulvetr y las señales del fin | Before the End Begins | ✔ 2026-12-30 |
+| 18 | Ragnarök I: los gigantes marchan, Odín cae ante Fenrir | Before the End Begins | ✔ 2027-01-02 |
+| 19 | Ragnarök II: Thor y Jörmungandr, Surtr quema el mundo | Thunder of the Gods | ✔ 2027-01-03 |
+| 20 | El mundo renace (anunciado para el miér. 6 ene) | — | |
 
 Quedan fuera del orden Útgarða-Loki (*Hall of Illusions*) y las manzanas de Iðunn: usarlos como mito suelto o episodio especial. En las tablas de Música y Tatuajes, la numeración de episodios es la antigua.
 
@@ -336,9 +336,9 @@ La imagen debe cambiar cada 3–4 segundos y siempre haber movimiento (empuje le
 
 **Words from the North:** Midgard → Middle-earth · Bluetooth (Harald Bluetooth, iniciales en Younger Futhark) · *husband* (húsbóndi) · *law* (lagu) · *ugly* (uggligr) · *ransack* · *skull*, *skin*, *knife* · *Hel* y *hell* (cognados, no préstamo).
 
-**Real Vikings (personas y tumbas reales, siempre con fuente y separando lo probado de lo supuesto):** ~~la guerrera de Birka (Bj 581)~~ ✔ 27 nov · las dos mujeres del barco de Oseberg (834) · Harald Bluetooth y las piedras de Jelling · el hombre de Gokstad · la fosa de Ridgeway Hill (Dorset, unos 50 escandinavos ejecutados) · Guðríðr Þorbjarnardóttir, la viajera de Vinland · el funeral del jefe rus que describe Ibn Fadlan (922) · la piedra de Glavendrup (Ragnhildr) · los guerreros de los barcos de Salme (Estonia, c. 750).
+**Real Vikings (personas y tumbas reales, siempre con fuente y separando lo probado de lo supuesto):** ~~la guerrera de Birka (Bj 581)~~ ✔ 27 nov · ~~las dos mujeres del barco de Oseberg (834)~~ ✔ 4 ene · Harald Bluetooth y las piedras de Jelling · el hombre de Gokstad · la fosa de Ridgeway Hill (Dorset, unos 50 escandinavos ejecutados) · Guðríðr Þorbjarnardóttir, la viajera de Vinland · el funeral del jefe rus que describe Ibn Fadlan (922) · la piedra de Glavendrup (Ragnhildr) · los guerreros de los barcos de Salme (Estonia, c. 750).
 
-**Myth vs History:** cascos con cuernos (✔ programado 13 nov) · los vikingos se lavaban (laugardagur, "día de baño") · no bebían en cráneos (error de Ole Worm, 1636) · "vikingo" era una actividad, no un pueblo · L'Anse aux Meadows · el nombre "Valknut" es moderno · el Vegvísir es del siglo XIX.
+**Myth vs History:** cascos con cuernos (✔ programado 13 nov) · los vikingos se lavaban (laugardagur, "día de baño") · no bebían en cráneos (error de Ole Worm, 1636) · ~~"vikingo" era una actividad, no un pueblo~~ ✔ 1 ene · L'Anse aux Meadows · el nombre "Valknut" es moderno · el Vegvísir es del siglo XIX.
 
 **Show vs Sagas (desde el 8 dic; comprobar cada dato en la fuente al producir):**
 - *Vikings* (serie, 2013) · Lagertha solo aparece en un libro: Saxo Gramático, *Gesta Danorum* (libro 9, c. 1200), como «Lathgertha».
@@ -368,7 +368,7 @@ La imagen debe cambiar cada 3–4 segundos y siempre haber movimiento (empuje le
 - **[SUSPENDIDO 24 nov, ver Reglas vigentes] Reel semanal con audio oficial de Instagram:** la cuenta es de Empresa y sus canciones SÍ salen en la app, pero no en la API de Metricool. Una vez por semana (el vídeo sin voz que mejor encaje), prográmalo solo para Instagram con `autoPublish = false` y una versión del MP4 sin música (`*_nomusic.mp4`): Metricool avisa a Alfonso en el móvil y él lo publica eligiendo la canción en la app. TikTok y YouTube de ese día, con el audio incrustado como siempre.
 - **Vigilar (15 nov):** TikTok clavado en ~250 vistas por vídeo desde el 7 nov (Fehu y Prólogo, sin distribuir); Myth vs History y el primer carrusel muy flojos en Instagram. Si el 6 dic siguen igual, proponer cambios a Alfonso (no tocar lo programado sin su OK).
 - **Antes de producir, mira `getScheduledPosts` y produce solo los días que falten.**
-- Temas ya usados (no repetir): días de la semana, palabras nórdicas en inglés, enanos de Tolkien, Týr = «dios», «rune» = secreto (rún, raunen), cascos con cuernos, vikingos y el baño (laugardagr), vikingos en América (carrusel), ¿se tatuaban? (carrusel), Birka Bj 581 (Real Vikings), grafitis vikingos (carrusel), nombre de Odín = furia, berserkers y setas, Hávamál 76, 55, 47 y 1, nombres ASTRID, ERIK, SIGRID, FREYA e INGRID. Semana 23–29 dic: husband, palabras nórdicas de la cena de Navidad, Gudrid, Egil Skallagrimsson, copas de cráneo (Ole Worm), Heimdall en God of War, Sköll y Hati, jabalí de Yule, Litr, guantes de Thor, Thökk, Skidbladnir, Hávamál 36, Wunjo.
+- Temas ya usados (no repetir): días de la semana, palabras nórdicas en inglés, enanos de Tolkien, Týr = «dios», «rune» = secreto (rún, raunen), cascos con cuernos, vikingos y el baño (laugardagr), vikingos en América (carrusel), ¿se tatuaban? (carrusel), Birka Bj 581 (Real Vikings), grafitis vikingos (carrusel), nombre de Odín = furia, berserkers y setas, Hávamál 76, 55, 47 y 1, nombres ASTRID, ERIK, SIGRID, FREYA e INGRID. Semana 23–29 dic: husband, palabras nórdicas de la cena de Navidad, Gudrid, Egil Skallagrimsson, copas de cráneo (Ole Worm), Heimdall en God of War, Sköll y Hati, jabalí de Yule, Litr, guantes de Thor, Thökk, Skidbladnir, Hávamál 36, Wunjo. Semana 30 dic–5 ene: scale / skál, «viking» como actividad, Oseberg, el martillo de Marvel y los dignos, Loki contra Logi, einherjar, manzanas de Iðunn, piedra de Hrungnir, dedo de Aurvandil, Hávamál 68, Hagalaz.
 - **Mejoras de calidad (pedido por Alfonso, 11 nov):** cada vez que el motor mejore (efectos nuevos, mejores pinturas o montaje, voz, música, plantillas), avísale en el resumen con un ejemplo y propón aplicarlo a las series que ya existen; no cambies las series ya programadas sin su OK.
 - Imagen pendiente de descargar: `Arbo-Valkyrien_1864.jpg` (Peter Nicolai Arbo, valquiria; Wikimedia dio 429 el 6 nov). Úsala para un vídeo de palabras sobre «valkyrja» = «la que elige a los caídos».
 
@@ -447,6 +447,13 @@ La imagen debe cambiar cada 3–4 segundos y siempre haber movimiento (empuje le
 | 2026-12-27 | Saga Ep. 16 (IG) · Real Vikings: Egil (YT, TT) · 21:00 Hávamál 36 | | `_saga_ep16_loki_ig` · `_real_egil_yttk` · `shorts/_short_havamal36` |
 | 2026-12-28 | Myth vs History: copas de cráneo · 21:00 runa 8 Wunjo (YT) | | `_myth_skulls` · `shorts/_rune_wunjo` |
 | 2026-12-29 | Show vs Sagas: Heimdall · 21:00 Skidbladnir | | `show/_show_heimdall` · `shorts/_short_pocketship` |
+| 2026-12-30 | Saga Ep. 17 (IG cine; YT, TT) · 21:00 Loki contra Logi | | `_saga_ep17_fimbulwinter_ig_cine` · `_yttk` · `shorts/_short_logi` |
+| 2026-12-31 | Words: scale / skál · 21:00 einherjar | | `_words_scale` · `shorts/_short_einherjar` |
+| 2027-01-01 | Myth vs History: viking · 21:00 Iðunn | | `2027-01/_myth_viking` · `shorts/_short_idunn` |
+| 2027-01-02 | Saga Ep. 18 · 21:00 piedra de Thor | | `_saga_ep18_odin` · `shorts/_short_whetstone` |
+| 2027-01-03 | Saga Ep. 19 · 21:00 Hávamál 68 | | `_saga_ep19_thor` · `shorts/_short_havamal68` |
+| 2027-01-04 | Real Vikings: Oseberg · 21:00 runa 9 Hagalaz (YT) | | `_real_oseberg` · `shorts/_rune_hagalaz` |
+| 2027-01-05 | Show vs Sagas: martillo de Marvel · 21:00 dedo de Aurvandil | | `show/_show_worthy` · `shorts/_short_toe` |
 
 Desde el 10 nov, los vídeos sin voz del 12 al 23 nov se sustituyeron por versiones con canción (`*_m.mp4`): 12 Forge of Svartalfheim, 13 Thunder of the Gods, 16 Hall of Illusions, 17 The Bride in Thunder, 19 Born in the Dark, 20 Inside the Lie, 23 Before the End Begins.
 
