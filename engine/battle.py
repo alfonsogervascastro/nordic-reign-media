@@ -227,7 +227,7 @@ VIG = VIG * (1 - .20 * ((np.arange(W) - W / 2) / (W / 2)) ** 2)[None, :, None]
 F = lambda s, w=600, f="Cinzel": (lambda o: (o.set_variation_by_axes([w]), o)[1])(ImageFont.truetype(f"{HERE}/fonts/{f}.ttf", s))
 TITLE, NAME, NUM, HEAD, SUB, TINY = F(84, 700), F(25, 700), F(38, 700), F(60, 700), F(41, 500, "EBGaramond"), F(24, 500, "EBGaramond")
 STEPS = [(0, "432,000 dead warriors", "march out of Odin's hall."), (2.7, "The sea breaks open", "The giants land, and so does the World Serpent."),
-         (4.9, "Loki brings the dead", "Hel's people follow him. Fenrir runs ahead."), (6.8, "The sky splits", "The sons of Muspell ride in, burning."),
+         (4.9, "Loki brings the dead", "Hel's people follow him. Fenrir is coming too."), (6.8, "The sky splits", "The sons of Muspell ride in, burning."),
          (8.6, "Nobody wins", "Odin, Thor, Loki and Fenrir all die here."), (12.7, "Then the world burns", "And after the fire, it grows back green.")]
 TEAMS = [("ODIN'S DEAD", GOLD, -1), ("GIANTS", ICE, 2.7), ("HEL'S DEAD", DEAD, 4.9), ("MUSPELL", FIRE, 6.8)]
 def words(fr, t, alive):
