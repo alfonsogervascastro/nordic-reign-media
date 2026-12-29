@@ -73,10 +73,10 @@ def falls(o, P, n=2600, seed=4):
 
 
 def fall_pose(S, o, V, t):
-    """As much water as it has just lifted: a flood on the way up, threads at the end."""
-    R = np.array(o.matrix_world); p = V[S["k"]] @ R[:3, :3].T + R[:3, 3]; N = S["N"] @ np.array(o.matrix_world.to_3x3().normalized()).T; p = p + N * .5 - A((0, .6, 0)); much = float(smooth(3.4, 4.8, t) * (1 - .62 * smooth(7.5, 12.5, t))); on = (p[:, 2] > 3) & (S["rank"] < .35 + .65 * much); wd = np.where(on, S["wd"], 0)[:, None]; ln = np.where(on, np.minimum(p[:, 2] + 1, S["ln"] * (.8 + .6 * much)), 0)[:, None]
+    """As much water as it has just lifted: a flood on the way up, then thread after thread runs dry, and a few drips are left."""
+    R = np.array(o.matrix_world); p = V[S["k"]] @ R[:3, :3].T + R[:3, 3]; N = S["N"] @ np.array(o.matrix_world.to_3x3().normalized()).T; p = p + N * .5 - A((0, .6, 0)); much = float(smooth(3.3, 4.4, t) * (1 - .97 * smooth(6.1, 8.8, t))); thin = np.clip((much * 1.15 - S["rank"]) / .15, 0, 1); on = (p[:, 2] > 3) & (thin > 0); wd = np.where(on, S["wd"] * thin, 0)[:, None]; ln = np.where(on, np.minimum(p[:, 2] + 1, S["ln"] * (.8 + .6 * much)), 0)[:, None]
     x = A((1, 0, 0)); lo = -A((0, 0, 1)) * ln + x * S["dr"][:, None] * ln; Q = np.stack([p - x * wd / 2 + lo, p + x * wd + lo, p + x * wd / 2, p - x * wd / 2], 1); Q[~on] = (0, -500, -50); me = S["ob"].data; me.vertices.foreach_set("co", Q.reshape(-1).astype(np.float32))
-    u = S["off"][:, None] * 90; z = 0 * wd; f = np.stack([np.stack([u, S["off"][:, None] * 40 - ln * .16, z], -1)[:, 0], np.stack([u + wd * 2.6, S["off"][:, None] * 40 - ln * .16, z], -1)[:, 0], np.stack([u + wd * 2.6, S["off"][:, None] * 40 + z, z], -1)[:, 0], np.stack([u, S["off"][:, None] * 40 + z, z], -1)[:, 0]], 1); me.attributes["flow"].data.foreach_set("vector", f.reshape(-1).astype(np.float32)); me.update(); turnkey("falls", "run", t * 17 * .16); turnkey("falls", "much", .20 + .34 * much)
+    u = S["off"][:, None] * 90; z = 0 * wd; f = np.stack([np.stack([u, S["off"][:, None] * 40 - ln * .16, z], -1)[:, 0], np.stack([u + wd * 2.6, S["off"][:, None] * 40 - ln * .16, z], -1)[:, 0], np.stack([u + wd * 2.6, S["off"][:, None] * 40 + z, z], -1)[:, 0], np.stack([u, S["off"][:, None] * 40 + z, z], -1)[:, 0]], 1); me.attributes["flow"].data.foreach_set("vector", f.reshape(-1).astype(np.float32)); me.update(); turnkey("falls", "run", t * 17 * .16); turnkey("falls", "much", .30 + .24 * much)
 
 
 def mist(at=(0, 0), n=46, seed=2):
@@ -92,9 +92,9 @@ NOW = [None]
 
 
 def key(t):
-    """Smooth course through KEYS, with the slow breath of something that size and a tremor while it roars."""
+    """Smooth course through KEYS, with the slow breath of something that size."""
     k = KEYS; T = k[:, 0]; u_ = float(np.clip(t, T[0], T[-1] - 1e-4)); i = int(np.searchsorted(T, u_, "right") - 1); m = np.gradient(k[:, 1:], T, axis=0); h = T[i + 1] - T[i]; u = (u_ - T[i]) / h; a, b = k[i, 1:], k[i + 1, 1:]; r = (2 * u ** 3 - 3 * u ** 2 + 1) * a + (u ** 3 - 2 * u ** 2 + u) * h * m[i] + (3 * u ** 2 - 2 * u ** 3) * b + (u ** 3 - u ** 2) * h * m[i + 1]
-    w = float(smooth(5, 7, t)); q = float(smooth(9.3, 10, t)); r[2] += .8 * w * math.sin(t * 1.1); r[4] += 1.3 * w * math.sin(t * .8 + 1) + .35 * q * math.sin(t * 31); r[5] += 1.0 * w * math.sin(t * 1.15) + .30 * q * math.sin(t * 27 + 1); return r
+    w = float(smooth(5, 7, t)); r[2] += .8 * w * math.sin(t * 1.1); r[4] += 1.3 * w * math.sin(t * .8 + 1); r[5] += 1.0 * w * math.sin(t * 1.15); return r
 
 
 def bend(P, *_):
@@ -104,7 +104,8 @@ def bend(P, *_):
     h = np.clip(P[:, 2] + .4, 0, 3); q[:, 0] += .030 * h * math.sin(t * .75 + .4) * float(smooth(4.5, 7, t)) + .02 * np.sin(h * 2.2 - t * 1.3) * float(smooth(4.5, 7, t)); return q
 
 
-BALL, SEAT = [], []; AT.update({k: float(v) for k, v in (p.split("=") for p in os.environ.get("AT", "").split(",") if p)})
+BALL, SEAT = [], []; L.EASE = .7; L.hand = lambda t, k=1.0: A((.16 * math.sin(t * .8), .12 * math.sin(t * .65 + 2), .18 * math.sin(t * .55 + .7)))   # a steady camera: only the slow swing of the sea
+AT.update({k: float(v) for k, v in (p.split("=") for p in os.environ.get("AT", "").split(",") if p)})
 def serpent(M):
     z = np.load(HERE + "/assets/bust_jimzorb.npz"); P = z["P"].astype(float); P[:, 2] = np.where(P[:, 2] > 2.78, 2.78 + (P[:, 2] - 2.78) * .66, P[:, 2]); c = smooth(.30, .20, np.abs(P[:, 0])) * smooth(2.50, 2.60, P[:, 2]) * (P[:, 1] < HORN); P[:, 2] -= c * np.maximum(P[:, 2] - 2.56, 0) * .86; F = z["PF"]; me = D.meshes.new("beast"); me.vertices.add(len(P)); me.loops.add(F.size); me.polygons.add(len(F)); me.loops.foreach_set("vertex_index", F.reshape(-1)); me.polygons.foreach_set("loop_start", np.arange(0, F.size, 3)); me.vertices.foreach_set("co", P.reshape(-1).astype(np.float32)); me.update(calc_edges=True); me.shade_smooth(); me.materials.append(L.mat("hide", hide, HAZE)); o = D.objects.new("beast", me); bpy.context.scene.collection.objects.link(o); o.scale = (SC,) * 3
     m = L.mat("iris", iris, HAZE)
@@ -133,7 +134,7 @@ def pose(t, S):
     r.location[2] = .2 + np.mean(H) + .12 * math.sin(t * 1.25 + 1); e = r.rotation_euler; e[1] = -math.atan2(H[2] - H[0], 16) * .9; r.rotation_euler = e   # the other ship rides the swell instead of drowning in it
     P = S["beast"][1]
     if "falls" not in S: S["falls"] = falls(o, P); S["mist"] = mist()
-    fall_pose(S["falls"], o, bend(P), t); up = float(smooth(2.6, 4.6, t)); wake = float(smooth(.2, 1.6, t)); S["mist"].location = (k[0], k[1], 0); S["mist"].scale = (.55 + .45 * up,) * 2 + (.35 + .75 * up,); turnkey("mist", "much", (.10 + .40 * up) * (1 - .25 * float(smooth(8, 12, t)))); turnkey("mist", "rise", -t * 2.6); turnkey("mist", "drift", t * 1.1)
+    fall_pose(S["falls"], o, bend(P), t); up = float(smooth(2.6, 4.6, t)); wake = float(smooth(.2, 1.6, t)); S["mist"].location = (k[0], k[1], 0); S["mist"].scale = (.55 + .45 * up,) * 2 + (.35 + .75 * up,); turnkey("mist", "much", (.10 + .40 * up) * (1 - .50 * float(smooth(7, 11, t)))); turnkey("mist", "rise", -t * 2.6); turnkey("mist", "drift", t * 1.1)
     b = D.node_groups["Boil"].nodes; b["c"].inputs[0].default_value = k[0]; b["c"].inputs[1].default_value = k[1]; b["r"].outputs[0].default_value = 34 * wake + 44 * up + .1; b["a"].outputs[0].default_value = wake
     c = S["cam"]; e = c.rotation_euler; e[0] -= math.radians(2.5 + 9.5 * float(smooth(5.6, 9.2, t))); c.rotation_euler = e; c.data.angle_y = math.radians(61)
 
