@@ -308,3 +308,4 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - Vie 1 ene, principal: Völund en las tres redes, con portada e historia nuevas.
 - Lun 4 ene: Instagram 18:00 la piedra de Thor (en vez de Oseberg, que sigue en YouTube y TikTok); YouTube 21:00 «viking no era un pueblo» (en vez de la runa Hagalaz).
 - La runa 9 (Hagalaz) queda hecha y sin publicar. Sin noticias de diciembre el 5 ene.
+- TikTok, mar 5 ene 21:00: «Thor y el dedo helado» en el estilo de recortes de papel (aprobado por Alfonso el 29 dic, según el hilo de TikTok), en vez de la versión corta. YouTube de esa hora no cambia. Código en `engine/paper/`, rama `claude/project-thread-f8ukwo`.

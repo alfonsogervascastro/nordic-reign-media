@@ -453,7 +453,7 @@ La imagen debe cambiar cada 3–4 segundos y siempre haber movimiento (empuje le
 | 2027-01-02 | Saga Ep. 18 · 21:00 piedra de Thor (YT), mapa de París 885 (TT) | | `_saga_ep18_odin` · `shorts/_short_whetstone` · `shorts/_map_paris` |
 | 2027-01-03 | Saga Ep. 19 · 21:00 Hávamál 68 (YT), mapa de Hild (TT) | | `_saga_ep19_thor` · `shorts/_short_havamal68` · `shorts/_map_hild` |
 | 2027-01-04 | Oseberg (YT, TT) · piedra de Thor (IG) · 21:00 «viking no era un pueblo» (YT) | | `_real_oseberg` · `shorts/2027-01-02_short_whetstone` · `_myth_viking` |
-| 2027-01-05 | Show vs Sagas: martillo de Marvel · 21:00 dedo de Aurvandil | | `show/_show_worthy` · `shorts/_short_toe` |
+| 2027-01-05 | Show vs Sagas: martillo de Marvel · 21:00 dedo de Aurvandil (en TikTok, versión de recortes de papel) | | `show/_show_worthy` · `shorts/_short_toe` |
 
 Desde el 10 nov, los vídeos sin voz del 12 al 23 nov se sustituyeron por versiones con canción (`*_m.mp4`): 12 Forge of Svartalfheim, 13 Thunder of the Gods, 16 Hall of Illusions, 17 The Bride in Thunder, 19 Born in the Dark, 20 Inside the Lie, 23 Before the End Begins.
 
