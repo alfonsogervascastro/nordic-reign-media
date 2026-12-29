@@ -14,3 +14,8 @@ For thor.py (Thor's view of the fishing trip) also:
 - `ox_head.npz`: "Bull Head Sculpt" by FushiNoRyuu (https://sketchfab.com/3d-models/7e90085a20a74f819ad8b94a9ef39631), licensed CC BY 4.0. Changed: cut at the neck, no nose ring, new colours (ox_prep.py).
 
 Mandatory credit in every post that shows thor.py: "Jörmungandr based on Japanese Pit Viper by ffish.asia / floraZia.com, Hymir based on Viking by lantra, Thor's arms based on FP Arms by DJMaesen, ox head based on Bull Head Sculpt by FushiNoRyuu (all CC BY 4.0)".
+
+## sight.py (29 Dec 2026)
+- Head of the serpent: "Dragon" by jimzorb, CC BY 4.0 (Objaverse 56fe4455ae254f8991b054dfd64aaa71). Changed: horns removed, fewer faces, new materials.
+- Sky: "Fouriesburg Mountain Cloudy", Poly Haven, CC0.
+- Text for posts: Jörmungandr based on Dragon by jimzorb, Thor based on Viking by lantra (both CC BY 4.0)
