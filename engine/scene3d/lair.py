@@ -5,7 +5,7 @@ import argparse, math, numpy as np
 import sight as G
 from sight import L, A, D, NT, Vector, smooth, bsdf, bpy, mesh, HERE
 import wolfreal as WR, wolf3d as W, tyrreal as Y
-P = dict(scale=36., hx=3.2, hy=46., yaw=-115., peak=30., head=42., haze=230., pitch=18.5, fov=61., sun=2.4, hair=1.0, glow=.35, tx=-.9, ty=9.5, light=1.0, tree=15., lx=-.75, ly=.28, mist=.45, dark=.030, wolfhaze=420., anger=1.6, feral=1.25, jaw=2., frown=.06, brow=0., flat=.014, snarl=.022, fang=1.208, fw=.024, clump=1.35, fur=2.4, thick=2.8, leaf=.55, exp=.55)
+P = dict(scale=36., hx=3.2, hy=46., yaw=-121., peak=30., head=37., haze=230., pitch=18.5, fov=61., sun=2.6, soft=.7, hair=1.0, glow=.12, tx=-.9, ty=9.5, light=1.0, tree=15., lx=-.45, ly=.75, mist=.45, dark=.018, wolfhaze=330., anger=1.9, pin=.45, feral=1.25, long=.68, box=.9, trim=.30, jaw=0., frown=.06, brow=.011, flat=.034, snarl=.010, fang=1.208, fw=.024, clump=1.35, fur=2.7, thick=2.8, leaf=.55, exp=.55)
 EYE = A((0, 0, 1.65)); L.EYE = EYE
 
 
@@ -56,17 +56,20 @@ def fogbank(n=60, seed=3):
 def feral(p):
     """A leaner, older skull on the standing wolf: long narrow muzzle, low flat forehead, tall ears laid back, slanted eyes. Skin, hair, eyes and teeth all go through it."""
     k = P["feral"]; p = np.array(p, float); x, y, z = p[..., 0].copy(), p[..., 1].copy(), p[..., 2].copy(); hd = smooth(.93, 1.05, x); a = np.abs(y); s = np.sign(y)
-    lid = np.exp(-(((x - 1.125) / .05) ** 2 + ((a - .056) / .035) ** 2 + ((z - .931) / .035) ** 2)); z = z + k * lid * .30 * (a - .050)
-    z = z - k * P["flat"] * smooth(.915, 1.035, p[..., 2]) * hd; ear = np.maximum(p[..., 2] - 1.015, 0) * hd; z = z + k * .30 * ear; x = x - k * .45 * ear; a = a + k * .12 * ear
-    m = np.maximum(p[..., 0] - 1.135, 0); x = x + k * .34 * m; nar = 1 - k * (.13 * hd + .08 * smooth(1.13, 1.20, p[..., 0])); z = z + k * .10 * m * (p[..., 2] > .8)
-    return np.stack([x, s * a * nar, z], -1)
+    lid = np.exp(-(((x - 1.125) / .05) ** 2 + ((a - .056) / .035) ** 2 + ((z - .931) / .035) ** 2)); z = z + k * lid * .42 * (a - .052)
+    z = z - k * P["flat"] * smooth(.915, 1.035, p[..., 2]) * hd; ear = np.maximum(p[..., 2] - 1.015, 0) * hd; z = z + k * .30 * ear; x = x - k * P["pin"] * ear; z = z - k * .5 * max(P["pin"] - .45, 0) * ear; a = a + k * .12 * ear
+    m = np.maximum(p[..., 0] - 1.135, 0); x = x + k * P["long"] * m; nar = 1 - k * (.13 * hd + .08 * smooth(1.13, 1.20, p[..., 0])); z = z + k * .10 * m * (p[..., 2] > .8)
+    y = s * a * nar
+    # square the cross-section: flat brow, flat cheeks, a straight bridge, with edges where they meet
+    cz = .905 - .05 * smooth(1.08, 1.20, p[..., 0]); w = P["box"] * smooth(.97, 1.07, p[..., 0]) * smooth(1.055, 1.02, p[..., 2]); u, v = y / (.078 - .038 * smooth(1.10, 1.19, p[..., 0])), (z - cz) / (.070 - .034 * smooth(1.10, 1.19, p[..., 0])); n = np.sqrt(u * u + v * v) + 1e-6; f = ((np.abs(u) / n) ** 5 + (np.abs(v) / n) ** 5) ** (-1 / 5.); f = 1 + w * (f * .90 - 1)
+    return np.stack([x, y * f, cz + (z - cz) * f], -1)
 
 
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True); L.fv.addon_utils.enable("cycles"); sc = bpy.context.scene; G.LIGHT = P["light"]; L.materials(); w = D.worlds.new("w"); sc.world = w; w.use_nodes = True; G.world()
     # the wolf: placed by his head
     flow, strands = WR.flow, W.strands; WR.LIPS = 1.0
-    def longer(p, n): f, l, e = flow(p, n); return f, l * (1 + (P["fur"] - 1) * smooth(1.16, 1.02, p[:, 0])), e
+    def longer(p, n): f, l, e = flow(p, n); return f, l * (1 + (P["fur"] - 1) * smooth(1.02, .86, p[:, 0])) * (1 - P["trim"] * smooth(.94, 1.04, p[:, 0])), e
     def coarse(name, S, c, r, m):
         if name in ("under", "guard"): k = np.random.default_rng(1).lognormal(0, .45 * P["clump"], (len(S), 1)); n_ = np.sin(S[:, 0] @ A([[31, 12], [-17, 44], [23, -29]]) + 1).prod(1)[:, None]; c = c * k * (1 + .55 * P["clump"] * n_); c = np.where(np.random.default_rng(2).random((len(S), 1)) < .05, c * 3 + .006, c); r = r * P["thick"]
         return strands(name, S, c, r, m)
@@ -74,7 +77,7 @@ def build():
     def angry(p):
         q = p + P["anger"] * (fierce(p) - p); y = np.abs(p[:, 1]); br = np.exp(-(((p[:, 0] - 1.135) / .022) ** 2 + ((y - .045) / .022) ** 2 + ((p[:, 2] - .953) / .012) ** 2)); q[:, 2] -= P["brow"] * br; q[:, 0] += .4 * P["brow"] * br; k = np.exp(-(((p[:, 0] - 1.10) / .045) ** 2 + ((p[:, 2] - .850) / .022) ** 2)) * smooth(.02, .045, y); q[:, 2] -= P["frown"] * k
         lip = np.interp(p[:, 0], [1.10, 1.15, 1.20], [.838, .822, .806]); sn = P["snarl"] * (LOW < .5)[SK] * np.exp(-((p[:, 0] - P["fang"]) / P["fw"]) ** 2) * smooth(.040, .006, p[:, 2] - lip) * smooth(.006, .022, y); q[:, 2] += sn; q[:, 1] += np.sign(p[:, 1]) * sn * .3; return q
-    WR.fierce = angry; LOW, SK = WR.lowerjaw(), WR.LAB == WR.SKIN; rig = []; coat = WR.coat; WR.coat = lambda *k: coat(*k) ** 1.15 * P["dark"] * A((1.03, .98, .95)); r = WR.build(P["hair"], jaw=P["jaw"], peak=P["peak"], head=P["head"], glow=P["glow"], rig=rig); a = math.radians(P["yaw"]); m = A(r["mouth"]) * P["scale"]; print("mouth", m)
+    WR.fierce = angry; WR.refine(2); LOW, SK = WR.lowerjaw(), WR.LAB == WR.SKIN; rig = []; coat = WR.coat; WR.coat = lambda *k: coat(*k) ** 1.15 * P["dark"] * A((1.03, .98, .95)); r = WR.build(P["hair"], jaw=P["jaw"], peak=P["peak"], head=P["head"], glow=P["glow"], rig=rig); a = math.radians(P["yaw"]); m = A(r["mouth"]) * P["scale"]; print("mouth", m)
     r.scale = (P["scale"],) * 3; r.rotation_euler = (0, 0, a); r.location = (P["hx"] - m[0] * math.cos(a) + m[1] * math.sin(a), P["hy"] - m[0] * math.sin(a) - m[1] * math.cos(a), -.6); print("wolf root", tuple(r.location))
     for o_ in r.children_recursive:
         for sl in getattr(o_, "material_slots", []): air_on(sl.material, P["wolfhaze"])
@@ -84,7 +87,7 @@ def build():
     for o in D.objects:
         for sl in getattr(o, "material_slots", []):
             if sl.material and sl.material.use_nodes and sl.material.name != "mist": air_on(sl.material, P["haze"])
-    s = D.lights.new("key", "SUN"); s.color = (.86, .93, 1.0); s.energy = P["sun"]; s.angle = .35; o = D.objects.new("key", s); o.rotation_euler = Vector((P["lx"], P["ly"], .55)).to_track_quat("Z", "Y").to_euler(); sc.collection.objects.link(o)
+    s = D.lights.new("key", "SUN"); s.color = (.86, .93, 1.0); s.energy = P["sun"]; s.angle = P["soft"]; o = D.objects.new("key", s); o.rotation_euler = Vector((P["lx"], P["ly"], .55)).to_track_quat("Z", "Y").to_euler(); sc.collection.objects.link(o)
     c = D.objects.new("cam", D.cameras.new("cam")); c.data.sensor_fit = "VERTICAL"; c.data.angle_y = math.radians(P["fov"]); c.data.clip_end = 2000; c.data.clip_start = .05; c.location = EYE; c.rotation_euler = (math.radians(90 + P["pitch"]), 0, 0); sc.collection.objects.link(c); sc.camera = c
 
 

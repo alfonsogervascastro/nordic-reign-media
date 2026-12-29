@@ -24,6 +24,19 @@ _x = np.linspace(.4, 1.5, 1101)
 LIPS = 0.0          # 1 = fur grows over the back half of the lips, so that the closed mouth stops smiling
 
 
+def refine(times=1):
+    """Loop subdivision of the skin at rest, so that hair and skin stay together when the head is reshaped."""
+    global P0, F0, UV, LAB
+    for _ in range(times):
+        sk = LAB[F0[:, 0]] == SKIN; f, uv = F0[sk], UV[sk]; n = len(P0); E = np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1); op = np.concatenate([f[:, 2], f[:, 0], f[:, 1]]); e, inv, cnt = np.unique(E, axis=0, return_inverse=True, return_counts=True); inv = inv.reshape(-1)
+        so = np.zeros((len(e), 3)); np.add.at(so, inv, P0[op]); mid = (P0[e[:, 0]] + P0[e[:, 1]]) / 2; ep = np.where((cnt == 2)[:, None], .75 * mid + .125 * so, mid)
+        S, k = np.zeros((n, 3)), np.zeros(n); [(np.add.at(S, e[:, i], P0[e[:, 1 - i]]), np.add.at(k, e[:, i], 1)) for i in (0, 1)]; b = cnt != 2; Sb, kb = np.zeros((n, 3)), np.zeros(n); [(np.add.at(Sb, e[b, i], P0[e[b, 1 - i]]), np.add.at(kb, e[b, i], 1)) for i in (0, 1)]
+        be = np.where(k == 3, 3 / 16, 3 / (8 * np.maximum(k, 1)))[:, None]; V = P0.copy(); q = (k > 0) & (kb == 0); V[q] = ((1 - k[:, None] * be) * P0 + be * S)[q]; q = kb == 2; V[q] = (.75 * P0 + .125 * Sb)[q]
+        m = len(f); a, c, d = (n + inv[i * m:(i + 1) * m] for i in range(3)); nf = np.concatenate([np.stack(t, 1) for t in ((f[:, 0], a, d), (f[:, 1], c, a), (f[:, 2], d, c), (a, c, d))])
+        u0, u1, u2 = uv[:, 0], uv[:, 1], uv[:, 2]; h = lambda i, j: (i + j) / 2; nu = np.concatenate([np.stack(t, 1) for t in ((u0, h(u0, u1), h(u2, u0)), (u1, h(u1, u2), h(u0, u1)), (u2, h(u2, u0), h(u1, u2)), (h(u0, u1), h(u1, u2), h(u2, u0)))])
+        P0 = np.concatenate([V, ep]); LAB = np.concatenate([LAB, np.full(len(ep), SKIN, LAB.dtype)]); F0 = np.concatenate([F0[~sk], nf.astype(F0.dtype)]); UV = np.concatenate([UV[~sk], nu.astype(UV.dtype)])
+
+
 def offeye(p): return np.linalg.norm(np.stack([p[:, 0], np.abs(p[:, 1]), p[:, 2]], -1) - EC, axis=1)
 
 
