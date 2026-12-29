@@ -480,3 +480,9 @@ Fuente: skill `social` y su `references/short-form-video.md` (MIT). Son reglas p
 6. **Las tres capas del gancho en el primer segundo:** imagen + voz + texto a la vez (ya lo hace `hook.py` en los vídeos con voz).
 7. **Aplicado ya (1 dic):** los Ep. 8 y 9 terminan en la pregunta (cortado el cierre «This chapter, as a tattoo» con los diseños retirados; vídeos `*_notat.mp4`, 47,9 s y 44,8 s), sin la frase del tatuaje en los textos y con `#vikings` en vez de `#vikingtattoo`. El carrusel del tatuaje del Ep. 7 (4 dic) pasa a borrador. **Desde el Ep. 10, la saga no lleva `nr.TattooEnd`** hasta que haya diseño nuevo del capítulo con objetos reales (ver «Tatuajes con objetos vikingos reales»); el vídeo acaba en la pregunta.
 
+## Estilo mapa de batalla (prueba del 29 dic 2026, pendiente del visto bueno de Alfonso)
+- Motor `engine/battle.py`: el mito o la batalla vista desde arriba, miles de soldados, contadores de tropas arriba y una frase por fase abajo. Sin narrador, con música nuestra y efectos. Primer vídeo: Ragnarök (17 s).
+- Es 2D: unos 50 s de cálculo por vídeo, frente a los 55-72 min de los monstruos en 3D.
+- Cifras: solo las que da una fuente, citada en pantalla; si no la hay, «NO COUNT». Las bajas se rotulan como simuladas.
+- 432.000 sale de 540 puertas x 800 guerreros (Grímnismál 23) contando cientos de 100; con el ciento largo de 120 son 614.400.
+- Referencias que mandó Alfonso: instagram.com/reel/DhYBjxxskAJ (batalla en mapa) y instagram.com/reel/DhamC9Zh3cH (castillo en 3D explicado por pasos). No usar música de películas como hace la primera.
