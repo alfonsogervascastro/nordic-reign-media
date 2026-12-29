@@ -448,12 +448,12 @@ La imagen debe cambiar cada 3–4 segundos y siempre haber movimiento (empuje le
 | 2026-12-28 | Myth vs History: copas de cráneo · 21:00 runa 8 Wunjo (YT) | | `_myth_skulls` · `shorts/_rune_wunjo` |
 | 2026-12-29 | Show vs Sagas: Heimdall · 21:00 Skidbladnir | | `show/_show_heimdall` · `shorts/_short_pocketship` |
 | 2026-12-30 | Saga Ep. 17 (IG cine; YT, TT) · 21:00 Loki contra Logi | | `_saga_ep17_fimbulwinter_ig_cine` · `_yttk` · `shorts/_short_logi` |
-| 2026-12-31 | Words: scale / skál · 21:00 einherjar | | `_words_scale` · `shorts/_short_einherjar` |
-| 2027-01-01 | Myth vs History: viking · 21:00 Iðunn | | `2027-01/_myth_viking` · `shorts/_short_idunn` |
-| 2027-01-02 | Saga Ep. 18 · 21:00 piedra de Thor | | `_saga_ep18_odin` · `shorts/_short_whetstone` |
-| 2027-01-03 | Saga Ep. 19 · 21:00 Hávamál 68 | | `_saga_ep19_thor` · `shorts/_short_havamal68` |
-| 2027-01-04 | Real Vikings: Oseberg · 21:00 runa 9 Hagalaz (YT) | | `_real_oseberg` · `shorts/_rune_hagalaz` |
-| 2027-01-05 | Show vs Sagas: martillo de Marvel · 21:00 dedo de Aurvandil | | `show/_show_worthy` · `shorts/_short_toe` |
+| 2026-12-31 | Words: scale / skál · 21:00 einherjar (YT), mapa del Ragnarök (TT) | | `_words_scale` · `shorts/_short_einherjar` · `shorts/_map_ragnarok` |
+| 2027-01-01 | Völund y las copas de cráneo · 21:00 Iðunn | | `2027-01/_myth_volund` · `shorts/_short_idunn` |
+| 2027-01-02 | Saga Ep. 18 · 21:00 piedra de Thor (YT), mapa de París 885 (TT) | | `_saga_ep18_odin` · `shorts/_short_whetstone` · `shorts/_map_paris` |
+| 2027-01-03 | Saga Ep. 19 · 21:00 Hávamál 68 (YT), mapa de Hild (TT) | | `_saga_ep19_thor` · `shorts/_short_havamal68` · `shorts/_map_hild` |
+| 2027-01-04 | Oseberg (YT, TT) · piedra de Thor (IG) · 21:00 «viking no era un pueblo» (YT) | | `_real_oseberg` · `shorts/2027-01-02_short_whetstone` · `_myth_viking` |
+| 2027-01-05 | Show vs Sagas: martillo de Marvel · 21:00 dedo de Aurvandil (en TikTok, versión de recortes de papel) | | `show/_show_worthy` · `shorts/_short_toe` |
 
 Desde el 10 nov, los vídeos sin voz del 12 al 23 nov se sustituyeron por versiones con canción (`*_m.mp4`): 12 Forge of Svartalfheim, 13 Thunder of the Gods, 16 Hall of Illusions, 17 The Bride in Thunder, 19 Born in the Dark, 20 Inside the Lie, 23 Before the End Begins.
 
@@ -480,3 +480,11 @@ Fuente: skill `social` y su `references/short-form-video.md` (MIT). Son reglas p
 6. **Las tres capas del gancho en el primer segundo:** imagen + voz + texto a la vez (ya lo hace `hook.py` en los vídeos con voz).
 7. **Aplicado ya (1 dic):** los Ep. 8 y 9 terminan en la pregunta (cortado el cierre «This chapter, as a tattoo» con los diseños retirados; vídeos `*_notat.mp4`, 47,9 s y 44,8 s), sin la frase del tatuaje en los textos y con `#vikings` en vez de `#vikingtattoo`. El carrusel del tatuaje del Ep. 7 (4 dic) pasa a borrador. **Desde el Ep. 10, la saga no lleva `nr.TattooEnd`** hasta que haya diseño nuevo del capítulo con objetos reales (ver «Tatuajes con objetos vikingos reales»); el vídeo acaba en la pregunta.
 
+## Estilo mapa de batalla (aprobado por Alfonso el 29 dic 2026 para TikTok, 21:00)
+- Condición de Alfonso: fiel a la fuente. Sin bajas ni cifras inventadas; si la fuente no da número, se escribe lo que dice («all the frost giants»). Se nombran los dioses y monstruos que luchan.
+- Uso: `cd engine && python3 battle.py <ragnarok|paris|hild> salida.mp4` (unos 90 s); con `salida.jpg t1 t2 …` saca fotogramas para revisar. Cada batalla es un módulo `battle_<nombre>.py`. Lo que sigue describe la primera prueba.
+- Motor `engine/battle.py`: el mito o la batalla vista desde arriba, miles de soldados, contadores de tropas arriba y una frase por fase abajo. Sin narrador, con música nuestra y efectos. Primer vídeo: Ragnarök (17 s).
+- Es 2D: unos 50 s de cálculo por vídeo, frente a los 55-72 min de los monstruos en 3D.
+- Cifras: solo las que da una fuente, citada en pantalla; si no la hay, «NO COUNT». Las bajas se rotulan como simuladas.
+- 432.000 sale de 540 puertas x 800 guerreros (Grímnismál 23) contando cientos de 100; con el ciento largo de 120 son 614.400.
+- Referencias que mandó Alfonso: instagram.com/reel/DhYBjxxskAJ (batalla en mapa) y instagram.com/reel/DhamC9Zh3cH (castillo en 3D explicado por pasos). No usar música de películas como hace la primera.
