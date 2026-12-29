@@ -679,6 +679,17 @@ SHORTS = {
         ("It is whirled from the vault of heaven,|and then it melts into water.", None, "krohg_leiv_1893", (0, 0, 3840, 2552), "fit"),
         ("The Icelandic poem calls it|the sickness of serpents.", None, "doepler_thor_serpent_1905", (0, 0, 1500, 1272), "fit", "rune:hagalaz"),
     ], end=("rosen_odin_wanderer_1886", (0, 0, 1637, 2400))),
+    # 1 Jan main - MYTH vs HISTORY: Volund (Volundarkvida 17, 24-26, 31, 40; Bellows 1923). A follower brought it up under "skulls". No picture here shows Volund.
+    "volund": dict(series="MYTH vs HISTORY", label="SKULL CUPS", seed=186, bpm=62, music=("../audio/forge-of-svartalfheim_inst.mp3", 20.0),
+        end_text=("Justice,", "or monster?"), end_say="Justice, or monster?", scenes=[
+        ("This smith made cups|from the skulls of two princes.", None, "rackham_buzzing_fly_1901", (230, 640, 1030, 2062), "full"),
+        ("His name was Völund. A king took him captive|and had his hamstrings cut.", "His name was Vur-lund. A king took him captive, and had his hamstrings cut.", "rackham_buzzing_fly_1901", (0, 1000, 1600, 2202), "fit"),
+        ("He was left on an island,|to make treasure for the king.", None, "rasmussen_greenland_1875", (0, 0, 2735, 1721), "fit"),
+        ("The king's two sons came to see the gold.|They never went home.", None, "smith_third_gift_hammer_1902", (0, 850, 1462, 2000), "fit"),
+        ("He set their skulls in silver|and sent them to their father.", None, "engels_odin_mimir_well_1903", (0, 900, 1250, 2200), "fit"),
+        ("Their eyes became gems for the queen.|Their teeth, a brooch for the princess.", None, "dollman_frigg_1909", (600, 0, 2000, 1000), "fit"),
+        ("Then Völund rose into the air, laughing,|and told the king what he had done.", "Then Vur-lund rose into the air, laughing, and told the king what he had done.", "froelich_odin_ravens_1895", (0, 0, 1328, 1152), "fit"),
+    ], end=("rackham_buzzing_fly_1901", (0, 0, 1600, 2202))),
     "toe": dict(series="NORSE MYTHS", label="THOR", seed=184, bpm=60, music=("../audio/nine-days-below.mp3", 0.0),
         end_text=("Which star", "would you pick?"), scenes=[
         ("One of the stars|is a frozen toe.", None, "dollman_frigg_1909_tall", (550, 15, 1506, 1715), "full"),

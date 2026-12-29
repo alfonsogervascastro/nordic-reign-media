@@ -301,3 +301,10 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - **No hecho:** listas de YouTube con los Shorts del 6 al 26 dic (sin navegador). Estribillo: siguiente, jueves 7 ene; hace falta la canción entera del ordenador de Alfonso.
 - Las ramas de los PR 1 (TikTok corto) y PR 2 (estilo cine) van incluidas en el PR de esta semana.
 - Siguiente: domingo 3 ene, métricas (cine sí o no), noticias de diciembre y producir 6–12 ene (Ep. 20 el miércoles 6, ya anunciado como «the world comes back»; runa Naudiz el 11). El 10 ene, retención de TikTok.
+
+## 29 dic (cambios aprobados por Alfonso para 30 dic–5 ene)
+- Sustituye en parte la tabla del 27 dic. Textos en `engine/posts_2026-12-29c.py`.
+- TikTok 21:00: jue 31 mapa del Ragnarök, sáb 2 mapa de París 885, dom 3 mapa de Hild. El resto de las 21:00 sigue en versión corta.
+- Vie 1 ene, principal: Völund en las tres redes, con portada e historia nuevas.
+- Lun 4 ene: Instagram 18:00 la piedra de Thor (en vez de Oseberg, que sigue en YouTube y TikTok); YouTube 21:00 «viking no era un pueblo» (en vez de la runa Hagalaz).
+- La runa 9 (Hagalaz) queda hecha y sin publicar. Sin noticias de diciembre el 5 ene.
