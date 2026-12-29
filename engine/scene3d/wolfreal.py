@@ -24,6 +24,9 @@ _x = np.linspace(.4, 1.5, 1101)
 LIPS = 0.0          # 1 = fur grows over the back half of the lips, so that the closed mouth stops smiling
 
 
+def offeye(p): return np.linalg.norm(np.stack([p[:, 0], np.abs(p[:, 1]), p[:, 2]], -1) - EC, axis=1)
+
+
 def neck(peak, head):
     """Centre line of the neck: it dips by `peak` degrees and the head keeps `head` degrees."""
     th = np.radians(peak * smooth(.52, .80, _x) * (1 - smooth(.80, 1.08, _x)) + head * smooth(.80, 1.08, _x)); c = np.stack([np.cumsum(np.cos(th)), -np.cumsum(np.sin(th))], 1) * (_x[1] - _x[0]); return th, c - c[0] + A(.4, .80)
@@ -107,7 +110,7 @@ def build(hair=1.0, seed=3, jaw=0.0, peak=40.0, head=16.0, glow=0.0, rig=None):
     tg = LAB == TONGUE; P[tg, 0] = 1.10 + (P[tg, 0] - 1.10) * .84; V = deform(P, w, jaw, peak, head)
     def part(name, mask, mat, col): f = F0[mask]; u, i = np.unique(f, return_inverse=True); c = col(u, mask, i.reshape(-1, 3)); o = W.mesh(name, V[u], i.reshape(-1, 3), mat, c); out.append(o); rig.append((o, P[u], w[u])); return o
     vc = np.zeros((len(P), 3)); cnt = np.zeros(len(P)); tc = lum(UV); np.add.at(vc, F0.ravel(), tc.reshape(-1, 3)); np.add.at(cnt, F0.ravel(), 1); vc /= np.maximum(cnt, 1)[:, None]
-    wet = np.clip(1.6 - vc.max(1) / .16, 0, 1) * (P[:, 0] > 1.08) * (1 - LIPS * (P[:, 2] < .885) * smooth(1.185, 1.150, P[:, 0]))                                                         # nose, lips, eyelids: black in the texture
+    wet = np.clip(1.6 - vc.max(1) / .16, 0, 1) * (P[:, 0] > 1.08) * (1 - LIPS * (P[:, 2] < .885) * smooth(1.185, 1.150, P[:, 0])) * (1 - LIPS * (P[:, 2] > .885) * (P[:, 0] < 1.17) * smooth(.026, .036, offeye(P)))                                                         # nose, lips, eyelids: black in the texture
     # the skin is subdivided for a smooth outline; coat colour per corner comes from the texture
     skin = part("wolfskin", fl == SKIN, M["skin"], lambda u, m, i: coat(vc[u], P[u]) * .55 * (1 - wet[u])[:, None] + A(.008, .007, .008) * wet[u][:, None]); s = skin.modifiers.new("s", "SUBSURF"); s.levels = s.render_levels = 1
     n = M["skin"].node_tree.nodes; next(q for q in n if q.type == "BSDF_PRINCIPLED").inputs["Roughness"].default_value = .42
@@ -121,7 +124,7 @@ def build(hair=1.0, seed=3, jaw=0.0, peak=40.0, head=16.0, glow=0.0, rig=None):
     f = F0[fl == SKIN]; uv = UV[fl == SKIN]; T = P[f]; fn = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); ar = np.linalg.norm(fn, axis=1); vn = np.zeros_like(P); [np.add.at(vn, f[:, j], fn) for j in range(3)]; vn = unit(vn); x = T.mean(1)[:, 0]; dens = 1 + 5.0 * smooth(1.0, 1.10, x) + 1.0 * smooth(.35, .15, T.mean(1)[:, 2])
     for name, n, k, r, per, lift in (("under", 420000, .62, .00026, 16, .55), ("guard", 330000, 1.0, .00033, 48, .30)):
         n = int(n * hair); i = rng.choice(len(f), n, p=ar * dens / (ar * dens).sum()); r2 = rng.random((n, 2)); s = np.sqrt(r2[:, :1]); bc = np.concatenate([1 - s, s * (1 - r2[:, 1:]), s * r2[:, 1:]], 1); p = np.einsum("ij,ijk->ik", bc, T[i]); nn = unit(np.einsum("ij,ijk->ik", bc, vn[f[i]])); u = np.einsum("ij,ijk->ik", bc, uv[i]); tx = lum(u); wt = np.einsum("ij,ij->i", bc, wet[f[i]]); jw = np.einsum("ij,ij->i", bc, w[f[i]])
-        keep = (wt < .25) & ~((tx.max(1) < .15) & (p[:, 0] > (1.17 if LIPS else 1.08)) | (LIPS > 0) & (tx.max(1) < .15) & (p[:, 0] > 1.08) & (p[:, 2] > .885)); p, nn, tx, jw = p[keep], nn[keep], tx[keep], jw[keep]; fw, L, ear = flow(p, nn); S = W.groom(p, nn, fw, L * k, lift, rng, clump=.80, per=per); S0 = S; S = deform(S, jw[:, None], jaw, peak, head); c = coat(tx, p) * rng.uniform(.72, 1.3, (len(p), 1)); out.append(W.strands(name, S, c, r * (.62 + .38 * smooth(.008, .03, L)), M["hair"])); rig.append((out[-1], S0, jw[:, None]))
+        keep = (wt < .25) & ~((tx.max(1) < .15) & (p[:, 0] > (1.17 if LIPS else 1.08)) | (LIPS > 0) & (tx.max(1) < .15) & (offeye(p) < .034)); p, nn, tx, jw = p[keep], nn[keep], tx[keep], jw[keep]; fw, L, ear = flow(p, nn); S = W.groom(p, nn, fw, L * k, lift, rng, clump=.80, per=per); S0 = S; S = deform(S, jw[:, None], jaw, peak, head); c = coat(tx, p) * rng.uniform(.72, 1.3, (len(p), 1)); out.append(W.strands(name, S, c, r * (.62 + .38 * smooth(.008, .03, L)), M["hair"])); rig.append((out[-1], S0, jw[:, None]))
     w_ = []
     for s in (-1, 1):
         for i in range(12): b = A(1.195 + .010 * (i % 4), s * (.034 - .002 * (i % 4)), .842 - .007 * (i // 4)); d = unit(A(rng.uniform(-.3, .2), s, rng.uniform(-.4, .1))); t = np.linspace(0, 1, 6)[:, None]; l = rng.uniform(.05, .085); w_.append(b + d * t * l + A(-.6, 0, -.35) * t ** 2 * l * .6)

@@ -5,7 +5,7 @@ import argparse, math, numpy as np
 import sight as G
 from sight import L, A, D, NT, Vector, smooth, bsdf, bpy, mesh, HERE
 import wolfreal as WR, wolf3d as W, tyrreal as Y
-P = dict(scale=36., hx=3.2, hy=46., yaw=-118., peak=30., head=44., haze=230., pitch=18.5, fov=61., sun=3.0, hair=1.0, glow=.35, tx=-.9, ty=9.5, light=1.0, tree=15., lx=-.75, ly=.28, mist=.45, dark=.31, anger=1.9, frown=.045, clump=1.35, fur=1.9, thick=2.5, leaf=.55, exp=.55)
+P = dict(scale=36., hx=3.2, hy=46., yaw=-115., peak=30., head=42., haze=230., pitch=18.5, fov=61., sun=2.4, hair=1.0, glow=.35, tx=-.9, ty=9.5, light=1.0, tree=15., lx=-.75, ly=.28, mist=.45, dark=.030, wolfhaze=420., anger=1.6, feral=1.25, jaw=2., frown=.06, brow=0., flat=.014, snarl=.022, fang=1.208, fw=.024, clump=1.35, fur=2.4, thick=2.8, leaf=.55, exp=.55)
 EYE = A((0, 0, 1.65)); L.EYE = EYE
 
 
@@ -53,19 +53,32 @@ def fogbank(n=60, seed=3):
     return G.sheet("mist", np.stack([q_(-1, -1), q_(1, -1), q_(1, 1), q_(-1, 1)], 1), G.veil("mist", alpha, 1.05))
 
 
+def feral(p):
+    """A leaner, older skull on the standing wolf: long narrow muzzle, low flat forehead, tall ears laid back, slanted eyes. Skin, hair, eyes and teeth all go through it."""
+    k = P["feral"]; p = np.array(p, float); x, y, z = p[..., 0].copy(), p[..., 1].copy(), p[..., 2].copy(); hd = smooth(.93, 1.05, x); a = np.abs(y); s = np.sign(y)
+    lid = np.exp(-(((x - 1.125) / .05) ** 2 + ((a - .056) / .035) ** 2 + ((z - .931) / .035) ** 2)); z = z + k * lid * .30 * (a - .050)
+    z = z - k * P["flat"] * smooth(.915, 1.035, p[..., 2]) * hd; ear = np.maximum(p[..., 2] - 1.015, 0) * hd; z = z + k * .30 * ear; x = x - k * .45 * ear; a = a + k * .12 * ear
+    m = np.maximum(p[..., 0] - 1.135, 0); x = x + k * .34 * m; nar = 1 - k * (.13 * hd + .08 * smooth(1.13, 1.20, p[..., 0])); z = z + k * .10 * m * (p[..., 2] > .8)
+    return np.stack([x, s * a * nar, z], -1)
+
+
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True); L.fv.addon_utils.enable("cycles"); sc = bpy.context.scene; G.LIGHT = P["light"]; L.materials(); w = D.worlds.new("w"); sc.world = w; w.use_nodes = True; G.world()
     # the wolf: placed by his head
     flow, strands = WR.flow, W.strands; WR.LIPS = 1.0
     def longer(p, n): f, l, e = flow(p, n); return f, l * (1 + (P["fur"] - 1) * smooth(1.16, 1.02, p[:, 0])), e
     def coarse(name, S, c, r, m):
-        if name in ("under", "guard"): k = np.random.default_rng(1).lognormal(0, .45 * P["clump"], (len(S), 1)); n_ = np.sin(S[:, 0] @ A([[31, 12], [-17, 44], [23, -29]]) + 1).prod(1)[:, None]; c = c * k * (1 + .55 * P["clump"] * n_); r = r * P["thick"]
+        if name in ("under", "guard"): k = np.random.default_rng(1).lognormal(0, .45 * P["clump"], (len(S), 1)); n_ = np.sin(S[:, 0] @ A([[31, 12], [-17, 44], [23, -29]]) + 1).prod(1)[:, None]; c = c * k * (1 + .55 * P["clump"] * n_); c = np.where(np.random.default_rng(2).random((len(S), 1)) < .05, c * 3 + .006, c); r = r * P["thick"]
         return strands(name, S, c, r, m)
-    WR.flow, W.strands = longer, coarse; fierce = WR.fierce; 
+    WR.flow, W.strands = longer, coarse; bent = WR.deform; WR.deform = lambda p, *k: bent(feral(p), *k); fierce = WR.fierce; 
     def angry(p):
-        q = p + P["anger"] * (fierce(p) - p); y = np.abs(p[:, 1]); k = np.exp(-(((p[:, 0] - 1.10) / .045) ** 2 + ((p[:, 2] - .850) / .022) ** 2)) * smooth(.02, .045, y); q[:, 2] -= P["frown"] * k; return q
-    WR.fierce = angry; rig = []; coat = WR.coat; WR.coat = lambda *k: coat(*k) ** 1.15 * P["dark"] * A((1.03, .98, .95)); r = WR.build(P["hair"], peak=P["peak"], head=P["head"], glow=P["glow"], rig=rig); a = math.radians(P["yaw"]); m = A(r["mouth"]) * P["scale"]; print("mouth", m)
+        q = p + P["anger"] * (fierce(p) - p); y = np.abs(p[:, 1]); br = np.exp(-(((p[:, 0] - 1.135) / .022) ** 2 + ((y - .045) / .022) ** 2 + ((p[:, 2] - .953) / .012) ** 2)); q[:, 2] -= P["brow"] * br; q[:, 0] += .4 * P["brow"] * br; k = np.exp(-(((p[:, 0] - 1.10) / .045) ** 2 + ((p[:, 2] - .850) / .022) ** 2)) * smooth(.02, .045, y); q[:, 2] -= P["frown"] * k
+        lip = np.interp(p[:, 0], [1.10, 1.15, 1.20], [.838, .822, .806]); sn = P["snarl"] * (LOW < .5)[SK] * np.exp(-((p[:, 0] - P["fang"]) / P["fw"]) ** 2) * smooth(.040, .006, p[:, 2] - lip) * smooth(.006, .022, y); q[:, 2] += sn; q[:, 1] += np.sign(p[:, 1]) * sn * .3; return q
+    WR.fierce = angry; LOW, SK = WR.lowerjaw(), WR.LAB == WR.SKIN; rig = []; coat = WR.coat; WR.coat = lambda *k: coat(*k) ** 1.15 * P["dark"] * A((1.03, .98, .95)); r = WR.build(P["hair"], jaw=P["jaw"], peak=P["peak"], head=P["head"], glow=P["glow"], rig=rig); a = math.radians(P["yaw"]); m = A(r["mouth"]) * P["scale"]; print("mouth", m)
     r.scale = (P["scale"],) * 3; r.rotation_euler = (0, 0, a); r.location = (P["hx"] - m[0] * math.cos(a) + m[1] * math.sin(a), P["hy"] - m[0] * math.sin(a) - m[1] * math.cos(a), -.6); print("wolf root", tuple(r.location))
+    for o_ in r.children_recursive:
+        for sl in getattr(o_, "material_slots", []): air_on(sl.material, P["wolfhaze"])
+    b = next(n for n in D.materials["wolfskin"].node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Roughness"].default_value = .85; b.inputs["Specular IOR Level"].default_value = .12       # bare skin between the hairs must not shine
     ty = Y.build(A((-.42, .16, 1.18)), lift=8, hair=.5)["root"]; ty.rotation_euler = (0, 0, math.radians(-96)); ty.location = (P["tx"], P["ty"], float(ground(P["tx"], P["ty"])) - .03)
     x, y = np.meshgrid(np.linspace(-1, 1, 260), np.linspace(0, 1, 300)); y = 1 + 240 * y ** 2.2; x = x * (3 + y * .85); mesh("ground", np.stack([x, y, ground(x, y)], -1).reshape(-1, 3), L.fv.gridfaces(300, 260), L.mat("earth", earth, P["haze"])); grass(); forest(); fogbank()
     for o in D.objects:
