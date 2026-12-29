@@ -1,11 +1,11 @@
 """Finishes leviathan.py: missing frames by optical flow, glow, mist, grain, end card and a soundtrack made from noise and oscillators.
-python3 leviathan_film.py <frames dir> <out.mp4> [--thor]     --thor: for thor.py, no horn (there is no other ship) and the line creaks. Frames 22-311 (thor.py: 0-344), every second one. Needs numpy, scipy, opencv, Pillow, ffmpeg."""
+python3 leviathan_film.py <frames dir> <out.mp4> [--thor | --photo]     --photo: for sight.py, the soft grade of photo_grade.py. --thor: for thor.py, no horn (there is no other ship) and the line creaks. Frames 22-311 (thor.py: 0-344), every second one. Needs numpy, scipy, opencv, Pillow, ffmpeg."""
 import sys, os, subprocess, numpy as np, cv2, scipy.io.wavfile as wavfile
 from functools import lru_cache
 from scipy.signal import butter, sosfilt, fftconvolve
 from PIL import Image, ImageDraw, ImageFont
 W, H, FPS, SR = 1080, 1920, 24, 44100; LEAD = 34 if "--thor" in sys.argv else 0; F0, F1 = (0, 343) if LEAD else (22, 310); T0 = (F0 - LEAD) / FPS; CUT = (F1 - F0 + 1) / FPS; CARD = 1.7; TOTAL = CUT + CARD
-HERE = os.path.dirname(os.path.abspath(__file__)); FONT = os.environ.get("FONT", os.path.join(HERE, "../fonts/Cinzel.ttf")); THOR = "--thor" in sys.argv; sys.argv = [a for a in sys.argv if a != "--thor"]; d_ = sys.argv[1]; rng = np.random.default_rng(1)
+HERE = os.path.dirname(os.path.abspath(__file__)); FONT = os.environ.get("FONT", os.path.join(HERE, "../fonts/Cinzel.ttf")); THOR = "--thor" in sys.argv; PHOTO = "--photo" in sys.argv; sys.argv = [a for a in sys.argv if a not in ("--thor", "--photo")]; d_ = sys.argv[1]; rng = np.random.default_rng(1)
 smooth = lambda a, b, x: (lambda k: k * k * (3 - 2 * k))(np.clip((x - a) / (b - a), 0, 1))
 
 @lru_cache(8)
@@ -22,6 +22,7 @@ def lut(t):
     """thor.py opens inside a dark boat: its shadows start lifted and reach the common grade when he looks up."""
     k = 1 - smooth(3.6, 7.0, t) if THOR else 0; x = np.clip((np.arange(256) / 255 - .035 + .020 * k) / (.80 - .06 * k), 0, 1) ** (1.3 - .32 * k); return np.clip(255 * (.75 * x + .25 * smooth(0, 1, x)), 0, 255).astype(np.uint8)
 def picture(f):
+    if PHOTO: from photo_grade import grade; return grade(between(f), f)
     t = (f - LEAD) / FPS; im = cv2.resize(between(f), (W, H), interpolation=cv2.INTER_CUBIC); im = cv2.addWeighted(im, 1.45, cv2.GaussianBlur(im, (0, 0), 2.0), -.45, 0); im = cv2.LUT(im, lut(t))
     q = cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA).astype(np.int16); warm = np.clip(q[..., 2] - q[..., 0] - 45, 0, 255).astype(np.uint8); hot = cv2.bitwise_and(q.astype(np.uint8), cv2.merge([np.where(warm > 20, 255, 0).astype(np.uint8)] * 3)); g = cv2.addWeighted(cv2.GaussianBlur(hot, (0, 0), 5), .9, cv2.GaussianBlur(hot, (0, 0), 22), 1.3, 0); im = cv2.add(im, cv2.resize(g, (W, H)))
     mask = cv2.resize(cv2.GaussianBlur(np.where(warm > 20, 255, 0).astype(np.uint8), (0, 0), 1.2), (W, H)); im = cv2.subtract(im, cv2.merge([cv2.convertScaleAbs(mask, alpha=k) for k in (.55, .27, 0)]))      # flames and eyes stay amber instead of clipping to white
