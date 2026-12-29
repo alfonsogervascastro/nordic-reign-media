@@ -18,7 +18,13 @@ SONGS = {
     "hall": dict(song="hall-of-illusions", t0=105.0, dur=28.4, chorus=109.9, title="Hall of Illusions",
                  # Gylfaginning 46-47
                  story=[(["Thor lost a fight", "to an old woman."], -1.0, 2.3), (["Her name", "was Old Age."], 2.5, 4.6)],
-                 segs=[]),
+                 segs=[
+                     ("lofoten_4K_film_CCBY3.webm", 195.6, 5.4, 1.0, 0.45, 0.0, False),    # waves on dark boulders
+                     ("lofoten_4K_film_CCBY3.webm", 128.8, 6.4, 1.0, 0.45, 4.7, False),    # "not what it seemed": mountains mirrored in the water
+                     ("misty_river_CC0.webm", 4.0, 7.8, 1.0, 0.72, 10.3, False),           # "every dream": mist
+                     ("lofoten_4K_film_CCBY3.webm", 184.0, 6.2, 1.0, 0.36, 17.2, False),   # "time remains": dusk beach
+                     ("bonfire_sevenans_CCBY4.webm", 150.0, 7.8, 1.0, 0.50, 22.4, False),  # "Fire"
+                 ]),
 }
 S = SONGS[sys.argv[1]]
 SONG, T0, DUR, SEGS = S["song"], S["t0"], S["dur"], S["segs"]
