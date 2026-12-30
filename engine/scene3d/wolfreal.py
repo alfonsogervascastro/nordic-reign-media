@@ -22,6 +22,7 @@ _x = np.linspace(.4, 1.5, 1101)
 
 
 FANG = 1.0          # length of the canines
+CORNER = .80       # the third incisor, right in front of the fang: any longer and it reads as an extra fang
 LIPS = 0.0          # 1 = fur grows over the back half of the lips, so that the closed mouth stops smiling
 
 
@@ -122,7 +123,7 @@ def build(hair=1.0, seed=3, jaw=0.0, peak=40.0, head=16.0, glow=0.0, rig=None):
         if q[:, 0].min() > 1.09 and q[:, 2].min() > .77 and q[:, 2].max() < .86:                                         # a tooth: it widens towards its gum
             teeth.append(k); lo, hi = q[:, 2].min(), q[:, 2].max(); a = q[q[:, 2] > hi - .3 * (hi - lo)]; b = q[q[:, 2] < lo + .3 * (hi - lo)]; m = (q.min(0) + q.max(0)) / 2; w[LAB == k] = float(m[2] < np.interp(m[0], [1.10, 1.15, 1.20], [.838, .822, .806]) if m[0] < 1.165 else q[:, 0].max() < 1.238 and np.ptp(b[:, :2], axis=0).sum() > np.ptp(a[:, :2], axis=0).sum())
     for k in teeth:                                                                                                       # longer teeth, grown out of the gum
-        m = LAB == k; lo, hi = P[m, 2].min(), P[m, 2].max(); up = w[m][0] < .5; f = (FANG if up else 1 + .35 * (FANG - 1)) if hi - lo > .030 else 1 + .35 * (FANG - 1); P[m, 2] = hi - (hi - P[m, 2]) * f if up else lo + (P[m, 2] - lo) * f
+        m = LAB == k; lo, hi = P[m, 2].min(), P[m, 2].max(); up = w[m][0] < .5; f = {46: FANG, 47: FANG, 48: 1 + .35 * (FANG - 1), 49: 1 + .35 * (FANG - 1), 56: CORNER, 57: CORNER}.get(k, 1.0); P[m, 2] = hi - (hi - P[m, 2]) * f if up else lo + (P[m, 2] - lo) * f
     tg = LAB == TONGUE; P[tg, 0] = 1.10 + (P[tg, 0] - 1.10) * .84; V = deform(P, w, jaw, peak, head)
     def part(name, mask, mat, col): f = F0[mask]; u, i = np.unique(f, return_inverse=True); c = col(u, mask, i.reshape(-1, 3)); o = W.mesh(name, V[u], i.reshape(-1, 3), mat, c); out.append(o); rig.append((o, P[u], w[u])); return o
     vc = np.zeros((len(P), 3)); cnt = np.zeros(len(P)); tc = lum(UV); np.add.at(vc, F0.ravel(), tc.reshape(-1, 3)); np.add.at(cnt, F0.ravel(), 1); vc /= np.maximum(cnt, 1)[:, None]

@@ -5,7 +5,7 @@ import argparse, math, numpy as np
 import sight as G
 from sight import L, A, D, NT, Vector, smooth, bsdf, bpy, mesh, HERE
 import wolfreal as WR, wolf3d as W, tyrreal as Y
-P = dict(scale=36., hx=3.2, hy=46., yaw=-118., peak=30., head=38., haze=230., pitch=18.5, fov=61., sun=2.6, soft=.7, hair=1.0, glow=.12, tx=-.9, ty=9.5, light=1.0, tree=15., lx=-.45, ly=.75, mist=.45, dark=.018, wolfhaze=330., anger=1.5, pin=.45, wide=.48, tooth=1.95, slant=.48, eye=1.0, slim=0., feral=1.25, long=.68, box=.9, trim=.30, jaw=5., frown=.06, brow=.003, flat=.034, snarl=.020, fang=1.205, fw=.028, clump=1.35, fur=2.7, thick=2.8, leaf=.55, exp=.55)
+P = dict(scale=36., hx=3.2, hy=46., yaw=-118., peak=30., head=38., haze=230., pitch=18.5, fov=61., sun=2.6, soft=.7, hair=1.0, glow=.12, tx=-.9, ty=9.5, light=1.0, tree=15., lx=-.45, ly=.75, mist=.45, dark=.018, wolfhaze=330., eyehaze=0., anger=1.5, pin=.45, wide=.48, tooth=1.95, slant=.48, eye=1.0, slim=0., feral=1.25, long=.68, box=.9, trim=.30, jaw=5., frown=.06, brow=.003, flat=.034, snarl=.020, fang=1.205, fw=.028, clump=1.35, fur=2.7, thick=2.8, leaf=.55, exp=.55)
 EYE = A((0, 0, 1.65)); L.EYE = EYE
 
 
@@ -81,7 +81,7 @@ def build():
     WR.fierce = angry; WR.refine(2); WR.ER *= P["eye"]; WR.FANG = P["tooth"]; LOW, SK = WR.lowerjaw(), WR.LAB == WR.SKIN; rig = []; coat = WR.coat; WR.coat = lambda *k: coat(*k) ** 1.15 * P["dark"] * A((1.03, .98, .95)); r = WR.build(P["hair"], jaw=P["jaw"], peak=P["peak"], head=P["head"], glow=P["glow"], rig=rig); a = math.radians(P["yaw"]); m = A(r["mouth"]) * P["scale"]; print("mouth", m)
     r.scale = (P["scale"],) * 3; r.rotation_euler = (0, 0, a); r.location = (P["hx"] - m[0] * math.cos(a) + m[1] * math.sin(a), P["hy"] - m[0] * math.sin(a) - m[1] * math.cos(a), -.6); print("wolf root", tuple(r.location))
     for o_ in r.children_recursive:
-        for sl in getattr(o_, "material_slots", []): air_on(sl.material, P["wolfhaze"]); S.setdefault("mats", set()).add(sl.material.name)
+        for sl in getattr(o_, "material_slots", []): air_on(sl.material, P["eyehaze"] if "eye" in sl.material.name and P["eyehaze"] else P["wolfhaze"]); S.setdefault("mats", set()).add(sl.material.name)
     b = next(n for n in D.materials["wolfskin"].node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Roughness"].default_value = .85; b.inputs["Specular IOR Level"].default_value = .12       # bare skin between the hairs must not shine
     S["man"] = Y.build(A((-.42, .16, 1.18)), lift=8, hair=.5); ty = S["man"]["root"]; ty.rotation_euler = (0, 0, math.radians(-96)); ty.location = (P["tx"], P["ty"], float(ground(P["tx"], P["ty"])) - .03)
     x, y = np.meshgrid(np.linspace(-1, 1, 260), np.linspace(0, 1, 300)); y = 1 + 240 * y ** 2.2; x = x * (3 + y * .85); mesh("ground", np.stack([x, y, ground(x, y)], -1).reshape(-1, 3), L.fv.gridfaces(300, 260), L.mat("earth", earth, P["haze"])); S["grass"] = grass(); forest(); fogbank(); S.update(rig=rig, wolf=r, home=A(r.location))
