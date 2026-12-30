@@ -6,6 +6,7 @@ from scipy.signal import butter, sosfilt, fftconvolve
 from PIL import Image, ImageDraw, ImageFont
 W, H, FPS, SR = 1080, 1920, 24, 44100; LEAD = 34 if "--thor" in sys.argv else 0; F0, F1 = (0, 343) if LEAD else (22, 310); T0 = (F0 - LEAD) / FPS; CUT = (F1 - F0 + 1) / FPS; CARD = 1.7; TOTAL = CUT + CARD
 HERE = os.path.dirname(os.path.abspath(__file__)); FONT = os.environ.get("FONT", os.path.join(HERE, "../fonts/Cinzel.ttf")); THOR = "--thor" in sys.argv; PHOTO = "--photo" in sys.argv; sys.argv = [a for a in sys.argv if a not in ("--thor", "--photo")]; d_ = sys.argv[1]; rng = np.random.default_rng(1)
+NAME = "JÖRMUNGANDR"
 smooth = lambda a, b, x: (lambda k: k * k * (3 - 2 * k))(np.clip((x - a) / (b - a), 0, 1))
 
 @lru_cache(8)
@@ -29,7 +30,7 @@ def picture(f):
     im = cv2.multiply(im, cv2.merge([VIG] * 3), dtype=cv2.CV_8U); n = GRAIN[f % 6]; n = np.roll(n, (f * 97 % H, f * 53 % W), (0, 1)); im = cv2.addWeighted(im, 1, cv2.merge([n] * 3), .55, -70.4)
     return im
 def card():
-    im = Image.new("RGB", (W, H), (4, 5, 6)); d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, 104); s = "JÖRMUNGANDR"; w = sum(d.textlength(c, font=f) + 5 for c in s); f = ImageFont.truetype(FONT, int(104 * min(1, 900 / w))); w = sum(d.textlength(c, font=f) + 5 for c in s); x = (W - w) / 2
+    im = Image.new("RGB", (W, H), (4, 5, 6)); d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, 104); s = NAME; w = sum(d.textlength(c, font=f) + 5 for c in s); f = ImageFont.truetype(FONT, int(104 * min(1, 900 / w))); w = sum(d.textlength(c, font=f) + 5 for c in s); x = (W - w) / 2
     for c in s: d.text((x, H * .46), c, font=f, fill=(208, 214, 212)); x += d.textlength(c, font=f) + 5
     return np.array(im)[..., ::-1].copy()
 

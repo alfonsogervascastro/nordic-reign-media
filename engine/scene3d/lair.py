@@ -49,7 +49,7 @@ def forest():
 def fogbank(n=60, seed=3):
     """Mist lying between the trees and round the legs of the wolf."""
     g = np.random.default_rng(seed); y = g.uniform(17, 75, n); c = np.stack([g.uniform(-.5, .5, n) * y * 1.1, y, 1 + 7 * g.random(n) ** 1.6 * y / 40], -1); w = y * g.uniform(.22, .5, n); h = w * g.uniform(.28, .5, n); x, z = A((1, 0, 0)), A((0, 0, 1)); q_ = lambda i, j: c + x * w[:, None] * i + z * h[:, None] * j
-    def alpha(q): u = G.uv(q); r = q.m("SQRT", q.m("ADD", q.m("POWER", q.m("SUBTRACT", u[0], .5), 2.), q.m("POWER", q.m("SUBTRACT", u[1], .5), 2.))); return q.m("MULTIPLY", q.m("MULTIPLY", q.ramp(r, .5, .05), q.ramp(q.noise(.14, 7, q.n("ShaderNodeTexCoord").outputs["Object"], .62), .35, .75)), P["mist"])
+    def alpha(q): u = G.uv(q); r = q.m("SQRT", q.m("ADD", q.m("POWER", q.m("SUBTRACT", u[0], .5), 2.), q.m("POWER", q.m("SUBTRACT", u[1], .5), 2.))); return q.m("MULTIPLY", q.m("MULTIPLY", q.ramp(r, .5, .05), q.ramp(q.noise(.14, 7, q.n("ShaderNodeVectorMath", {0: q.n("ShaderNodeTexCoord").outputs["Object"], 1: q.n("ShaderNodeCombineXYZ", {0: G.knob(q, "drift"), 1: 0.0, 2: 0.0}).outputs[0]}).outputs[0], .62), .35, .75)), P["mist"])
     return G.sheet("mist", np.stack([q_(-1, -1), q_(1, -1), q_(1, 1), q_(-1, 1)], 1), G.veil("mist", alpha, 1.05))
 
 
@@ -66,6 +66,7 @@ def feral(p):
 
 
 def build():
+    S = {}; S["P"] = P
     bpy.ops.wm.read_factory_settings(use_empty=True); L.fv.addon_utils.enable("cycles"); sc = bpy.context.scene; G.LIGHT = P["light"]; L.materials(); w = D.worlds.new("w"); sc.world = w; w.use_nodes = True; G.world()
     # the wolf: placed by his head
     flow, strands = WR.flow, W.strands; WR.LIPS = 1.0
@@ -73,22 +74,22 @@ def build():
     def coarse(name, S, c, r, m):
         if name in ("under", "guard"): k = np.random.default_rng(1).lognormal(0, .45 * P["clump"], (len(S), 1)); n_ = np.sin(S[:, 0] @ A([[31, 12], [-17, 44], [23, -29]]) + 1).prod(1)[:, None]; c = c * k * (1 + .55 * P["clump"] * n_); c = np.where(np.random.default_rng(2).random((len(S), 1)) < .05, c * 3 + .006, c); r = r * P["thick"]
         return strands(name, S, c, r, m)
-    WR.flow, W.strands = longer, coarse; bent = WR.deform; WR.deform = lambda p, *k: bent(feral(p), *k); fierce = WR.fierce; 
+    WR.flow, W.strands = longer, coarse; bent = WR.deform; S["bent"] = bent; WR.deform = lambda p, *k: bent(feral(p), *k); fierce = WR.fierce; 
     def angry(p):
         q = p + P["anger"] * (fierce(p) - p); y = np.abs(p[:, 1]); br = np.exp(-(((p[:, 0] - 1.135) / .022) ** 2 + ((y - .045) / .022) ** 2 + ((p[:, 2] - .953) / .012) ** 2)); q[:, 2] -= P["brow"] * br; q[:, 0] += .4 * P["brow"] * br; k = np.exp(-(((p[:, 0] - 1.10) / .045) ** 2 + ((p[:, 2] - .850) / .022) ** 2)) * smooth(.02, .045, y); q[:, 2] -= P["frown"] * k
         lip = np.interp(p[:, 0], [1.10, 1.15, 1.20], [.838, .822, .806]); sn = P["snarl"] * (LOW < .5)[SK] * np.exp(-((p[:, 0] - P["fang"]) / P["fw"]) ** 2) * smooth(.040, .006, p[:, 2] - lip) * smooth(.006, .022, y); q[:, 2] += sn; q[:, 1] += np.sign(p[:, 1]) * sn * .3; return q
     WR.fierce = angry; WR.refine(2); WR.ER *= P["eye"]; WR.FANG = P["tooth"]; LOW, SK = WR.lowerjaw(), WR.LAB == WR.SKIN; rig = []; coat = WR.coat; WR.coat = lambda *k: coat(*k) ** 1.15 * P["dark"] * A((1.03, .98, .95)); r = WR.build(P["hair"], jaw=P["jaw"], peak=P["peak"], head=P["head"], glow=P["glow"], rig=rig); a = math.radians(P["yaw"]); m = A(r["mouth"]) * P["scale"]; print("mouth", m)
     r.scale = (P["scale"],) * 3; r.rotation_euler = (0, 0, a); r.location = (P["hx"] - m[0] * math.cos(a) + m[1] * math.sin(a), P["hy"] - m[0] * math.sin(a) - m[1] * math.cos(a), -.6); print("wolf root", tuple(r.location))
     for o_ in r.children_recursive:
-        for sl in getattr(o_, "material_slots", []): air_on(sl.material, P["wolfhaze"])
+        for sl in getattr(o_, "material_slots", []): air_on(sl.material, P["wolfhaze"]); S.setdefault("mats", set()).add(sl.material.name)
     b = next(n for n in D.materials["wolfskin"].node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Roughness"].default_value = .85; b.inputs["Specular IOR Level"].default_value = .12       # bare skin between the hairs must not shine
-    ty = Y.build(A((-.42, .16, 1.18)), lift=8, hair=.5)["root"]; ty.rotation_euler = (0, 0, math.radians(-96)); ty.location = (P["tx"], P["ty"], float(ground(P["tx"], P["ty"])) - .03)
-    x, y = np.meshgrid(np.linspace(-1, 1, 260), np.linspace(0, 1, 300)); y = 1 + 240 * y ** 2.2; x = x * (3 + y * .85); mesh("ground", np.stack([x, y, ground(x, y)], -1).reshape(-1, 3), L.fv.gridfaces(300, 260), L.mat("earth", earth, P["haze"])); grass(); forest(); fogbank()
+    S["man"] = Y.build(A((-.42, .16, 1.18)), lift=8, hair=.5); ty = S["man"]["root"]; ty.rotation_euler = (0, 0, math.radians(-96)); ty.location = (P["tx"], P["ty"], float(ground(P["tx"], P["ty"])) - .03)
+    x, y = np.meshgrid(np.linspace(-1, 1, 260), np.linspace(0, 1, 300)); y = 1 + 240 * y ** 2.2; x = x * (3 + y * .85); mesh("ground", np.stack([x, y, ground(x, y)], -1).reshape(-1, 3), L.fv.gridfaces(300, 260), L.mat("earth", earth, P["haze"])); S["grass"] = grass(); forest(); fogbank(); S.update(rig=rig, wolf=r, home=A(r.location))
     for o in D.objects:
         for sl in getattr(o, "material_slots", []):
             if sl.material and sl.material.use_nodes and sl.material.name != "mist": air_on(sl.material, P["haze"])
     s = D.lights.new("key", "SUN"); s.color = (.86, .93, 1.0); s.energy = P["sun"]; s.angle = P["soft"]; o = D.objects.new("key", s); o.rotation_euler = Vector((P["lx"], P["ly"], .55)).to_track_quat("Z", "Y").to_euler(); sc.collection.objects.link(o)
-    c = D.objects.new("cam", D.cameras.new("cam")); c.data.sensor_fit = "VERTICAL"; c.data.angle_y = math.radians(P["fov"]); c.data.clip_end = 2000; c.data.clip_start = .05; c.location = EYE; c.rotation_euler = (math.radians(90 + P["pitch"]), 0, 0); sc.collection.objects.link(c); sc.camera = c
+    c = D.objects.new("cam", D.cameras.new("cam")); c.data.sensor_fit = "VERTICAL"; c.data.angle_y = math.radians(P["fov"]); c.data.clip_end = 2000; c.data.clip_start = .05; c.location = EYE; c.rotation_euler = (math.radians(90 + P["pitch"]), 0, 0); sc.collection.objects.link(c); sc.camera = c; S["cam"] = c; return S
 
 
 if __name__ == "__main__":
