@@ -679,6 +679,17 @@ SHORTS = {
         ("It is whirled from the vault of heaven,|and then it melts into water.", None, "krohg_leiv_1893", (0, 0, 3840, 2552), "fit"),
         ("The Icelandic poem calls it|the sickness of serpents.", None, "doepler_thor_serpent_1905", (0, 0, 1500, 1272), "fit", "rune:hagalaz"),
     ], end=("rosen_odin_wanderer_1886", (0, 0, 1637, 2400))),
+    # Collab with @Nick_Wonder_Worker (Saint Nicholas) - MYTH vs HISTORY. Hay in the shoe: Tuinman, 1720s; dowries: Vita per Michaelem (9th c.); sleigh: The Children's Friend III (1821).
+    "santa": dict(series="MYTH vs HISTORY", label="SANTA CLAUS", seed=190, bpm=62, music=("../audio/nine-days-below.mp3", 0.0),
+        end_text=("Team Odin", "or team Nicholas?"), scenes=[
+        ("Is Santa really Odin?|The old sources say no.", None, "nast_santa_1881_tall", (330, 480, 1650, 2826), "full"),
+        ("The internet says children left hay|for Odin's horse and got gifts.", None, "rosen_odin_wanderer_1886", (300, 450, 1300, 1350), "fit"),
+        ("No medieval Norse text|says that.", None, "froelich_odin_ravens_1895", (0, 0, 1328, 1152), "fit"),
+        ("Hay in the shoe is Dutch, from the 1700s,|for Saint Nicholas's horse.", "Hay in the shoe is Dutch, from the seventeen hundreds, for Saint Nicholas's horse.", "steen_nicholas_1665", (450, 850, 2100, 2500), "fit"),
+        ("Nicholas was a bishop in Myra,|in today's Turkey.", "Nicholas was a bishop in My-ra, in today's Turkey.", "gentile_nicholas_dowry_1425", (0, 130, 900, 1030), "fit", "stamp:MYRA · 4TH CENTURY"),
+        ("Legend says he threw gold through a window|for three poor sisters.", None, "gentile_nicholas_dowry_1425", (0, 100, 2024, 2035), "fit"),
+        ("In New York, the Dutch Sinterklaas|became Santa Claus.", "In New York, the Dutch Sinter-klahss became Santa Claus.", "santeclaus_1821", (0, 550, 1500, 1500), "fit", "stamp:NEW YORK · 1821"),
+    ], end=("nast_santa_1881", (0, 0, 1860, 2560))),
     # 1 Jan main - MYTH vs HISTORY: Volund (Volundarkvida 17, 24-26, 31, 40; Bellows 1923). A follower brought it up under "skulls". No picture here shows Volund.
     "volund": dict(series="MYTH vs HISTORY", label="SKULL CUPS", seed=186, bpm=62, music=("../audio/forge-of-svartalfheim_inst.mp3", 20.0),
         end_text=("Justice,", "or monster?"), end_say="Justice, or monster?", scenes=[

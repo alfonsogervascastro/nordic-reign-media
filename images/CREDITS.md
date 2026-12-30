@@ -43,3 +43,7 @@
 | pogany_wolf_sun_cover.jpg | detail of The Children of Loki, recoloured, with a sun added (cover of Ep. 17) | Willy Pogány (1882–1955) | 1920 | derived |
 
 Versiones `_tall` del 27 dic: `engels_odin_bowl_1903_tall.jpg` (recorte de Engels 1903, Odín con el cuenco) y `pogany_wolf_sun_cover_tall.jpg` (recorte de Pogány 1920, sol añadido).
+| nast_santa_1881.jpg (+ _tall) | Merry Old Santa Claus | Thomas Nast (1840–1902) | 1881 | Wikimedia Commons, public domain |
+| gentile_nicholas_dowry_1425.jpg | Saint Nicholas and the three poor maidens (Quaratesi altarpiece) | Gentile da Fabriano | 1425 | Wikimedia Commons, public domain |
+| steen_nicholas_1665.jpg | The Feast of Saint Nicholas (aclarado) | Jan Steen | c. 1665–1668 | Rijksmuseum / Wikimedia Commons, public domain |
+| santeclaus_1821.jpg | Old Santeclaus with Much Delight (The Children's Friend III) | Anónimo | 1821 | Wikimedia Commons, public domain |

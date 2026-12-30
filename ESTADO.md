@@ -309,3 +309,8 @@ Léelo entero antes de trabajar. La fuente de verdad del día a día es `PLAYBOO
 - Lun 4 ene: Instagram 18:00 la piedra de Thor (en vez de Oseberg, que sigue en YouTube y TikTok); YouTube 21:00 «viking no era un pueblo» (en vez de la runa Hagalaz).
 - La runa 9 (Hagalaz) queda hecha y sin publicar. Sin noticias de diciembre el 5 ene.
 - TikTok, mar 5 ene 21:00: «Thor y el dedo helado» en el estilo de recortes de papel (aprobado por Alfonso el 29 dic, según el hilo de TikTok), en vez de la versión corta. YouTube de esa hora no cambia. Código en `engine/paper/`, rama `claude/project-thread-f8ukwo`.
+
+## 30 dic: colaboración con @Nick_Wonder_Worker
+- Nick acepta. Borrador hecho: `2027-01/2027-01_collab_santa_odin.mp4` («Is Santa really Odin?», MYTH vs HISTORY, 32,9 s; guion `santa` en `engine/short.py`). **NO programar** hasta que Alfonso se lo enseñe a Nick y dé el OK. Fecha hablada: lunes 11 o martes 12 ene. El colaborador se añade a mano en YouTube.
+- Fuentes: Tuinman (dicc. neerlandés, década de 1720, heno en el zapato para el caballo de San Nicolás), Vita per Michaelem (s. IX, las tres hermanas), The Children's Friend III (Nueva York, 1821). Ningún texto nórdico medieval muestra a Odín dando regalos a niños.
+- Instagram (lectura de Muse, 29 dic): 157 seguidores; promo Ep. 11: 8,79 €, 56 seguidores pagados y 5 orgánicos. Ep. 14: 177, Ep. 15: 199, Ep. 16: 165, Loki de Marvel 1.328, calaveras 361, Bluetooth 17 (76,9 % de salto).
